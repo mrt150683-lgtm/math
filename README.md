@@ -27,9 +27,11 @@ python3 examples/check.py
 
 The [full verification guide](Phase%201/VERIFICATION.md) explains how Lean checks that no pair was missed. If you find a counterexample or a gap, please include the commit and enough detail to reproduce it.
 
-## [Phase 2](Phase%202/)
+## [Phase 2 · The open 8-deck proof](Phase%202/)
 
-TBC
+The search found **two pairs at 67 bits** and no shorter collision. Lean verifies both examples. Can you prove that these are the only pairs at 67? That would also rule out every shorter collision.
+
+[Read the proof request](Phase%202/) · [Download the search results](Phase%202/downloads/deck-8-20261213T194915760436Z.zip)
 
 ---
 
