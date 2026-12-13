@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying research note when using this proof or its classification."
+title: "The shortest binary words with identical 7-decks"
+authors:
+  - name: "@quantum_states"
+type: software
+version: "1.0"
+preferred-citation:
+  type: generic
+  title: "The shortest binary words with identical 7-decks"
+  authors:
+    - name: "@quantum_states"
+  year: 2026
+  month: 12
+  version: "1.0"
+  notes: "Research note and Lean 4 formalisation."

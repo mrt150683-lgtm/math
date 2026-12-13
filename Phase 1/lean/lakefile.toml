@@ -1,0 +1,17 @@
+name = "DeckThresholds"
+version = "0.1.0"
+defaultTargets = ["DeckThresholds", "Order7Proof", "Order7Run", "Order7Final"]
+
+[[lean_lib]]
+name = "DeckThresholds"
+roots = ["SevenDeck", "Witnesses", "Descent", "Moments", "Overlap", "Alphabet", "Eight", "Nine", "Ten", "Eleven", "DeckThresholds", "Box", "Order7Data", "Order7Rows", "Order7Search", "Order7Comp", "Order7Split", "Order7Checks"]
+
+[[lean_lib]]
+name = "Order7Run"
+
+[[lean_lib]]
+name = "Order7Proof"
+roots = ["Trimmed", "SingleLength", "Order7Moments", "Order7Census", "Order7TwoSlot", "Order7Completion", "Order7Assembly"]
+
+[[lean_lib]]
+name = "Order7Final"

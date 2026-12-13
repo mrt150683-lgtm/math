@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+lean/Order7Run/*.lean linguist-generated=true
+lean/Order7Run/Split.lean linguist-generated=false
+lean/Order7Run.lean linguist-generated=true
+lean/Order7Rows.lean linguist-generated=true
+lean/Order7Data.lean linguist-generated=true

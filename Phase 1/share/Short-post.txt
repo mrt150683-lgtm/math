@@ -1,0 +1,5 @@
+A binary word’s 7-deck counts every seven-bit subsequence, gaps allowed.
+
+From 7 to 47 bits, it identifies the word uniquely. At 48 bits, exactly six pairs collide. Reading the first bit resolves all six.
+
+Proved in Lean 4. More coming soon.
