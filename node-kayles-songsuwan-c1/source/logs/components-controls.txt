@@ -1,0 +1,7 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Unmodified proof passed.
+Rejected by opts_eq_local: fork detached XOR
+Rejected by opts_eq_local: retained arm length
+Rejected by opts_eq_local: first-vertex XOR
+Rejected by opts_eq_local: hub coefficient
+Restored proof passed. All four controls behaved as expected.

@@ -1,0 +1,2 @@
+Literal graph comparisons: 1454 Grundy values matched.
+Literal graph comparisons: 1454 sets of follower Grundy values matched.

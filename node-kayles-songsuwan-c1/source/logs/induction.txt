@@ -1,0 +1,6 @@
+Verified 55296 outward shifts of padded move signatures.
+Verified 2851200 clipped entries and 4857600 local recurrence identities.
+Negative control rejected at h=110, n=14 after replacing 3 by 7.
+{ h: 110, period: 4, first: 11, clipped: false }
+{ h: 119, period: 4, first: 12, clipped: true }
+Lag two holds eventually with exact tail values for every 0 <= h < 110.

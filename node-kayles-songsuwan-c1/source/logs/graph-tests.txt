@@ -1,0 +1,5 @@
+Handle 110
+All increasing trees through order 8: { graphs: 5914, comparisons: 46233 }
+Including smaller instances of the family: { graphs: 5947, comparisons: 46857 }
+Checked branching and vertex counts on all seven full graphs.
+Checked all first moves on the full graphs: 1323

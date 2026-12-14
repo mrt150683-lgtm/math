@@ -1,0 +1,45 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking Low.lean
+Checking Paths.lean
+Checking Bounds.lean
+Checking Core.lean
+Checking Components.lean
+'Fork.Components.firstOptions_eq' depends on axioms: [propext, Quot.sound]
+'Fork.Components.changes_eq' depends on axioms: [propext, Quot.sound]
+'Fork.Components.opts_eq_local' depends on axioms: [propext, Quot.sound]
+'Fork.Components.value_eq' depends on axioms: [propext, Quot.sound]
+'Fork.Components.detached_table' depends on axioms: [propext, Quot.sound]
+'Fork.Components.internal_table' depends on axioms: [propext, Quot.sound]
+Checking Transfer.lean
+'Fork.all_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Induction.lean
+Checking Data.lean
+Checking Verify.lean
+'Fork.all_checked' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+Checking Result.lean
+'Fork.formula' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Fork.periods_iff' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Fork.no_period_two' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Fork.exceptions_iff' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Checking Audit.lean
+'Fork.path_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fork.path_low' depends on axioms: [propext, Quot.sound]
+'Fork.test_sound' depends on axioms: [propext, Quot.sound]
+'Fork.path_eq' depends on axioms: [propext, Quot.sound]
+'Fork.same_padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fork.all_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fork.from_valid' depends on axioms: [propext, Quot.sound]
+'Fork.clipped_119' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Fork.formula (n : Nat) (hn : 0 < n) :
+  Fork.grundy 0 0 0 n 110 = if n % 2 = 1 then 4 else if 14 ≤ n ∧ n % 4 = 2 then 3 else 7
+Fork.periods_iff (N k : Nat) (hk : 0 < k) :
+  (∀ (n : Nat), N ≤ n → Fork.grundy 0 0 0 (n + k) 110 = Fork.grundy 0 0 0 n 110) ↔ 11 ≤ N ∧ k % 4 = 0
+Fork.no_period_two : ¬∃ N, ∀ (n : Nat), N ≤ n → Fork.grundy 0 0 0 (n + 2) 110 = Fork.grundy 0 0 0 n 110
+Fork.exceptions_iff (h : Nat) (hh : h ≤ 119) :
+  (¬∃ N, ∀ (n : Nat), N ≤ n → Fork.grundy 0 0 0 (n + 2) h = Fork.grundy 0 0 0 n h) ↔ h = 110 ∨ h = 119
+'Fork.firstUncached' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking High.lean
+Checking Exact119.lean
+'Fork.exact119' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Fork.periods119_iff' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Full Lean build passed, including the exact 119 refinement.

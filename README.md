@@ -37,6 +37,14 @@ The [preprint](geometric-wl/paper/two-rounds.pdf) proves a two-round bound in ev
 
 [Download the paper, proofs and checks](geometric-wl/downloads/two-rounds.zip) · [ZIP checksum](geometric-wl/downloads/two-rounds.zip.sha256)
 
+## [Does adding two branches eventually leave the game unchanged?](node-kayles-songsuwan-c1/)
+
+In Node-Kayles, a move deletes a vertex and its neighbours. Songsuwan’s first conjecture predicts that, on a level-regular tree, increasing one branching number by two eventually leaves the game’s Grundy value unchanged.
+
+**Two families of trees have least eventual period four.** In one, the values repeat **4, 7, 4, 3** from branch count 11. Adding two branches changes 7 to 3 infinitely often.
+
+[Read the preprint](node-kayles-songsuwan-c1/source/paper/Songsuwan-Conjecture-1.pdf) · [Check the recurrence in Lean](node-kayles-songsuwan-c1/source/lean/Result.lean) · [Download version 1.3](node-kayles-songsuwan-c1/downloads/Songsuwan-C1-v1.3.zip) · [ZIP checksum](node-kayles-songsuwan-c1/downloads/Songsuwan-C1-v1.3.zip.sha256)
+
 ---
 
 **@quantum_states** · Poke about. You might find something interesting.

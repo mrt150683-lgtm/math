@@ -1,0 +1,6 @@
+Maximum detached path value 9
+Canonical rows 23760 entries 2851200
+Verified rows 40480 local identities 4857600
+h = 110 n = 0..35 3 4 7 4 7 4 7 4 7 4 7 4 7 4 3 4 7 4 3 4 7 4 3 4 7 4 3 4 7 4 3 4 7 4 3 4
+h = 119 n = 0..35 3 2 1 9 1 >=16 1 >=16 1 10 1 >=16 1 >=16 1 10 1 >=16 1 10 1 >=16 1 10 1 >=16 1 10 1 >=16 1 10 1 >=16 1 10
+PASS. Least handle with a failure of eventual period two is 110 for this fork.

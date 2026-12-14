@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "A period-four counterexample to Songsuwan's first Node-Kayles conjecture"
+message: "Please cite the preprint and credit the prior work discussed in the paper."
+type: software
+authors:
+  - name: "@quantum_states"
+version: "1.3"
+preferred-citation:
+  type: generic
+  authors:
+    - name: "@quantum_states"
+  title: "A period-four counterexample to Songsuwan's first Node-Kayles conjecture"
+  year: 2026
+  month: 12
+  url: "https://github.com/mrt150683-lgtm/math/tree/main/node-kayles-songsuwan-c1"
+  notes: "Preprint with Lean proofs for the recurrence and computational checks."
