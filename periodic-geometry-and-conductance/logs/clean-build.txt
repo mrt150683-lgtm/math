@@ -1,0 +1,86 @@
+Python 3.14.3, Lean 4.19.0, full with Mathlib
+Mathlib objects supplied by CRYSTAL_OLEAN.
+All cyclic vector counts and 39 x 84 rooted column counts agree.
+A squared length counts [(13, 18), (17, 18), (20, 13), (40, 13), (49, 18), (52, 20)]
+  Block sizes {0: 6, 12: 27, 71: 6} bridges [(7, 14), (66, 73), (77, 84), (78, 85)] prefactor 2/5
+  K at epsilon 1/15000 = 522831048556617454076149781459673972389953391312632900380679071144525815696587858888065192561/3933484481811662072235345786703442591494660063647926653469751660865644801884955106219087810000 approximately 0.13291804021960063
+B squared length counts [(13, 18), (17, 18), (20, 13), (40, 13), (49, 18), (52, 20)]
+  Block sizes {-49: 39} bridges [(30, 36)] prefactor 1
+  K at epsilon 1/15000 = 1161358761018466044783206808268753923343992174754500645182157044468835523288386855702886049/17427209009464411487104367195702818767300109321449812446578377279337619833081510430003705290000 approximately 6.664054814444197e-05
+K_A/K_B lies strictly between 1994.55202456 and 1994.55202457.
+checks/planar.py passed
+Both exact voltage tables and cut currents match Ohm.lean.
+checks/generate_ohm.py passed
+A horizontal current, critical and shorter squared currents 2 10 79
+B horizontal current, critical and shorter squared currents 1 1 15
+For q=1/32 the exact lower bound on K_A/K_B is 45035996273694848/3436458685325
+Above 13105. This is a lower bound, not the exact conductance ratio.
+checks/paths.py passed
+Orders 1 to 5: 1,932,988 inversion-summed residue tests passed
+Six-site witness, roots in A+, A-, B+, B-: [[0, 71], [], [], []]
+Directional triangle, roots in A+, A-, B+, B-: [[1, 15, 29, 43, 57, 71], [], [], [13, 27, 41, 55, 69, 83]]
+Pooled triangle counts through leg square 400: 1920 types, 33120 incidences
+Triangles per root (all sides squared <= 40), A and B: {0: 4, 1: 18, 2: 7, 4: 10} {0: 6, 1: 10, 2: 13, 3: 8, 6: 2}
+Earlier six-site specialisation, pooled (50,50,100) triangles: [2, 0]
+Geometric vs selected bond orbits, squares 50 to 400: 694 694
+checks/check_shapes.py passed
+2022 family, chosen parameters | sites 6 | folded rows equal | vector counts equal True | bridge squares (109, 100)
+  m=109: four path bonds at 50, two at 109, trial power through m = (1/2) q^m
+  m=100: four path bonds at 50, two at 100, trial power through m = (1/2) q^m
+2026 public Fig. 1 | sites 8 | folded rows equal | vector counts equal False | bridge squares (26, 25)
+  directed multiplicity of (1,5) is 4 vs 0
+Revision 1 control | sites 39 | folded rows equal | vector counts equal True | bridge squares (49, 52)
+  glide present for both six-site motifs, translations only for both controls
+All finite checks passed.
+checks/check_predecessors.py passed
+144 matched sites, all 288 offset classes paired with their negatives.
+Directed triple counts equal in all 82,944 displacement pairs.
+Octet: four possible frames, one occurrence in S at (5,25), none in Q.
+At squared cutoff 17, sites incident to exactly 8 triangles: 4 6
+At q=2^(-34), the lower ratio bound from the error estimate is 2137483648
+checks/geometry_seven.py passed
+S squared shell counts {2: 72, 5: 132, 8: 72, 9: 180}
+  shorter components [144]
+  nonzero trial drops [((11, 25), (14, 25), 1), ((11, 28), (14, 28), 1), ((16, 11), (19, 11), 1), ((16, 20), (16, 23), 1), ((19, 14), (19, 17), -1), ((19, 17), (22, 17), 1), ((19, 20), (19, 23), 1), ((19, 20), (22, 20), 1)]
+  horizontal winding 8 squared current sums {2: 84, 5: 202, 8: 168, 9: 8}
+Q squared shell counts {2: 72, 5: 132, 8: 72}
+  shorter components [1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 132]
+  nonzero trial drops [((10, 35), (12, 33), 1)]
+  horizontal winding 1 squared current sums {2: 13, 5: 16, 8: 1}
+All finite cut, path, connectivity and flow certificates passed.
+checks/verify_seven.py passed
+Shells.lean passed (6 axiom reports, union [Classical.choice, Quot.sound, propext])
+Profiles.lean passed (8 axiom reports, union [Classical.choice, Quot.sound, propext])
+Transport.lean passed (8 axiom reports, union [Classical.choice, Quot.sound, propext])
+Ohm.lean passed (14 axiom reports, union [Classical.choice, Quot.sound, propext])
+Five.lean passed (2 axiom reports, union [Classical.choice, Quot.sound, propext])
+ShapeDefs.lean passed (1 axiom reports, union [propext])
+ObliqueCert.lean passed (7 axiom reports, union [Classical.choice, Quot.sound, propext])
+Seven.lean passed (2 axiom reports, union [Classical.choice, Quot.sound, propext])
+Six.lean passed (9 axiom reports, union [Classical.choice, Quot.sound, propext])
+Bridge.lean passed (4 axiom reports, union [Classical.choice, Quot.sound, propext])
+Planar.lean passed (19 axiom reports, union [Classical.choice, Quot.sound, propext])
+Oblique.lean passed (8 axiom reports, union [Quot.sound, propext])
+Eight.lean passed (9 axiom reports, union [Classical.choice, Quot.sound, propext])
+Indexed.lean passed (14 axiom reports, union [Classical.choice, Quot.sound, propext])
+Network.lean passed (3 axiom reports, union [Classical.choice, Quot.sound, propext])
+Pool.lean passed (5 axiom reports, union [Classical.choice, Quot.sound, propext])
+Bounds.lean passed (5 axiom reports, union [Classical.choice, Quot.sound, propext])
+Tail.lean passed (3 axiom reports, union [Classical.choice, Quot.sound, propext])
+Orbit.lean passed (5 axiom reports, union [Classical.choice, Quot.sound, propext])
+SevenPool.lean passed (4 axiom reports, union [Classical.choice, Quot.sound, propext])
+Result.lean passed (4 axiom reports, union [Classical.choice, Quot.sound, propext])
+Coverage.lean passed (16 axiom reports, union [Classical.choice, Quot.sound, propext])
+ObliquePower.lean passed (3 axiom reports, union [Classical.choice, Quot.sound, propext])
+ObliqueTail.lean passed (5 axiom reports, union [Classical.choice, Quot.sound, propext])
+Sharp.lean passed (2 axiom reports, union [Classical.choice, Quot.sound, propext])
+Joint.lean passed (6 axiom reports, union [Classical.choice, Quot.sound, propext])
+Example.lean passed (4 axiom reports, union [Classical.choice, Quot.sound, propext])
+Contrast.lean passed (6 axiom reports, union [Classical.choice, Quot.sound, propext])
+Negative control WrongOccupancy passed (Lean refuted S 1 = T 1)
+Negative control ShortenedBridgeA passed (Lean refuted Bond S 48 (7,0) (14,0))
+Negative control ShortenedBridgeB passed (Lean refuted Bond T 49 (30,8) (36,4))
+Negative control Empty passed (altered Tail builds, shellPower_geometry fails)
+Negative control Up passed (altered Tail builds, shellPower_geometry fails)
+Negative control NoVertical passed (omitting vertical bonds breaks shellPower_spec)
+PASS. 7 Python checks, 28 clean Lean builds, 182 axiom reports, 6 expected rejections.

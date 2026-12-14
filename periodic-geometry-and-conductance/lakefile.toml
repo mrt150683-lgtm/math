@@ -1,0 +1,13 @@
+name = "crystal_transport"
+version = "2.0.0"
+defaultTargets = ["CrystalProof"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "CrystalProof"
+srcDir = "lean"
+roots = ["Shells", "Profiles", "Transport", "Planar", "Bridge", "Ohm", "ShapeDefs", "Five", "Six", "Network", "Bounds", "Tail", "Orbit", "Result", "Pool", "Joint", "Coverage", "Example", "Seven", "Oblique", "Eight", "ObliqueCert", "Indexed", "SevenPool", "Sharp", "ObliquePower", "ObliqueTail", "Contrast"]

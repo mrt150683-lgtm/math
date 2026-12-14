@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "Identical shape counts through seven points and exponentially different conductance"
+message: "Please cite the preprint and credit the prior work discussed in Sections 6 and 7."
+type: software
+authors:
+  - name: "@quantum_states"
+version: "2.0.0"
+preferred-citation:
+  type: generic
+  authors:
+    - name: "@quantum_states"
+  title: "Identical shape counts through seven points and exponentially different conductance"
+  year: 2026
+  month: 12
+  notes: "Preprint, revision 2. Accompanied by Lean 4 proofs and Python checks."

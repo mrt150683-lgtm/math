@@ -1,0 +1,6 @@
+Directed triple counts agree for 746496 admissible offset pairs.
+Octet origins in S [(5, 25), (29, 1), (53, 13)] and none in Q.
+S shells {2: 216, 5: 396, 8: 216, 9: 540, 17: 396} shorter size multiplicities {144: 3}
+S critical square 9 winding index 1 rectangular coefficient 8/3 primitive coefficient 8
+Q shells {2: 216, 5: 396, 8: 216, 9: 540, 17: 396} shorter size multiplicities {132: 3, 1: 27, 3: 3}
+Q critical square 8 winding index 1 rectangular coefficient 1/3 primitive coefficient 1

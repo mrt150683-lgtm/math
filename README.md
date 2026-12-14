@@ -21,6 +21,14 @@ This formalization of [OEIS A392406](https://oeis.org/A392406) credits [earlier 
 
 [Read the paper](run-length-stabilization-A392406/paper/A392406.pdf) · [Explore the proof](run-length-stabilization-A392406/proof.md) · [Download revision 4](run-length-stabilization-A392406/downloads/A392406-r4.zip) · [ZIP checksum](run-length-stabilization-A392406/downloads/A392406-r4.zip.sha256)
 
+## [Do seven-point shape counts determine conductance?](periodic-geometry-and-conductance/)
+
+Two periodic networks have exactly the same counts of every shape of up to seven points, at all distances. Yet under the same distance law their conductance ratio can grow without bound. An eight-point shape tells the networks apart.
+
+The [preprint](periodic-geometry-and-conductance/paper/crystal-transport.pdf) describes the mathematical model and credits earlier seven-point examples. The [Lean proofs](periodic-geometry-and-conductance/lean/Contrast.lean) and [Python checks](periodic-geometry-and-conductance/#verification) cover the geometry and transport bounds.
+
+[Download the paper, proofs and checks](periodic-geometry-and-conductance/downloads/crystal-transport-r2.zip) · [ZIP checksum](periodic-geometry-and-conductance/downloads/crystal-transport-r2.zip.sha256)
+
 ---
 
 **@quantum_states** · Poke about. You might find something interesting.
