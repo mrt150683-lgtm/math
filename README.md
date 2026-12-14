@@ -1,4 +1,22 @@
-# Discrete mathematics
+# Seven questions in mathematics
+
+## Six answered · [One still open](binary-word-reconstruction/Phase%202%20-%208-decks/)
+
+| Question | How long? | Status and result |
+| --- | --- | --- |
+| [**7-deck**](binary-word-reconstruction/Phase%201%20-%207-decks/) · What is the shortest length at which two binary strings can agree on every seven-bit subsequence count? | 23 years since the [2003 bounds](https://users.cms.caltech.edu/~schulman/Papers/reconstruction_subsequences.pdf#page=9) | **Solved.** The answer is **48 bits**. Lean verifies all six pairs and rules out shorter ones. |
+| [**8-deck**](binary-word-reconstruction/Phase%202%20-%208-decks/) · For eight-bit subsequences, are the two known pairs at 67 bits the only shortest pairs? | 23 years since the [2003 bounds](https://users.cms.caltech.edu/~schulman/Papers/reconstruction_subsequences.pdf#page=9) | **Open.** Lean verifies both pairs. Ruling out shorter pairs and a third pair at 67 bits remains open. |
+| [**Run lengths**](run-length-stabilization-A392406/) · How long can a run-length sequence keep changing? | 11 months from [January 2026](https://oeis.org/A392406) | **Solved earlier.** [sunmy0619](https://github.com/sunmy0619/open-math-agents/blob/eaafab6cba7053e83111baafb62544cb495dd5df/research/A392406/README.md) gave the exact maximum. Lean verifies it here for every seed length. |
+| [**Conductance**](periodic-geometry-and-conductance/) · Can you predict conductance by counting every shape of up to seven points? | Posed here in Dec 2026 | **Solved by counterexample.** Two periodic networks have identical counts, yet their conductance ratio can grow without bound. |
+| [**Point clouds**](geometric-wl/) · Can two rounds of distance comparisons identify a point cloud? | About 3 years 9 months since [March 2023](https://arxiv.org/pdf/2303.12853v1#page=2) | **Solved.** Geometric (d−1)-WL needs at most two rounds for d ≥ 2. The exact minimum is proved here only in the plane. |
+| [**Node-Kayles**](node-kayles-songsuwan-c1/) · On a level-regular tree, must adding two branches eventually preserve the game value? | 27 days from [17 November 2026](https://arxiv.org/pdf/2512.24221v2#page=14) | **Songsuwan’s Conjecture 1 disproved.** Two families repeat every four branches. One cycles through **4, 7, 4, 3**. |
+| [**A.G.I.**](ambiguity-guided-identification/) · Can we identify a pattern with fewer parity tests by using the first answers to choose the rest? | Posed here in Dec 2026 | **Solved in this model.** A second round saves exactly one test in the worst case. At 32 sites, six tests become five. |
+
+Times run from the linked source to the answer, or to **14 December 2026** for open work. The [general word reconstruction problem](https://oeis.org/A335892) dates to 1973, 53 years ago. The 2003 paper lists bounds for both deck sizes.
+
+**Solved** applies to the question in that row. These research notes and preprints make no claim of priority or peer review.
+
+---
 
 ## [Can you reconstruct a binary word from subsequence counts?](binary-word-reconstruction/)
 
