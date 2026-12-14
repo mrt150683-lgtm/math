@@ -13,7 +13,7 @@ Even counting every two-bit pattern can leave two possible answers. Try it with 
 
 Those four counts form the **2-deck**. When two different words of the same length have identical decks, we call it a *collision*.
 
-For a **k-deck**, count every pattern of length k in a word of at least k bits. Both phases ask the same question. **How short can a collision be, and which pairs achieve that length?**
+For a **k-deck**, count every pattern of length k in a word of at least k bits. Each phase asks the same question. **How short can a collision be, and which pairs achieve that length?**
 
 ## [Phase 1 · The shortest binary words with identical 7-decks](Phase%201%20-%207-decks/)
 
@@ -28,6 +28,12 @@ Choose seven positions in order, allowing gaps. Count how often each of the 128 
 Counting all 256 eight-bit patterns pushes the shortest known collision to **67 bits**. The search found two pairs at that length and none shorter. [Lean verifies both examples](Phase%201%20-%207-decks/lean/Eight.lean). Proving that these are the only pairs at 67 would also rule out every shorter collision.
 
 [Read the proof request](Phase%202%20-%208-decks/) · [Download the search results](Phase%202%20-%208-decks/downloads/deck-8-20261213T194915760436Z.zip)
+
+## [Phase 3 · How short can a 9-deck collision be?](Phase%203%20-%209-decks/)
+
+With **512 counts** per deck, two pairs of 109-bit words still collide. In each pair, one word is the reverse of the other. Lean verifies both examples. A search through 85 bits found no collision, giving the **provisional computational interval 86 ≤ S(9) ≤ 109**. The exact minimum remains open.
+
+[Read the findings](Phase%203%20-%209-decks/) · [Inspect the Lean proofs](Phase%203%20-%209-decks/BothPairs.lean) · [Reproduce the search](Phase%203%20-%209-decks/VERIFICATION.md)
 
 ## Check the 7-deck result yourself
 
