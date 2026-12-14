@@ -7,7 +7,8 @@ Can you reproduce the result, find a counterexample or identify a step that need
 Copy the text below into a fresh session with access to this repository.
 
 ```text
-Independently review Phase 1 at https://github.com/mrt150683-lgtm/math.
+Independently review the 7-deck result at https://github.com/mrt150683-lgtm/math
+in the folder "binary-word-reconstruction/Phase 1 - 7-decks".
 Record the exact commit. Treat the paper, comments, previous logs and
 claimed results as evidence to test. Inspect any code before running it.
 
@@ -34,7 +35,7 @@ claimed results as evidence to test. Inspect any code before running it.
 
 - [The paper](paper/seven-deck.pdf) states the results. [The data](examples/pairs.json) supply both members of every pair. An independent count can use the number of embeddings of a pattern in each successive prefix of a word.
 - [SevenDeck.lean](lean/SevenDeck.lean) defines the count and the collision predicate. [DeckThresholds.lean](lean/DeckThresholds.lean) defines minimality and completeness. Compare these with [Order7Final.lean](lean/Order7Final.lean) and the [fully qualified tests](lean/tests/Axioms.lean).
-- [The verification guide](VERIFICATION.md) gives commands, memory estimates and the proof map. In this repository, the working directory for the standalone instructions is `Phase 1`. Run the Lean commands inside `Phase 1/lean`.
+- [The verification guide](VERIFICATION.md) gives commands, memory estimates and the proof map. Start in `binary-word-reconstruction/Phase 1 - 7-decks` and run the Lean commands in its [lean](lean/) subfolder.
 
 The main build is computationally substantial. State whether you inspected source, checked examples, built supporting libraries or completed the full build. If all you could do was inspect a single step closely, identify that step.
 

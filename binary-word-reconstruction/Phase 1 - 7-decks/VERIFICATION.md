@@ -1,6 +1,6 @@
 # How to verify the 7-deck result
 
-Start in the `Phase 1` directory of the repository. The paper calls this the project root. In the standalone ZIP it is named `seven-deck`.
+Start in the repository’s `binary-word-reconstruction/Phase 1 - 7-decks` folder. The paper calls this the project root. In the standalone ZIP it is named `seven-deck`.
 
 There are two different checks. The short Python program counts the subsequences in each example. The Lean build proves that no collision occurs earlier and that the list is complete at length 48.
 

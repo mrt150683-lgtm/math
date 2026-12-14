@@ -41,7 +41,7 @@ The [one-bit criterion](lean/extras/OneBit.lean) is a separate corollary. It tak
 
 [Review prompt for people and agents](REVIEW.md) · [Standalone ZIP](downloads/seven-deck-v1.0.zip) · [ZIP checksum](downloads/seven-deck-v1.0.zip.sha256) · [Share image](share/seven-deck-share.png)
 
-The paper uses this folder as its project root. If you cloned the full repository, first run `cd "Phase 1"`. If you unpacked the standalone ZIP, enter the extracted `seven-deck` folder.
+The paper uses this folder as its project root. From the repository root, run `cd "binary-word-reconstruction/Phase 1 - 7-decks"`. If you unpacked the standalone ZIP, enter the extracted `seven-deck` folder.
 
 Check all 128 counts for each pair in a few moments with Python 3.8 or newer. No third-party packages are needed.
 
