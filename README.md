@@ -45,6 +45,14 @@ In Node-Kayles, a move deletes a vertex and its neighbours. Songsuwan’s first 
 
 [Read the preprint](node-kayles-songsuwan-c1/source/paper/Songsuwan-Conjecture-1.pdf) · [Check the recurrence in Lean](node-kayles-songsuwan-c1/source/lean/Result.lean) · [Download version 1.3](node-kayles-songsuwan-c1/downloads/Songsuwan-C1-v1.3.zip) · [ZIP checksum](node-kayles-songsuwan-c1/downloads/Songsuwan-C1-v1.3.zip.sha256)
 
+## [How many extra measurements identify a pattern?](ambiguity-guided-identification/)
+
+Even after testing every set of up to five sites, 28 different patterns on 32 sites can give the same parity counts. **Choosing the extra tests all at once takes six. Using the first three answers to choose the next two brings the total down to five.**
+
+The preprint introduces **Ambiguity-Guided Identification (A.G.I.)** and proves when a second round saves a measurement in this reconstruction problem.
+
+[Read the preprint](ambiguity-guided-identification/source/output/pdf/reconstruction.pdf) · [Explore A.G.I.](ambiguity-guided-identification/) · [Download version 1](ambiguity-guided-identification/downloads/Reconstruction-preprint-v1.zip) · [ZIP checksum](ambiguity-guided-identification/downloads/Reconstruction-preprint-v1.zip.sha256)
+
 ---
 
 **@quantum_states** · Poke about. You might find something interesting.

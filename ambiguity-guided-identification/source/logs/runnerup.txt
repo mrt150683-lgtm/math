@@ -1,0 +1,4 @@
+n=4, d=5, six parallel classes, 192 distinct translates
+n=5, d=6, 4 feasible forms, 32 orbits, 64 translates each, 32 differences, 5 fixed probes
+n=6, d=7, 28 feasible forms, 448 orbits, 128 translates each, 1024 differences, 10 fixed probes
+n=7, d=8, 448 feasible forms, 14336 orbits, 256 translates each, 32768 differences, 15 fixed probes

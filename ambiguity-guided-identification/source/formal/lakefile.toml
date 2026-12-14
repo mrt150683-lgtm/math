@@ -1,0 +1,20 @@
+name = "parity"
+version = "0.2.0"
+defaultTargets = ["TripleParity", "Moments", "Fold", "Pivot"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "TripleParity"
+
+[[lean_lib]]
+name = "Moments"
+
+[[lean_lib]]
+name = "Fold"
+
+[[lean_lib]]
+name = "Pivot"

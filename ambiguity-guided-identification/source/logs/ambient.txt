@@ -1,0 +1,6 @@
+d=5 single E11=0  dim(L,W,W0,W/L)=(5,9,4,4)  free=4/16 differences=4 span=2 probes=2
+d=5 single E11=1  dim(L,W,W0,W/L)=(5,9,4,4)  free=4/16 differences=4 span=2 probes=2
+d=6 single E11=1  dim(L,W,W0,W/L)=(6,13,7,7)  free=32/128 differences=32 span=5 probes=5
+d=7 single E11=0  dim(L,W,W0,W/L)=(7,18,11,11)  free=448/2048 differences=1024 span=10 probes=10
+d=7 single E11=1  dim(L,W,W0,W/L)=(7,18,11,11)  free=448/2048 differences=1024 span=10 probes=10
+d=5 six-class  dim(L,W,W0,W/L)=(5,8,3,3)  free=6/8 differences=8 span=3 probes=3

@@ -1,0 +1,7 @@
+Categories in order: c=0, c=1, c>=2
+n=4, 5 partitions, 30 staircases, counts=[1, 16, 13], maxima=[6, 4, 3]
+n=5, 7 partitions, 149 staircases, counts=[1, 37, 111], maxima=[10, 7, 5]
+n=6, 11 partitions, 796 staircases, counts=[1, 71, 724], maxima=[15, 11, 8]
+n=7, 15 partitions, 4693 staircases, counts=[1, 121, 4571], maxima=[21, 16, 12]
+n=8, 22 partitions, 30058 staircases, counts=[1, 190, 29867], maxima=[28, 22, 17]
+n=9, 30 partitions, 205378 staircases, counts=[1, 281, 205096], maxima=[36, 29, 23]

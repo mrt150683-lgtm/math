@@ -1,0 +1,6 @@
+Pairs, 1040 groups, sizes {1: 120, 2: 872, 3: 8, 4: 40}, 1136 ties
+  unrestricted, 111 useful masks, 0 of 128164707 size-5 subsets cover, optima 2 conditional and 6 fixed
+  adjacent, 72 useful masks, 0 of 156238908 size-6 subsets cover, optima 2 conditional and 7 fixed
+Pairs plus windows, 1756 groups, sizes {1: 1464, 2: 292}, 292 ties
+  unrestricted, 85 useful masks, 0 of 98770 size-3 subsets cover, optima 1 conditional and 4 fixed
+  adjacent, 53 useful masks, 0 of 2869685 size-5 subsets cover, optima 1 conditional and 6 fixed

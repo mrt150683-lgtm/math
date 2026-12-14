@@ -1,0 +1,15 @@
+Periodic colourings outside the free population = 512
+Free classes = 2032
+Exact pairs {1: 140, 2: 560, 4: 177, 8: 8}
+Parity through 2 {2032: 1}
+Parity through 3 {112: 1, 128: 7, 256: 4}
+Parity through 4 {1: 1792, 4: 48, 8: 6}
+Least odd order {3: 1920, 4: 112}
+  Singletons by least odd order {3: 1792}
+Parity through 5 {1: 2008, 2: 12}
+  Singletons by least odd order {3: 1920, 4: 88}
+  Row-major witness 00000011000000111111110011111100
+  Row-major witness 00110101001110101100101011000101
+  ((0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (2, 0)) gives [1, 0]
+Parity through 6 {1: 2032}
+  Singletons by least odd order {3: 1920, 4: 112}

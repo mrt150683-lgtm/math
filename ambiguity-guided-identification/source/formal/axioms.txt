@@ -1,0 +1,29 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib v4.19.0, commit c44e0c8ee63ca166450922a373c7409c5d26b00b
+
+TripleParity.lean  (exit 0)
+'TripleParity.reconstruct_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleParity.odd_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleParity.reconstruct_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleParity.reconstruct_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Moments.lean  (exit 0)
+'BinaryMoments.support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryMoments.affine_of_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryMoments.minimum_is_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Fold.lean  (exit 0)
+'OppositeFold.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OppositeFold.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OppositeFold.odd_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OppositeFold.folded_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OppositeFold.lift_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Pivot.lean  (exit 0)
+'BinaryPivot.quadratic_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPivot.dot_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPivot.kernel_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPivot.kernel_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPivot.missing_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPivot.agree_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPivot.two_batch' depends on axioms: [propext, Classical.choice, Quot.sound]

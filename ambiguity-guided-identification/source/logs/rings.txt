@@ -1,0 +1,6 @@
+Length 28: y[i]=x[24-i] modulo 28, no rotation, equal pair and triple counts, all 20,475 quartet parities match, (0,1,2,3,5) counts 1 and 0
+Length 8: 2 rotation classes, 3 prescribed bits, all distinct
+Length 16: 16 rotation classes, 21 prescribed bits, all distinct
+Length 32: 2048 rotation classes, 105 prescribed bits, all distinct
+Length 32, six-window histogram False: 1040 groups, 1136 ties, 111 useful masks, optima 2 after seeing data and 6 fixed
+Length 32, six-window histogram True: 1756 groups, 292 ties, 85 useful masks, optima 1 after seeing data and 4 fixed

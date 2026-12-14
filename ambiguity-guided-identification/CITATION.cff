@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "The cost of resolving an ambiguous reconstruction"
+message: "Please cite the preprint and credit the prior work discussed in the paper."
+type: software
+authors:
+  - name: "@quantum_states"
+version: "1"
+date-released: 2026-12-14
+preferred-citation:
+  type: generic
+  authors:
+    - name: "@quantum_states"
+  title: "The cost of resolving an ambiguous reconstruction"
+  year: 2026
+  month: 12
+  url: "https://github.com/mrt150683-lgtm/math/tree/main/ambiguity-guided-identification"
+  notes: "Preprint on Ambiguity-Guided Identification (A.G.I.) with computational checks and Lean proofs of individual steps."

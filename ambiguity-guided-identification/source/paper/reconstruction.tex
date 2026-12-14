@@ -1,0 +1,550 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{103049}
+\definecolor{teal}{HTML}{00696B}
+\definecolor{rust}{HTML}{A73D18}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={The cost of resolving an ambiguous reconstruction},pdfauthor={\detokenize{@quantum_states}},pdfsubject={Conditional reconstruction from parity counts on finite abelian groups}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Reconstruction from parity counts}
+\fancyhead[R]{\small\sffamily\color{teal}PREPRINT \quad / \quad 14 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Translation orbits and the cost of an extra measurement}
+\fancyfoot[R]{\small\sffamily\color{teal}Version 1 \quad / \quad \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\newcommand{\sect}[1]{\par{\sffamily\bfseries\color{ink}\LARGE #1\par}\vspace{3pt}}
+\newcommand{\subt}[1]{\par\medskip{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\C}{\mathbb Z}
+\newcommand{\Orb}{\mathcal O}
+\newcommand{\sig}{\sigma}
+\newcommand{\bin}[1]{\binom{#1}{2}}
+\newcommand{\dx}{\mathcal D}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\mref}[2]{\href{#1}{\textit{#2}}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont The cost of resolving an\\ambiguous reconstruction\par}
+{\sffamily\large\color{teal}When a second round of parity tests saves one bit\par}
+{\sffamily\color{ink}@quantum\_states\par}
+\vspace{3pt}
+
+Suppose a sensor can mark a handful of sites and count how often they are all occupied as the marks slide over a periodic pattern. It reports only whether the count is odd. If we know every answer for small sets of marks, how many larger tests will determine the pattern?
+
+\begin{center}
+\includegraphics[width=\linewidth]{grid.pdf}
+\end{center}
+{\small\textbf{Figure 1.} A pair on $\C/8\times\C/4$. Moving down four rows complements the bits. The patterns are distinct up to translation. Section 7 gives the complete count of ambiguities on this grid.}
+
+\subt{Main result}
+Consider binary patterns on a finite abelian group of $2^d$ sites. A specified element of order two complements each bit. No nonzero translation fixes the pattern. We seek its translation class. The observer sees all parities through order $d$ before choosing any further tests. Each new test marks exactly $d+1$ sites. Section 8 separately studies a list fixed before the initial data arrive.
+
+\textbf{Theorem 1.} Fix $d\ge5$, $n=d-1$ and $M=\bin{n}$. For each group, complementing element and attainable initial signature, minimise the worst number of further tests over the compatible patterns. Maximising these costs over the initial instances gives
+\[
+\boxed{\quad M\ \text{in one batch}\qquad M-1\ \text{in at most two batches}.\quad}
+\]
+The same instances attain both maxima. Even unrestricted adaptive yes/no questions need $M-1$ bits in the worst case. The next largest distinct one-batch cost is $\bin{n-1}$, except at $d=6$ where it is five. Section 5.3 also determines the second largest adaptive cost.
+
+At 32 sites, 28 classes can share the initial data. They need six tests chosen together. Three answers tell us which two tests to ask next. On the grid in Figure 1, each remaining tie needs just one six-site test.
+
+\textbf{Ambiguity-Guided Identification (A.G.I.)}\quad We use this name for a way of choosing measurements. First describe all the patterns that still fit the observations. Then identify which differences between them a permitted test can detect, and prove how many tests suffice and why fewer cannot work.
+
+\newpage
+\sect{1 \quad What a tie forces}
+
+Let $G$ be a finite abelian group of size $2^d$, written additively, and fix an element $h$ of order two. A pattern $x:G\to\F$ satisfies $x(i+h)=1+x(i)$. Its translates $T_gx(i)=x(i+g)$ form an orbit $\Orb_x$. We call the pattern \emph{free} when $|\Orb_x|=2^d$. Equivalence throughout means translation. An offset set $S\subseteq G$ gives the bit
+\[
+p_x(S)=\sum_{g\in G}\prod_{s\in S}x(g+s)\quad\text{in }\F,\qquad
+\sig_r(x)=(p_x(S))_{|S|\le r}.
+\]
+The \emph{order} is the number of marked sites. Repeating a site adds no information. Every signature of a nonfree pattern vanishes, because each translate appears an even number of times. Unless stated otherwise we promise freeness. The cost concerns probes only, with unlimited preprocessing of the given signature.
+
+\subt{From counts to points in the Boolean cube}
+For a free pattern the bit is the sum of the squarefree monomial $X_S$ over $\Orb_x\subseteq\F^G$. For distinct orbits, equality of signatures through $r$ means precisely that their union sums every polynomial of degree at most $r$ to zero in $\F$.
+
+\textbf{Lemma 2 (binary minimum weight, cf.\ [1]).} If a nonempty subset $U$ of a finite Boolean cube sums every monomial of degree less than $r$ to zero, then $|U|\ge 2^r$. Equality holds precisely for affine $r$-flats.
+
+\textit{Proof.} For $r=0$ this is immediate. For $r>0$ the constant monomial forces even size, so some coordinate takes both values. Multiply each lower-degree test of degree less than $r-1$ by the indicator of either coordinate value. Both slices satisfy the preceding bound, proving the inequality by induction.
+
+Suppose $|U|=2^r$. For $a,b\in U$, put $v=a+b$. The symmetric difference of $U$ and $U+v$ annihilates every polynomial $P$ of degree at most $r$, since $P(X)+P(X+v)$ has degree less than $r$. The sets meet at $a$, so this difference has size less than $2^{r+1}$. It must be empty. Translating $U$ to contain zero now gives a subspace. Conversely, a polynomial restricted to an affine $r$-flat has degree no larger than before. Each monomial of degree below $r$ misses a free coordinate and sums to zero. \hfill$\square$
+
+\textbf{Consequence.} Every free orbit is determined by $\sig_{d+1}$. Two distinct free orbits agree through $d$ exactly when their union is an affine $(d+1)$-flat. Indeed the union has size $2^{d+1}$. A set of $d+1$ coordinates giving a bijective projection of the flat reads the all-ones vector exactly once, separating the two orbits.
+
+\subt{Order and cost are different}
+A \emph{fibre} $F$ consists of the free translation classes with a given $\sig_d$ for fixed $G,h$. A strategy knows $G,h,\sig_d$ and must identify every member of $F$. A batch fixes all its tests before any of its answers arrive. Define
+\[
+\tau(F)=\min_{\rm lists}|\text{list}|,\qquad
+\beta(F)=\min_{\rm two\ batches}\max_{x\in F}\#\text{tests on }x,\qquad
+\alpha(F)=\min_{\rm trees}\text{depth}.
+\]
+Only successful strategies enter these minima. A second batch may depend on all first answers. A tree may branch after every answer. A list separating $F$ can be built by refining one nonsingleton block at a time, using only the known candidates. Thus
+\[
+\lceil\log_2|F|\rceil\le\alpha(F)\le\beta(F)\le\tau(F)\le |F|-1.
+\]
+Theorem 1 maximises each minimum separately over $(G,h,F)$ for a fixed $d$.
+
+\newpage
+\sect{2 \quad Choosing the last measurements}
+In A.G.I. the starting point is the whole fibre for the observed data. For a fixed list, every pair in that fibre must disagree on at least one answer. After a batch of tests, only the pairs still compatible with the answers need to be separated.
+
+A singleton needs no further test. Any pair, including a nonparallel pair, needs just one by Lemma 2. If a fibre has at least three orbits, pick three distinct members, $A,B,C$. The flats $A\cup B$ and $A\cup C$ intersect in $A$, which is therefore an affine $d$-flat. Its complement in $A\cup B$ is the other coset of its direction $L$. Every orbit in the fibre is consequently a parallel coset of the same $L$.
+
+\subt{Reading coordinates of one representative}
+Fix $x$ with $\Orb_x=x+L$. The space $L$ is translation invariant, contains the constant one function by the half-turn, and each member is $h$-periodic since it is a difference of complementary patterns. Regard $L$ as a $d$-dimensional space of functions on $H=G/\langle h\rangle$. Set
+\[
+W=\{w:H\to\F\mid T_gw+w\in L\text{ for every }g\in H\}.
+\]
+For any other compatible $y$, $w=x+y$ descends to $H$ and lies in $W$, since both $T_gx+x$ and $T_gy+y$ lie in $L$. Also $L\subseteq W$.
+
+Choose $d$ sites $P$ whose coordinate evaluations give an isomorphism $L\to\F^d$. Every coset has a unique representative equal to one on all of $P$. For a further site $j$ the probe $P\cup\{j\}$ reads its $j$th coordinate exactly. Differences of the chosen representatives lie in
+\[
+W_0=\{w\in W:w|_P=0\},\qquad \dim W_0=\dim W-d.
+\]
+Choose a basis of the dual of $W_0$ among its coordinate evaluations. Those sites separate the representatives. All choices can be made before any extra probe is read. This gives $\tau(F)\le\dim(W/L)$. Freeness can exclude whole directions of variation, as we will see in Section 5.2.
+
+\subt{How to find the direction}
+Enumeration of compatible orbits is permitted, but in the parallel case $L$ can also be read from the initial bits. On a $d$-flat the bit at $P$ is one precisely if its $d$ coordinates are independent on $L$. A deficient projection has either zero or an even number of preimages of the all-ones vector. Fix $P$ with bit one. Replacing each member of $P$ in turn by site $j$ gives the coordinates of evaluation at $j$ in the pivot basis, by the determinant expansion over $\F$.
+
+Even recognizing the flat case is possible from these data. A free orbit is a $d$-flat if and only if every bit below order $d$ is zero, by Lemma 2. For a nonflat pair this argument gives no fast way to find the two candidates. The bound on probes does not bound running time.
+
+\subt{A reusable lower-bound test}
+Suppose a fibre has distinct parameter values $K\subseteq V$ for a binary vector space $V$, and every permitted answer is affine on the parameters. A list with linear part $D$ separates exactly when
+\[
+\ker D\cap (K+K)=\{0\}.
+\]
+Indeed a collision gives a nonzero sum of two parameters in the kernel and conversely. If $K+K=V$, a successful list needs at least $\dim V$ probes. When the available linear parts span the dual, a basis attains this bound. Sections 4--5 apply this criterion to alternating forms and Section 9 applies it to reflection choices.
+
+\newpage
+\sect{3 \quad A dimension bound for the ambiguity}
+
+\textbf{Lemma 3.} Let $H$ be finite abelian of order $2^n$ and let $L\subseteq\F^H$ be invariant under translations, of dimension $n+1$. For $W$ as in Section 2,
+\[
+\dim(W/L)\le \bin{n}.
+\]
+
+\textit{Proof.} Pair functions with the group algebra $R=\F[H]$ by evaluating on the group basis, so $\langle[g],w\rangle=w(g)$. Put $I=L^\perp$. It is an ideal because multiplication by a group element transposes to translation. Let $J$ denote the augmentation ideal, spanned by $[g]+[0]$. For $u\in I$,
+\[
+\langle ([g]+[0])u,w\rangle=\langle u,T_gw+w\rangle.
+\]
+Thus $W=(JI)^\perp$, so $\dim(W/L)=\dim(I/JI)$. This is at most the number of elements of any generating set of $I$, since $R/J=\F$.
+
+\subt{Counting generators in a truncated polynomial ring}
+Write $H$ as a product of cyclic groups of orders $2^{a_i}$ for $1\le i\le s$, where $a_i\ge1$ and $\sum_i a_i=n$. Sending $y_i$ to the corresponding group generator plus the identity identifies
+\[
+R\simeq\F[y_1,\ldots,y_s]/(y_1^{2^{a_1}},\ldots,y_s^{2^{a_s}}).
+\]
+The relations follow by squaring and the map is surjective between spaces of equal dimension. Use only monomials surviving these truncations. Order them by increasing total degree, then lexicographically. Throughout, the leading term is the \emph{first} nonzero term, of least degree. Let $D$ be the monomials that are not leading terms of nonzero members of $I$. Row reduction gives $|D|=\dim R/I=n+1$.
+
+The set $D$ is closed under taking divisors. Multiplying a leading term by a monomial preserves it as the leading term of the product if it survives truncation. Let $B$ consist of divisibility-minimal monomials outside $D$. For each $b\in B$, choose an element of $I$ leading at $b$. These choices generate $I$ by repeatedly cancelling the leading term, which moves strictly later in this finite order at every step.
+
+\subt{An injection into unordered pairs}
+Consider $B\cup(D\setminus\{1\})$. At most $s+\#\{i:a_i\ge2\}\le n$ elements are variables or squares of variables. Each remaining monomial splits as a variable times a \emph{different} nonconstant monomial, both in $D$ by minimality or divisor closure. Choose one such split. The unordered pair determines its product, so this injects the remainder into pairs of the $n$ nonconstant members of $D$. Hence
+\[
+|B|+n\le n+\bin{n}.
+\]
+Taking $n=d-1$ gives the one-batch bound of Theorem~1. \hfill$\square$
+
+\newpage
+\sect{3.1 \quad A sharper generator count}
+
+Let $M=\bin{n}$ and $N=\bin{n-1}$ for $n\ge4$. Among the $n$ nonconstant members of $D$, let $t$ be variables and $c=n-t$ be monomials of degree at least two. Call the latter \emph{composite}. We refine the count in Section 3 by looking at immediate divisors.
+
+\textbf{Claim.} If $c\ge2$, then
+\[
+\dim(W/L)\le |B|\le\bin{n-2}+2=N-(n-4).
+\]
+The bound is sharp for the dimension in Lemma 3.
+
+\textit{Proof.} As before, consider $B\cup(D\setminus\{1\})$. Variables and squares of variables account for at most $n$ terms. Mixed quadratics account for at most $\bin{t}$, since their factors must belong to $D$. Let $p$ count the composites in $D$ that are pure powers.
+
+\subt{Recovering a product from two divisors}
+A monomial of degree at least three involving two or more variables has two distinct immediate divisors obtained by removing one factor in two different ways. Both belong to $D$ and are composite. Their least common multiple is the original monomial. Hence choosing one such pair per monomial gives an injection. The two divisors cannot both be pure powers, since they have a common factor of positive degree. This gives at most $\bin{c}-\bin{p}$ monomials.
+
+Each remaining pure power of degree at least three has a different immediate predecessor among the $p$ pure composites. Subtracting the $n$ nonconstant members of $D$ gives
+\[
+ |B|\le\bin{t}+\bin{c}+p-\bin{p}
+       \le\bin{t}+\bin{c}+1.
+\]
+For $t,c\ge2$ the difference between $\bin{n-2}+2$ and this last expression is $(t-2)(c-2)\ge0$. If $t=1$, the injection of Section 3 misses all $\bin{c}$ pairs of composites. Thus $|B|\le M-\bin{n-1}=n-1\le\bin{n-2}+2$.
+
+For sharpness take $H=(\C/4)^2\times\F^{n-4}$. Let $D$ consist of $1$, all $n-2$ variables and the squares of the two cyclic variables. The complementary monomial ideal has all mixed quadratics and the two cubes as minimal generators. Their classes are a basis modulo $JI$. This establishes sharpness for $\dim(W/L)$ alone. \hfill$\square$
+
+\subt{What remains}
+If $c=0$, all $n$ variables occur, so $H$ is elementary abelian. The least-degree convention gives $I\subseteq J^2$, hence equality by colength. All second differences vanish on $L$, which is exactly the affine functions on $\F^n$ (Section 4). For $c=1$ the border can reach $N+1$. For instance in $\C/4\times\F^{n-2}$, keep $1$, all variables and the square of the cyclic variable. The border consists of the $N$ mixed quadratics and the cube. Sections 3.2 and 5.2 explain how freeness reduces the actual cost.
+
+\newpage
+\sect{3.2 \quad When only one composite survives}
+
+Suppose $c=1$ and the direction $L$ arises from a free orbit $f+L$. We determine the quotient group and the direction together, using freeness. Write $\Delta_g=T_g+1$.
+
+\subt{The group inside the quotient algebra}
+Let $S=R/I$, with $\mathfrak m$ the image of $J$. The ideal $J$ is nilpotent by the truncations, so $I\subseteq J$ and the units of $S$ are $1+\mathfrak m$. There are $2^n$ such units. The map $H\to S^\times$ taking $u$ to the image of $[u]$ is injective. Indeed, if $[u]+[0]\in I$, the ideal property gives $\Delta_u L=0$. For a lift $g$ of $u$ and every $v\in G$,
+\[
+\Delta_v\Delta_g f=\Delta_g\Delta_v f=0
+\]
+because $\Delta_v f\in L$. Hence $\Delta_g f$ is constant, so $g$ or $g+h$ fixes $f$. Freeness forces $u=0$. The map is therefore bijective.
+
+The sole composite is quadratic by divisor closure. The least-degree convention implies that the image of $J^j$ has basis the members of $D$ of degree at least $j$, since reduction never lowers degree. Indeed, cancelling a leading term introduces only later monomials, all of equal or higher degree. Thus $\mathfrak m^2$ is a line and $\mathfrak m^3=0$. Choose coordinates $(p,r)$ on $\mathfrak m$ with $r$ on that line and $p\in\F^{n-1}$. Multiplying units gives the group law
+\[
+(p,r)+(u,s)=(p+u,r+s+p^\top B u)
+\]
+for a nonzero symmetric matrix $B$ representing multiplication into $\mathfrak m^2$. Every function in $L=I^\perp$ evaluates a linear functional on $S$ at these units. As their constant coordinate is one and all $(p,r)$ occur, $L$ consists of all affine functions of $(p,r)$.
+
+\subt{Commuting translations force rank one}
+Write $\beta_g$ for the coefficient of $r$ in $\Delta_g f$, and $p_g$ for the first coordinates of the image of $g$ in $H$. Equating the linear terms in $\Delta_v\Delta_g f=\Delta_g\Delta_v f$ gives
+\[
+\beta_g Bp_v=\beta_v Bp_g.
+\]
+The functions $\Delta_g f$ run through $L$, so some $\beta_g=1$. Every $Bp_v$ is then a multiple of $Bp_g$, hence $B$ has rank one. Over $\F$ a symmetric matrix of rank one is $ll^\top$ for a nonzero vector $l$. Use $b=l^\top p$ as the first coordinate, writing the rest as $z\in\F^{n-2}$. As $Bp_g\ne0$, $b_g=1$ and the identity gives $\beta_v=b_v$. Consequently $H$ is $\C/4\times\F^{n-2}$ in the digits $(b+2r,z)$.
+
+Lift the cyclic generator to $a\in G$. As $\beta_a=1$, we have $\Delta_{2a}f=\Delta_a^2 f=b+\lambda$ for a constant $\lambda$. Thus $\Delta_{4a}f=0$ and $a$ has order four. The map $G\to H\to\C/4$ sending $a$ to $1$ restricts to an isomorphism on $\langle a\rangle$, so $G$ is its direct product with the kernel. The kernel contains $h$ and has elementary quotient by $\langle h\rangle$. Section 5.2 will use this splitting.
+
+\newpage
+\sect{4 \quad Classifying the hardest instances}
+
+Consider the case $c=0$ of Section 3.1, with $H=\F^n$ and $L$ affine. Since $2G\subseteq\langle h\rangle$, the cyclic decomposition of $G$ has at most one factor of order four and none of higher order. If there is a factor of order four, its double generates $\langle h\rangle$. Thus, up to isomorphism,
+\[
+G=\C/2^a\times\F^{d-a},\qquad h=(2^{a-1},0),\qquad a\in\{1,2\}.
+\]
+Label each site by $(t,p)$, where $t$ is the top bit of the cyclic component and $p$ consists of the other $n$ bits. When $a=2$ the first bit of $p$ is the low cyclic bit. In these coordinates the group law is
+\[
+(t,p)+(s,u)=(t+s+p^\top E u,\ p+u)
+\]
+with $E=0$ for $a=1$ and only $E_{11}=1$ nonzero for $a=2$. The extra product is the binary carry.
+
+For a symmetric zero-diagonal (alternating) matrix $A$ of size $n$, set
+\[
+Q_A(p)=\sum_{i<j} A_{ij}p_i p_j,\qquad x_A(t,p)=t+Q_A(p).
+\]
+Translation by $(s,u)$ adds the affine function $s+Q_A(u)+p^\top(A+E)u$. Call $A$ feasible if $A+E$ is nonsingular. Then the orbit is $x_A+L$ for $L$ the space of all affine functions of $p$. Each such orbit is free and complementary. Different feasible matrices give different cosets by uniqueness of multilinear polynomials on the cube. The union of any two is an affine $(d+1)$-flat, so they all have the same initial data.
+
+\subt{Why this is the entire fibre}
+Conversely, take any orbit with this direction. Its representative has form $t+f(p)$ by complementation. Its translate differences are affine in $p$. Removing the carry shows that $f(p+e_j)+f(p)$ is affine for every coordinate vector $e_j$. In multilinear form this difference removes $p_j$ from each monomial containing it and deletes the others. Thus $f$ has degree at most two. Removing the affine part stays in the orbit, so freeness forces $A+E$ nonsingular. Every orbit tied with one such orbit is the other half of an affine $(d+1)$-flat, hence has the same direction.
+
+\subt{Explicit readout}
+Use the $d$ pivot sites with $t=0$ and $p=0,e_1,\ldots,e_n$. The unique translate occupying all pivots adds the constant one to $x_A$. Appending the site $(0,e_i+e_j)$ therefore returns $1+A_{ij}$. These $\bin{n}$ answers identify the orbit.
+
+\textbf{Every allowed test is affine.} Any $(d+1)$-site query is affine in the entries of $A$. Restrict $L$ to the probed sites. If the restriction has a kernel, every nonempty solution set has even size. Otherwise its image is a hyperplane in $\F^{d+1}$, and membership of the required vector $\id+x_A|_S$ is one affine bit.
+
+\newpage
+\sect{5 \quad Why a fixed list needs every bit}
+
+An alternating form of rank $2r$ admits a basis exhibiting $r$ hyperbolic pairs and a radical. Indeed, choose two vectors pairing to one, split off their nondegenerate plane and repeat on its orthogonal complement. In particular, every odd-dimensional alternating matrix is singular.
+
+\subt{The exact feasibility condition}
+For $a=2$, expansion at the changed diagonal entry gives $\det(A+E)=\det A+\det A_{\widehat 1}$, where the subscript deletes the first row and column. Thus for even $n$ both groups require precisely that $A$ be invertible. For odd $n$ the elementary group has no feasible matrix, while $a=2$ requires exactly that $A_{\widehat 1}$ be invertible. Its omitted off-diagonal entries are arbitrary.
+
+In every nonempty case the constraint is invertibility of one alternating block of size $q=2\lfloor n/2\rfloor\ge4$. Such blocks exist by pairing basis vectors. The affine direction is intrinsic to the quotient. Section 4 therefore gives one such fibre for each permitted group with its marked involution.
+
+\textbf{Lemma 4.} In these cases every alternating $n\times n$ matrix over $\F$ is a sum of two feasible matrices.
+
+\textit{Proof.} It suffices to decompose the prescribed $q\times q$ block into two invertible alternating matrices. Split the unconstrained entries arbitrarily. Write $2r$ for the block rank. Congruence preserves sums and nonsingularity, so work in the basis just described.
+
+For $r=0$ take the same nonsingular alternating form twice. For $r=1$, put the prescribed form on the first two coordinates of a four-space, zero on the other two. The matrix
+\[
+\begin{pmatrix}0&I_2\\ I_2&0\end{pmatrix}
+\]
+and its sum with the prescribed form are both nonsingular, as is seen from the bottom block equation followed by the top. Use a common nonsingular alternating form on the remaining even-dimensional space.
+
+For $r\ge2$ write the nondegenerate part as $J(I_r)$ where
+\[
+J(U)=\begin{pmatrix}0&U\\U^\top&0\end{pmatrix}.
+\]
+Choose the companion matrix $U$ of $X^r+X+1$. Neither zero nor one is a root, so $U$ and $U+I_r$ are invertible. Then $J(U)+J(U+I_r)=J(I_r)$. Again use a common nonsingular alternating form on the radical. \hfill$\square$
+
+\textbf{One-batch lower bound.} A list of fewer than $\bin{n}$ affine bits on the $\bin{n}$-dimensional space of alternating matrices has a nonzero vector in the kernel of its linear part. By Lemma 4 this vector is the difference of two feasible matrices. They share the initial data and all the extra answers. Together with the readout in Section 4, this proves $\tau(F)=M$. \hfill$\square$
+
+\subt{Two small instances}
+For $d=5$ both groups in Section 4 give the same 28 feasible matrices. For $d=6$ there are $16\cdot28=448$ classes from four extra unconstrained entries. The program \texttt{sharp.py} tests the difference sets of sizes 64 and 1,024 and checks the prescribed probes against translations. The minimum list lengths are six and ten.
+
+\newpage
+\sect{5.1 \quad How a second batch saves one bit}
+
+The lower bound in Section 5 uses a single linear map on the whole fibre. After the first answers arrive, a smaller set of candidates can admit a shorter test list. We now show exactly how much this helps in the worst case.
+
+\subt{An explicit two-batch strategy}
+Each matrix entry below is available by complementing one parity answer from Section 4. Single out the first row and column of the required invertible $q\times q$ block. Write it as
+\[
+C=\begin{pmatrix}0&w^\top\\ w&B\end{pmatrix}.
+\]
+\textbf{First batch.} Ask for all $M-(q-1)$ entries outside $w$, counting each symmetric pair once. This reveals $B$ and any unconstrained entries. Since $B$ is alternating of odd size, choose $0\ne v\in\ker B$. We must have
+\[
+w^\top v=1,
+\]
+since otherwise $C$ would kill the nonzero vector $(0,v)$. In particular two different nonzero kernel vectors are impossible, as their sum would contradict the same equation.
+
+\textbf{Second batch.} Choose any $j$ with $v_j=1$. Read the $q-2$ other entries of $w$ together and set $w_j=1+\sum_{i\ne j}w_i v_i$. All choices for this batch use only $B$. The total cost is $M-1$.
+
+\subt{Why even full adaptivity cannot save another bit}
+Choose a uniform alternating matrix $C$ of size $q$. For each fixed nonzero $u$, the probability that $Cu=0$ is $2^{1-q}$. Change basis to put $u$ first, then the $q-1$ off-diagonal entries in the first column are independent fair bits. Thus the expected number of nonzero null vectors is $(2^q-1)2^{1-q}<2$. A singular $C$ has at least three, since its rank and size are even. The nonsingular fraction therefore exceeds $1/3$.
+
+Unconstrained entries do not change that fraction. The fibre has more than $2^M/3>2^{M-2}$ members, so even a tree of arbitrary yes/no questions needs depth at least $M-1$. Thus $\beta(F)=\alpha(F)=M-1$ here. A singleton costs zero and every pair costs one, even if nonparallel. All other fibres outside Section 4 cost at most $N$ in one batch by Sections 3.1 and 5.2. \hfill$\square$
+
+\subt{The five questions at 32 sites}
+Read $A_{23},A_{24},A_{34}$. Then $v=(A_{34},A_{24},A_{23})$ lies in the kernel of $B$ and is nonzero by feasibility. For example, if the three entries were $(1,0,1)$, we would know $A_{12}+A_{14}=1$. Ask for $A_{12}$ and $A_{13}$ and infer $A_{14}$. All seven nonzero first transcripts occur, each with four completions. This also counts the 28 classes directly.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Sites & Classes in one hardest fibre & Fixed & Batch 1 & Batch 2 & Total\\
+\midrule
+32 & 28 & 6 & 3 & 2 & 5\\
+64 & 448 & 10 & 7 & 2 & 9\\
+128 & 13,888 & 15 & 10 & 4 & 14\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small The program \texttt{adaptive.py} recovers every matrix in these three cases. Flipping just the inferred entry and its symmetric mate always makes the block singular.}
+
+\newpage
+\sect{5.2 \quad From possible differences to valid patterns}
+
+In the single-composite case of Section 3.2 put $k=n-2$. We have $\C/4$ times a group of order $2^{k+1}$ as in Section 4. Write sites as $(b,r,t,z)$, with $b+2r$ the first cyclic coordinate and $(t,z)$ in the other factor with carry matrix $E$. The direction $L$ consists of all affine functions of $b,r,z$. A linear change of basis in $z$ preserves this description.
+
+\subt{Why the dimension bound loses information}
+For $w\in W$, each difference in a $z_i$ direction is affine. No monomial in $w$ of degree at least three can contain any $z_i$, so $w$ has degree at most two. Let $a$ add one to $b+2r$. Then
+\[
+\Delta_a(rz_i)=bz_i,\qquad \Delta_a(br)=r,\qquad \Delta_a(bz_i)=z_i.
+\]
+The terms $rz_i$ are therefore forbidden. Conversely all remaining quadratics have affine differences along the generators and hence along every translation. Modulo $L$ this gives the basis
+\[
+ br,\qquad bz_i\ (1\le i\le k),\qquad z_i z_j\ (1\le i<j\le k).
+\]
+In particular $\dim(W/L)=1+k+\bin{k}=N+1$. The bound in Section 2 counts every direction in this space, including one that freeness forbids us to vary.
+
+\subt{Which coefficients can vary}
+Complementation gives $f=t+F(b,r,z)$. All differences of $t$ are affine, so $F\in W$. By Section 3.2, $\Delta_{2a}f=b+\lambda$. Since $2a$ flips $r$, the coefficient of $br$ must be one. Removing the affine part within the orbit now leaves
+\[
+f_{u,A}=t+br+b\,u^\top z+Q_A(z),\qquad u\in\F^k,
+\]
+where $A$ is alternating of size $k$. Translation by $(B,R,s,w)$ sends the first digits to $b+B,r+R+bB$. The difference is a constant plus
+\[
+B r+(R+u^\top w)b+z^\top\bigl(Bu+(A+E)w\bigr).
+\]
+Read $B$ from the coefficient of $r$, then solve for $w$ and $R$. Thus all linear parts occur exactly once as $(B,R,w)$ varies if and only if $A+E$ is invertible. Varying $s$ supplies either constant. These feasible parameters give distinct parallel orbits and exhaust the fibre.
+
+\subt{Explicit probes}
+Use the $d$ pivots at $t=0$ with $(b,r,z)$ zero or a unit vector. Only the representative $1+f_{u,A}$ occupies all pivots. Appending one site per test gives
+\[
+(1,0,0,e_i)\ \longmapsto\ 1+u_i,\qquad
+(0,0,0,e_i+e_j)\ \longmapsto\ 1+A_{ij}.
+\]
+These $N$ tests suffice. Section 4's hyperplane argument makes every allowed answer affine in the parameters.
+
+\textbf{Computational check.} Starting with one orbit at 64 sites, \texttt{ambient.py} solves for $W$ without using the matrix condition. Exactly 32 of the 128 cosets give free patterns. At 128 sites it finds 448 free classes among 2,048 cosets for either carry. The next section explains both counts.
+\newpage
+\sect{5.3 \quad The second largest costs}
+
+\textbf{Corollary.} Fix $d\ge5$. For each of $\tau,\beta,\alpha$ separately, list its distinct values over all $(G,h,F)$ in decreasing order. The table gives the second entry in each list. The two adaptive models agree at this level as well as at the maximum.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Sites & One batch $\tau$ & Two batches $\beta$ & Decision tree $\alpha$\\
+\midrule
+$32$ & 3 & 3 & 3\\
+$64$ & 5 & 5 & 5\\
+$2^d$ for $d\ge7$ & $N$ & $N-1$ & $N-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $N=\bin{n-1}$ and $n=d-1$. Remove the extremal fibres of Sections 4--5.1, which attain both maxima. Singletons and pairs cost at most one. When $c\ge2$, Section 3.1 gives costs at most $3,5,N-2$ respectively in the three rows. It remains to examine $c=1$ and supply witnesses.
+
+\subt{A smaller alternating block}
+For $d\ge7$ we have $k=n-2\ge4$. Section 5.2 leaves $k$ unrestricted bits of $u$ and one feasible alternating matrix of size $k$. Lemma 4 and the free choice of $u$ make their differences fill all $N$ coordinates. Thus a fixed list needs $N$ tests. Include all $k$ probes for $u$ alongside the first batch for $A$ in Section 5.1. Only the remaining probes for $A$ depend on the first answers. The total is $k+\bigl(\bin{k}-1\bigr)=N-1$. The same density argument gives more than $2^N/3$ classes, forcing at least $N-1$ binary questions. Such fibres exist by the product construction in Section 5.2, using zero carry for even $k$ and the nonzero carry for odd $k$. At $k=4$ either carry gives $2^4\cdot28=448$ classes.
+
+For $d=6$, $k=3$. Only the nonzero carry is possible. Expansion at the changed diagonal gives $A_{23}=1$ as the exact feasibility condition. Thus the seven coordinates in $W/L$ lose two degrees of freedom, $br$ and $A_{23}$. Five tests read the remaining coefficients, and 32 classes require five. For $d=5$, $k=2$ forces $A_{12}=1$ with either carry, leaving just two tests in this family.
+
+\subt{An explicit six-class example at 32 sites}
+For $d=5$ take $\C/4\times\C/4\times\C/2$ in digits $(x+2r,y+2s,t)$ with $h$ flipping $t$. Put $U=r+xy$, $V=s+xy$ and $L=\langle1,x,y,U,V\rangle$. With $(P,Q)\ne(0,0)$ and $T$ arbitrary use
+\[
+f=t+r(Px+(P+Q)y)+s(Qx+Py)+Txy.
+\]
+Unit steps in the cyclic factors add $PU+QV+Ty$ and $(P+Q)U+PV+Tx$. Double steps add $Px+(P+Q)y$ and $Qx+Py$. Both coefficient matrices have determinant $P+PQ+Q=1$. Translations preserve $L$ and leave its $U,V$ coefficients unchanged. Thus unit steps realise all $U,V$ coefficients, double steps supply both low bits and $h$ supplies the constant. The orbit is $f+L$. Coefficients of $rx,sy,sx$ determine $P,Q$, and $xy\notin L$, giving six cosets. Counting forces at least three tests, even for a tree. Here $H$ has two factors of order four, ruling out $c=0,1$ by Sections 3.1--3.2. Thus the whole fibre admits a list of at most three tests. This proves the remaining case of Theorem~1 and the assertion above. \hfill$\square$
+
+\newpage
+\sect{6 \quad A different route for low-order data}
+Some groups allow reconstruction much earlier. We adapt the regularity argument for triple correlations [5,12,14] to parities. Simon [5, Theorem 2.31] already proves the needed modular invertibility. Our use of it is to fold a complementary pattern into an odd signal on the quotient.
+
+\textbf{Lemma 5.} On a finite abelian 2-group $H$, the triple parities
+\[
+T_z(a,b)=\sum_{i\in H} z(i)z(i+a)z(i+b)
+\]
+for all $a,b$, including repeats, determine any odd-weight $z:H\to\F$ up to translation.
+
+\textit{Proof.} Write $Z(s)=\sum_i z(i)s^i$ in $\F[H]$, with $s^is^j=s^{i+j}$. Raising to a power of two annihilating $H$ gives $1$ by odd weight. In particular $Z$ is a unit. The coefficient array of $Z(s)Z(t)Z((st)^{-1})$ in $\F[H\times H]$ is $T_z$.
+
+For matching data from $Y$ put $U=Y/Z$. Then $U(s)U(t)U((st)^{-1})=1$. Here $U(1)$ is the augmentation, the sum of the coefficients of $U$. It equals one since $T_z(0,0)$ gives the weight parity of both signals. Setting $t=1$ gives $U(s)U(s^{-1})=1$, hence $U(s)U(t)=U(st)$. For distinct $i,j$ the coefficient of $s^it^j$ forces $u_i u_j=0$. Thus $U$ is a single group element. \hfill$\square$
+
+\textbf{Proposition 6 (folding).} Suppose $p_x(A)=1$ for some $r$-site set $A$, $r\ge2$. Then $\sig_{3r-2}(x)$ determines the complementary pattern up to translation.
+
+\textit{Proof.} Put $f(i)=\prod_{a\in A}x(i+a)$ and $z(\bar i)=f(i)+f(i+h)$ on $H=G/\langle h\rangle$. Over $\F$, expanding $\prod_{a\in A}(1+x(i+a))$ cancels the leading product in $z$, leaving degree at most $r-1$. This signal has odd weight by hypothesis. For offsets lifted arbitrarily to $G$,
+\[
+T_z(\bar a,\bar b)=\sum_{i\in G} f(i)z(\overline{i+a})z(\overline{i+b}).
+\]
+Pairing the terms at $i$ and $i+h$ proves the identity. Its expansion uses only the observed bits, since $r+2(r-1)=3r-2$. Lemma 5 fixes $z$ up to translation. Align two candidates accordingly, lifting the shift to $G$.
+
+For any generator $g$ of a chosen generating set, $D_g(\bar i)=x(i)+x(i+g)$ is well defined. The measurements also give
+\[
+\sum_{\bar i\in H}z(\overline{i+a})D_g(\bar i)
+=\sum_{i\in G} f(i+a)(x(i)+x(i+g))
+\]
+at cost at most $r+1$ in order. The translates of $z$ form a basis because $Z$ is a unit. These equations determine every $D_g$. Following edges recovers $x$ up to one global bit, absorbed by translation through $h$. \hfill$\square$
+
+\newpage
+\sect{7 \quad What the two-dimensional test found}
+
+The cyclic observation behind Section 6 used a single cyclic direction. To test whether the method survives a change of geometry, we fixed $G=\C/8\times\C/4$ and $h=(4,0)$. The local plan in \texttt{study/torus-plan.md} predicted that at least half the free orbits would have an odd count at order at most three. This was an internal prospective test. The analysis of sharpness at orders five and six followed the enumeration.
+
+\subt{A complete population}
+Of the $2^{16}$ labelled choices, 512 are periodic. They make up eight orbits of size 8 and 28 of size 16. All 36 give zero at every parity order. The remaining 65,024 patterns form 2,032 free orbits. Of these, 1,920 have their first odd count at order three and 112 at order four. The observed fraction $1,920/2,032$ is about $94.5\%$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Data on free orbits & Unique & Ambiguous groups (number $\times$ size)\\
+\midrule
+Exact pair counts & 140 & $560\times2,\;177\times4,\;8\times8$\\
+Parity through two & 0 & $1\times2,032$\\
+Parity through three & 0 & $1\times112,\;7\times128,\;4\times256$\\
+Parity through four & 1,792 & $48\times4,\;6\times8$\\
+Parity through five & 2,008 & $12\times2$\\
+Parity through six & 2,032 & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact pair row uses a separate observation model. For any offset $a$, write $P(a)$ for the integer count at $0,a$. Expanding on the complementary translate gives $2C(0,a,b)=P(a)+P(b)+P(b-a)-|G|/2$ for the integer triple count. Thus exact triple counts add nothing to that row.
+
+\subt{Six sites can be necessary}
+The strings below give the grids in Figure 1 in row-major order.
+\begin{center}
+\ttfamily
+A\quad 0000 0011 0000 0011 1111 1100 1111 1100\\
+B\quad 0011 0101 0011 1010 1100 1010 1100 0101
+\end{center}
+The six offsets $(0,0),(0,1),(0,2),(1,0),(1,1),(2,0)$ give integer counts 1 and 0. Their parities through five agree. Each of the twelve final pairs can be resolved by one suitably chosen test, by Section 1. The six-bit worst case at 32 sites in Theorem 1 occurs on a different group.
+
+\textbf{What the prediction missed.} Folding provides bounds of seven and ten for the two classes of odd counts. Direct separation is stronger here. All first-odd-three cases are unique through five. For the other 112 cases, 88 are unique through five and 24 require six. Coverage by a proof technique and the best measurement order are separate outcomes.
+
+\newpage
+\sect{7.1 \quad All abelian groups on 32 sites}
+
+There are seven abelian groups of order 32 and twelve cases once a complementing element is marked. Here we count the translation classes in each case. We use automorphisms only to select the marked element. We never identify patterns under a change of axes.
+
+\subt{Why twelve cases suffice}
+Write the group as a product of cyclic factors and let $2^a$ be the smallest order of a factor supporting a nonzero component of $h$. Then $a-1$ is the largest $j$ with $h\in2^jG$, an invariant. Conversely, a generator of that factor may be replaced by itself plus $2^{b-a}$ times a generator of any other factor of order $2^b\ge2^a$. This invertible change adds the desired half-turn on the second factor. Repeating it gives every $h$ with that invariant.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrrlcc@{}}
+\toprule
+Cyclic orders & Mark & Free & Fibre size $\mapsto$ count & List & Adaptive\\
+\midrule
+$32$ & 32 & 2,048 & $1\mapsto2048$ & 0&0\\
+$16\times2$ & 16 & 2,032 & $1\mapsto2032$ & 0&0\\
+$16\times2$ & 2 & 2,032 & $1\mapsto2032$ & 0&0\\
+$8\times4$ & 8 & 2,032 & $1\mapsto2008,\ 2\mapsto12$ & 1&1\\
+$8\times4$ & 4 & 2,032 & $1\mapsto2008,\ 2\mapsto12$ & 1&1\\
+$8\times2\times2$ & 8 & 2,004 & $1\mapsto1960,\ 2\mapsto16,\ 4\mapsto3$ & 2&2\\
+$8\times2\times2$ & 2 & 2,004 & $1\mapsto1992,\ 2\mapsto6$ & 1&1\\
+$4\times4\times2$ & 4 & 2,004 & $1\mapsto1960,\ 2\mapsto16,\ 4\mapsto3$ & 2&2\\
+$4\times4\times2$ & 2 & 2,004 & $1\mapsto1992,\ 2\mapsto3,\ 6\mapsto1$ & 3&3\\
+$4\times2\times2\times2$ & 4 & 1,956 & $1\mapsto1928,\ 28\mapsto1$ & \textbf{6}&\textbf{5}\\
+$4\times2\times2\times2$ & 2 & 1,956 & $1\mapsto1928,\ 4\mapsto7$ & 2&2\\
+$2\times2\times2\times2\times2$ & 2 & 1,892 & $1\mapsto1864,\ 28\mapsto1$ & \textbf{6}&\textbf{5}\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 1.} Mark gives the order $2^a$ of the selected factor. Free counts translation classes. Fibres use all parities through five. The last two columns maximise the additional six-site test count over fibres in each row.}
+
+\subt{Two ways to reproduce the table}
+The program \texttt{direct32.py} performs literal parity refinement and checks order-six separation for all 67 involutions across the seven groups. For one representative per row, \texttt{affine32.py} groups parallel five-flats, pairs each orbit spanning a six-flat with its complement there if present, and leaves larger spans alone. Lemma 2 justifies this partition. The two computations agree on every histogram.
+
+For costs, translate one mark to zero. Opposite marks give zero, and shifting any one mark by $h$ changes the answer by a known lower-order bit. This leaves $\binom{15}{5}$ probes. For each tied fibre the second program tests splits, requiring the same next test on every block for a fixed list and allowing separate choices for a tree. For 28 classes the answer differences form a space of size 64, giving the six-bit list bound by Section 2. Only these two fibres gain a bit from adapting.
+
+\newpage
+\sect{8 \quad The price of choosing probes early}
+
+Take $G=\C/(2m)$ with $m\ge4$ a power of two and $h=m$. A return to the same bit after a half-turn is impossible, so every orbit is free. The half-period has an odd number of bit changes on its $m$ edges. Each equality contributes exactly one $11$ across opposite edges. Thus the adjacent pair has odd count. The folded signal is $z_i=1+x_i+x_{i+1}$, the equality indicator.
+
+\textbf{Corollary 7.} A fixed list of $\bin{m-1}$ four-site parities with adjacent offsets $0,1$ determines the ring without initial data.
+
+\textit{Proof.} Write $q_i=x_i x_{i+1}$. Query $\{0,1,a,b\}$ for $2\le a<b<m$. For each $2\le a<m$, take $b=2$ unless $a=2$, in which case take $b=3$. Also query $\{0,1,a,b+m\}$. Adding to the corresponding first answer gives $\sum_i q_i x_{i+a}$. The constant sum $\sum_i q_i$ is one. Thus all sums $\sum_i q_i x_{i+a}x_{i+b}$ follow by reducing offsets modulo $m$, expanding complements and collapsing repeats. These suffice for the folded triple in Section 6. Integrate the equality indicators to recover the word. The list has $\bin{m-2}+m-2=\bin{m-1}$ entries. \hfill$\square$
+
+For $m\ge8$, changes at positions $0,1,3$ modulo $m$ give three distinct gaps $1,2,m-3$. Reversing their order cannot give a rotation. Yet reversal preserves all exact pair counts and hence all exact triples. At length 28, outside the dyadic hypothesis, all exact pair counts and all parities through order four agree for the mirror pair
+\begin{center}
+\ttfamily 0100101000111110110101110000\quad and\quad 0111010110111110001010010000.
+\end{center}
+
+Writing the words as $x,y$ from left to right and indexing from zero, $y_i=x_{24-i}$ modulo 28. No rotation identifies them. At offsets $\{0,1,2,3,5\}$ the counts are 1 and 0 respectively, so order five is the first separating parity order.
+
+\subt{Exact optima when the length is 32}
+Given all exact pair counts, the 2,048 orbits split into 120 singletons and 872, 8 and 40 groups of sizes two, three and four respectively. Also giving all cyclic six-bit window frequencies leaves 1,464 singletons and 292 pairs.
+\begin{center}\includegraphics[width=.97\linewidth]{cost.pdf}\end{center}
+{\small\textbf{Figure 2.} Minimum worst-case number of extra four-site parity bits. Each block is one bit. The left lists depend on the initial data. The right lists are common to every ring. Rows labelled adjacent require a consecutive pair among the four offsets. None of the lists adapts to its own answers.}
+
+\newpage
+\sect{9 \quad Certificates and interpretation}
+\subt{How to reproduce the minima}
+Given initial data, form the set of unordered pairs of orbits with matching observations. A probe covers a pair when its two answers differ. The least number of probes is the minimum size of a test cover [2]. For conditional lists, solve separately in each fibre and take the maximum. For a common list, take the union of all the pair sets first.
+
+At length 32, translate one offset to zero and enumerate all $\binom{31}{3}=4,495$ probes. The two unrestricted models yield 111 and 85 distinct nonempty cover sets. The program \texttt{rings.py} chooses an uncovered pair and branches on each probe that covers it. The second program \texttt{independent.py} integrates odd change patterns instead of enumerating half-words. It reduces offsets modulo 16 since a half-shift of one offset changes the answer by a known triple parity. Probes with an antipodal pair vanish. It splits sorted lists into prefixes and suffixes and exhausts them by bitset intersection.
+
+These checks exclude all $128,164,707$ five-element lists of distinct useful masks for pairs alone and all $98,770$ three-element lists with windows. A smaller cover could be padded. Explicit unrestricted optimal lists start with
+\[
+(0,3,6,11),\quad (0,1,2,9),\quad (0,2,4,10).
+\]
+Add $(0,1,3,8),(0,1,6,9),(0,2,6,8)$ with pairs alone, or just $(0,2,5,9)$ with windows. The second checker supplies the adjacent lists and their lower bounds. In each conditional case the information bound from the largest group is attained by direct search.
+
+\subt{Where A.G.I. applies}
+The test-cover step is classical [2]. What matters for A.G.I. is how the surviving candidates differ. Here their affine geometry replaces most of the search. Other observations leave quite different choices.
+
+For comparison, the seven-deck classification [8] has six reversal pairs at the first collision length 48. All six differ in their first bit. This gives a one-bit common test by inspection of a complete classification. In geometric refinement [9] the candidates instead arise from reflecting individual points across an anchor hyperplane. Count parities become equations on the remaining side choices. Both examples motivated the question of which probes to permit.
+
+\textbf{The same difference criterion in geometry.} In the even-$m$ lower-bound example of [9], points $(i,(-1)^{b_i})$ have exactly $m/2$ negative signs. A fixed root $(-m(m+1)/2,0)$ puts the centroid at zero. Root distances and squared-distance row sums are fixed. The only remaining isometry fixing root and centroid flips all signs. A row-count parity is affine in the bits because each other site contributes according to $b_i+b_j$. Choose one balanced assignment as origin and quotient the even-weight subspace by the all-ones vector. This gives dimension $m-2$. Every even support splits equally between two assignments, with identical padding off the support to reach weight $m/2$. Their differences therefore fill the quotient. Section 2 gives the lower bound of $m-2$ bits for those probes.
+
+\textbf{Limits.} Each order in this paper refers to marked sites in a translated pattern. Ordered subsequence counts in [8] and geometric refinement rounds in [9] are different data. The sharp cost in Theorem 1 applies only to the specified parity observations. Faster construction of a final probe for nonflat pairs, without enumeration, remains an algorithmic question.
+
+\newpage
+\sect{10 \quad Evidence and prior work}
+
+\subt{The observations matter}
+Reconstruction under group actions and exact decks of finite abelian groups have a substantial literature [3,4]. Keleti and Kolountzakis [12] treat triple correlations on cyclic groups. Pebody [13] determines the set reconstruction number for cyclic groups of odd order. Casper and Orozco [14] study higher autocorrelations of rational-valued functions on finite abelian groups using Fourier data. Those results concern multiplicities or correlation values. Our observer retains one bit per count, including the multiplicity from every translating element.
+
+Simon [5, Theorem 2.31] proves regularity for a subset of a finite $p$-group when its size is prime to $p$. The proof establishes nonsingularity over $\mathbb F_p$, then over the reals. Its reconstruction consequence uses the ordinary 3-deck. In Section 6 we use the same invertibility principle at $p=2$, carrying out the triple-correlation argument in the binary group algebra. Simon's Corollary 3.4 gives the implication from equal exact pair decks to equal exact triple decks for self-complementary sets used in Section 7.
+
+\subt{Which parts carry the result}
+The cube argument in Section 1 is the binary minimum-weight theorem [1]. The covering formulation in Section 9 is classical [2]. Polynomial separating invariants over finite fields [6] give a broader setting for the orbit problem. The restrictions here concern both the available polynomials and when the observer may select them.
+
+For the algebra in Section 3, Okon, Rush and Vicknair [10] maximise generator counts over ideals for elementary abelian groups. Our argument fixes the quotient dimension and allows unequal cyclic factors. The derivatives of Boolean quadratics [7] and rank counts for binary alternating matrices [11, Section 5.1] are standard. See also MacWilliams [15] on the finite-field matrix counts. Section 5.1 uses only a short density estimate.
+
+The proposed contributions are the conditional measurement costs, the description of the extremal fibres and the bounds below the maximum. The folding construction uses an adaptation of triple reconstruction to select low-order probes. The explicit ring and torus results concern separate observation models. We make no priority claim.
+
+\subt{Verification and disclosure}
+Four Lean 4.19 files use Mathlib. \texttt{Moments.lean} checks the support bound and affine equality case. \texttt{Pivot.lean} proves that the missing entry can be chosen from the observed block alone. \texttt{TripleParity.lean} checks odd-weight reconstruction. \texttt{Fold.lean} verifies the opposite-site identities and lift on a ring. The cost theorems, generator counts, translation model and general folding proof remain written mathematics. The finite censuses and ring optima use the accompanying Python programs.
+
+This human-directed work used OpenAI Codex for derivation, code, formal proofs, checking and drafting. Claude Opus 5.5 reviewed two successive drafts and reported a separate computation of the ring optima in Section 9. These were AI-assisted checks. This preprint has not undergone human peer review.
+
+\newpage
+\sect{References}
+
+{\raggedright\setlength{\parskip}{7pt}
+[1] É. Leducq. \mref{https://arxiv.org/abs/1001.2554}{A new proof of Delsarte, Goethals and Mac Williams theorem on minimal weight codewords of generalized Reed--Muller code} (2010).\par
+[2] K. M. J. de Bontridder et al. \mref{https://doi.org/10.1007/s10107-003-0414-6}{Approximation algorithms for the test cover problem}. Mathematical Programming 98 (2003), 477--491.\par
+[3] A. J. Radcliffe and A. D. Scott. \mref{https://math.unl.edu/faculty/Radcliffe/Group.pdf}{Reconstructing under group actions}. Graphs and Combinatorics 22 (2006).\par
+[4] L. Pebody. \mref{https://doi.org/10.1017/S0963548303005807}{The reconstructibility of finite abelian groups}. Combinatorics, Probability and Computing (2004).\par
+[5] J. Simon. \mref{https://publications.rwth-aachen.de/record/698365/files/698365.pdf}{Reconstructing Colourings of Finite Groups}. RWTH Aachen University (2017), especially pp. 74, 88--89, 96.\par
+[6] G. Kemper, A. Lopatin and F. Reimers. \mref{https://arxiv.org/abs/2011.07408}{Separating invariants over finite fields} (2020).\par
+[7] C. Carlet. \mref{https://www.math.univ-paris13.fr/~carlet/book-fcts-Bool-vect-crypt-codes.pdf}{Boolean Functions for Cryptography and Coding Theory}. Cambridge University Press.\par
+[8] @quantum\_states. \mref{https://github.com/mrt150683-lgtm/math/tree/main/binary-word-reconstruction}{The shortest binary words with identical 7-decks}. Research note (2026).\par
+[9] @quantum\_states. \mref{https://github.com/mrt150683-lgtm/math/tree/main/geometric-wl}{Two rounds of geometric $(d-1)$-WL suffice in dimension $d$}. Preprint (2026).\par
+[10] J. S. Okon, D. E. Rush and J. P. Vicknair. \mref{https://doi.org/10.1006/jabr.1999.8082}{Numbers of generators of ideals in a group ring of an elementary abelian $p$-group}. Journal of Algebra (2000).\par
+[11] J. Fulman and L. Goldstein. \mref{https://arxiv.org/abs/1211.0504}{Stein's method and the rank distribution of random matrices over finite fields}. Annals of Probability 43 (2015), 1274--1314.\par
+[12] T. Keleti and M. N. Kolountzakis. \mref{https://arxiv.org/abs/math/0603415}{On the determination of sets by their triple correlation in finite cyclic groups} (2006).\par
+[13] L. Pebody. \mref{https://doi.org/10.1017/S0963548306007875}{Reconstructing odd necklaces}. Combinatorics, Probability and Computing 16 (2007), 503--514.\par
+[14] W. R. Casper and B. Orozco. \mref{https://arxiv.org/abs/2503.21022}{Reconstructing rational functions on finite Abelian groups with higher autocorrelations} (2025).\par
+[15] J. MacWilliams. \mref{https://doi.org/10.1080/00029890.1969.12000160}{Orthogonal matrices over finite fields}. American Mathematical Monthly 76 (1969), 152--164.\par}
+\end{document}
