@@ -1,0 +1,37 @@
+Six exact families passed all linear and cyclic window checks through L.
+Phase diagnostics: 16384 samples. Maxima over j, L=5, m=5, W=101.
+Rational q=a/b: x=bt,y=at on shifted grid. sqrt2: independent Haar samples.
+q      K  K*rms(b/K-cell)  K*rms(logrho/K-cell)  max cell cross-check error
+2      1      0.308102785            0.435753473      1.38e-13
+2      4      0.420133838            0.684245687      1.38e-13
+2     12      0.439882750            0.739479538      1.38e-13
+3      1      0.484299343            0.708460486      2.58e-13
+3      4      0.565699210            0.920670471      2.58e-13
+3     12      0.573186835            0.919339251      2.58e-13
+3/2    1      0.163652925            0.245930736      3.66e-13
+3/2    4      0.288974674            0.455404021      3.66e-13
+3/2   12      0.322321236            0.545902677      3.66e-13
+sqrt2  1      0.132784377            0.201696751      4.86e-13
+sqrt2  4      0.258750472            0.403877382      4.86e-13
+sqrt2 12      0.302070029            0.504942799      4.86e-13
+Scaled bounds: 0.906899682, 1.813799364
+Reflecting words: deterministic seed, 8192 phase samples per q.
+q       r  width  rms(b(W)/r-b(A))    2beta_eta/sqrt(r)
+2      16    126       0.063280420   0.458145366
+2      64   2361       0.039406774   0.229072683
+2     256  31790       0.020554451   0.114536341
+3      16    126       0.125223597   0.804718956
+3      64   2361       0.061465113   0.402359478
+3     256  31790       0.031059485   0.201179739
+3/2    16    126       0.031119888   0.242753908
+3/2    64   2361       0.022554083   0.121376954
+3/2   256  31790       0.012600701   0.060688477
+sqrt2  16    126       0.024551085   0.202732554
+sqrt2  64   2361       0.018650070   0.101366277
+sqrt2 256  31790       0.010497757   0.050683139
+Monte Carlo, fixed seed, 8192 phases, q=2, L=10^8, m=256.
+K -> infinity surrogate: high slices, width w, L-scaled Bayes RMS
+   4     1843  0.4279237
+  32    17696  0.7699607
+ 512   253452  0.8746719
+Asymptotic target 0.9068997. Simulation only.

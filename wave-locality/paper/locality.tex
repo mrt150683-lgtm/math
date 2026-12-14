@@ -1,0 +1,1151 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163047}
+\definecolor{teal}{HTML}{007163}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={How much can local patterns tell us about a wave?},pdfauthor={\detokenize{@quantum_states}},pdfsubject={Sharp prediction limits for matrix products and binary layered media}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}LOCAL STATISTICS \quad / \quad MATRIX PRODUCTS}
+\fancyhead[R]{\small\sffamily\color{teal}@quantum\_states \quad / \quad PREPRINT 3.1}
+\fancyfoot[L]{\small\sffamily\color{ink}14 December 2026 \quad / \quad Mathematical physics}
+\fancyfoot[R]{\small\sffamily\color{ink}Wave propagation \quad \thepage}
+\newcommand{\ttl}[1]{\par{\color{ink}\sffamily\bfseries\LARGE #1\par}\vspace{3pt}}
+\newcommand{\subt}[1]{\par\medskip{\color{teal}\sffamily\bfseries\large #1\par}\nopagebreak}
+\newcommand{\lbl}[1]{\textsf{\textbf{\color{ink}#1}}}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\arcp}{\operatorname{acosh}_+}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cx}{\preceq_{\rm cx}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\law}{\mathcal P}
+\newcommand{\de}{\mathrm d}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont How much can local patterns\\tell us about a wave?\par}
+{\sffamily\large\color{teal}Sharp prediction limits for matrix products and binary layered media\par}
+{\small\sffamily\color{ink}@quantum\_states \quad / \quad 14 December 2026\par}
+\medskip
+The number of occurrences of every consecutive pattern up to length $L$ is known
+exactly. How well can one predict the transmission spectrum of $N$ equal-width
+lossless layers? We measure root mean square error over phase for the target
+$-\log T/(2N)$, where $T$ is transmitted power. For indices $1,q$ and any fixed
+$q>1$, the smallest worst-case error $R$ satisfies
+\[
+   \boxed{\displaystyle LR\to\sigma=\frac{\pi}{\sqrt{12}}}
+       \qquad (L\to\infty,\ N/L\to\infty).
+\]
+The examples behind this fixed-contrast result can be sparse. What if exactly
+half the layers must be of each material, and the indices approach one another?
+For $q\to1$ from above, with the same length limits, we obtain
+\[
+ \begin{aligned}
+ LR\to 0 &\ \Longleftrightarrow\ L(q-1)^2\to0,\\
+ LR\to\sigma &\ \Longleftrightarrow\ L(q-1)^2\to\infty .
+ \end{aligned}
+\]
+These criteria apply at every fixed interior proportion. Sections 15--22 give
+the general form, including rare materials and a cap on the number of changes.
+The inverse-square scale is familiar from weak scattering [9--11]. The question
+here is how accurately \emph{any} rule can predict the spectrum from these counts.
+Even at the larger endpoint $R$ tends to zero. The distinction is its rate.
+
+\medskip
+\includegraphics[width=\linewidth]{stacks.pdf}
+
+{\small\textsf{\textbf{Example.} Each stack has 32 slices. Among 29 linear four-slice windows,
+13 have no high-index slice and four have it in each possible position. At $h=\pi/4$,
+$T_A=1$ and $T_B=\operatorname{sech}^2(4\log2)$. The plot shows a portion of one
+period. This pair illustrates the information loss. The matching minimax lower
+bound requires a family of alternatives.}}
+
+\medskip
+\lbl{Reading guide.} Theorems 1--2 give the general matrix bounds. Section 8
+defines the optical phase norm and Theorem 7. Theorems 9--10 on page 16 address
+weak contrast. These are proposed mathematical results. No experiment or
+priority claim is made.
+
+{\small\lbl{Research note.} OpenAI Codex assisted with the derivations, examples,
+code, Lean proof, literature searches and drafting under human direction.
+Claude reviewed earlier drafts. This preprint has not undergone human peer review.}
+
+\newpage
+\ttl{1 \quad Observations and theorems}
+Fix integers $c\ge d\ge1$, $L\ge1$. A letter $a$ specifies a matrix $X_a$ and positive
+integers $p_{a,1},\ldots,p_{a,c}$. With $J=\diag(I_c,-I_d)$, define
+\[
+ X_a^*JX_a=J,\quad
+ M_a(z)=X_a\diag(z^{p_{a,1}},\ldots,z^{p_{a,c}},I_d),\qquad z=e^{it}.
+\]
+Take any finite alphabet with a stationary probability law $\mu$ on two-sided sequences.
+Products are in written order, $P_n=M_{a_1}\cdots M_{a_n}$. Write $D(P)$ for the
+bottom-right $d$ by $d$ block and $b(P)=d^{-1}\log|\det D(P)|$. The target and predictor are
+\[
+ \gamma_\mu(t)=\lim_{n\to\infty}\frac{\E_\mu\log\|\wedge^d P_n\|}{nd},
+ \qquad B_L(\mu,t)=\frac{\E_\mu b(P_L)}{L}. \tag{1}
+\]
+Here $\|\cdot\|$ is the Euclidean operator norm. The limit exists by subadditivity.
+It is the averaged sum of the largest $d$ Lyapunov exponents divided by $d$, using the
+indicated order. We work with (1) directly, including for nonergodic laws. The data
+$\law_L(\mu)$ consist of the letter specifications and the exact joint law of $a_1,\ldots,a_L$.
+Thus $B_L$ uses only observed data.
+
+Phase integrals use $\de t/(2\pi)$ on $[0,2\pi)$. Let $U(t)=\log|1+e^{it}|$,
+$V(t)=\log|\cot(t/2)|$, with arbitrary values at isolated singularities.
+For integrable real variables, $Y\cx Z$ means equal means and
+$\E(Y-u)_+\le\E(Z-u)_+$ for every real $u$. Equivalently every convex loss is
+smaller in expectation when both expectations are finite. This follows first for convex
+piecewise-linear functions by summing hinges, then by increasing affine minorant envelopes.
+
+\subt{Theorem 1 \quad Prediction}
+For any allowed law, $L(\gamma_\mu-B_L)\cx U$. For $1\le p<\infty$,
+\[
+ \inf_{\widehat g}\ \sup_\mu
+  \|\gamma_\mu-\widehat g(\law_L(\mu))\|_p
+    =\frac1L\inf_{b\in\R}\|U-b\|_p. \tag{2}
+\]
+An optimal rule is $B_L+b/L$ for any minimising $b$. The rule can return any
+measurable phase curve. The supremum ranges over all finite alphabets and strengths at fixed $c,d,L$.
+The lower construction uses growing alphabets and unbounded strengths.
+For $p=2$, take $b=0$ and obtain $\pi/(\sqrt{12}L)$.
+
+\subt{Theorem 2 \quad Ambiguity}
+If $\law_L(\mu)=\law_L(\nu)$ then $L(\gamma_\mu-\gamma_\nu)\cx V$, and
+\[
+ \sup_{\law_L(\mu)=\law_L(\nu)}\|\gamma_\mu-\gamma_\nu\|_p=\|V\|_p/L. \tag{3}
+\]
+The RMS value is $\pi/(2L)$. Both convex bounds can be approached in distribution
+and in every finite absolute moment. All lower bounds hold even with unit delays and
+ergodic periodic laws, including when the predictor is told of this restriction.
+
+\newpage
+\ttl{2 \quad How much can a join change?}
+\subt{The matrix bridge}
+For $|z|=1$ all products belong to $U(c,d)$. If their largest $d$ singular values are
+$e^{s_1},\ldots,e^{s_d}$, the parameters $s_i$ are nonnegative and the singular values
+of $D(P)$ are $\cosh s_i$. In particular
+\[
+ 0\le d^{-1}\log\|\wedge^d P\|-b(P)\le\log 2. \tag{4}
+\]
+This is Sadel's Theorem 2.1 and (1.9) [2]. One can also see it by making $D$ diagonal
+by block-unitary left and right changes of basis. In $P=\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)$,
+$B^*B=D^*D-I$ and $CC^*=DD^*-I$. Independent changes on the positive spaces align
+the nonzero columns of $B$ and rows of $C$ along the same coordinate axes. The cross
+relations $A^*B=C^*D$ and $AC^*=BD^*$ fix the corresponding rows and columns of
+$A$. What remains is unitary. Each paired block has diagonal $\cosh s_i$ and
+off-diagonal $\sinh s_i$, giving (4), including zero parameters.
+
+\subt{Lemma 3 \quad A single join}
+For any two nonempty words with products $P,Q$, the phase function
+\[
+ H=b(PQ)-b(P)-b(Q)\qquad\text{satisfies}\qquad H\cx U. \tag{5}
+\]
+\textit{Proof.} Allow $z$ in the closed disk. Each factor and its adjoint map every
+strictly negative vector for $J$ to a strictly negative vector. Indeed the delay can only
+contract its positive part, and $X_a$ and $X_a^*$ preserve the form. Apply this to
+$(0,v)$ with $v\ne0$, first under $P$ then separately under $P^*$. It follows that
+$D_P$ is invertible and
+$\|B_PD_P^{-1}\|<1$, $\|D_P^{-1}C_P\|<1$. These properties hold also for $Q$.
+
+Block multiplication gives
+\[
+ D_{PQ}=D_P(I+W)D_Q,\quad W=D_P^{-1}C_P B_QD_Q^{-1}.
+\]
+The $d$ by $d$ function $W$ is analytic, strictly contractive on the closed disk and
+$W(0)=0$ because every delay is positive and the last delay in $P$ kills its first $c$ columns at zero.
+Thus $H=d^{-1}\log|\det(I+W)|$ has mean zero by harmonicity. See [9--10] for the scalar physical background.
+
+For a threshold $u$, the function $v(w)=(\log|1+w|-u)_+$ on the disk has continuous
+boundary values, with zero assigned at $-1$. Its harmonic extension from the boundary
+majorises $v$ by subharmonicity. Write the extension as $\Re F$. For the eigenvalues
+$\lambda_i$ of $W$, Jensen's inequality gives
+\[
+ (H-u)_+\le d^{-1}\sum_i v(\lambda_i)
+       \le d^{-1}\Re\tr F(W).
+\]
+The analytic power series for $F(W)$ converges uniformly for this pair of words, since
+$\max\|W\|<1$ and the nonconstant Taylor coefficients are bounded by
+$2\max v$ by the Fourier formula for $\Re F$. The trace identity follows by triangularisation and needs no analytic
+choice of eigenvalues. Averaging gives $\Re F(0)=\E(U-u)_+$. Also $\E U=0$ by
+the usual log-cosine integral, or the Fourier expansion on page 6. \hfill$\square$
+
+\newpage
+\ttl{3 \quad From short blocks to an infinite medium}
+\subt{Prediction bound}
+Split $mL$ consecutive letters into $m$ blocks of length $L$. Append them one at a
+time, denoting the $j$th correction (5) by $H_j$. Stationarity alone gives
+\[
+ \frac{\E_\mu b(P_{mL})}{m}-\E_\mu b(P_L)
+       =\frac1m\sum_{j=2}^m\E_\mu H_j. \tag{6}
+\]
+The right side is a convex average including one zero term. For each fixed sequence
+of letters, Lemma 3 bounds each join. Jensen's inequality for the hinge and then
+integration in phase show that (6) is dominated in convex order by $U$. No joins
+have been assumed independent, either in phase or in the sequence law.
+
+By (4) the left side tends to $L(\gamma_\mu-B_L)$. For this fixed finite alphabet its
+absolute value is bounded uniformly in $m,t$ by $2L\max_a\log\|X_a\|$. Pass to the
+limit in the means and hinges. This proves the first assertion of Theorem 1 and,
+by applying the convex loss $|x-b|^p$, the upper bound in (2).
+
+\subt{Difference bound}
+We record a scalar comparison, related to Sheil-Small [3]. If $Y_1\cx U$ and
+$Y_2\cx U$, their difference has mean zero. Couple the two copies of the comparison
+law as
+\[
+ U_1=\log(2|\cos(t/2)|),\qquad U_2=\log(2|\sin(t/2)|).
+\]
+For any $u$, choose $a=\log(2/\sqrt{1+e^{-2u}})$. For general $Y_1,Y_2$,
+\[
+ (Y_1-Y_2-u)_+\le(Y_1-a)_+ + (a-u-Y_2)_+.
+\]
+For $U_1,U_2$ this is equality, because $U_1\ge a$ exactly when $U_2\le a-u$,
+away from null sets. Bounding each of the two hinges and adding yields
+$Y_1-Y_2\cx U_1-U_2=V$. Equal $L$-block laws give the same $B_L$. Subtract the
+two prediction errors to obtain Theorem 2's upper bound.
+
+\subt{A consequence for the size of the exceptional set}
+For $Y\cx V$ and $u\ge1$, denoting normalised phase measure by $\mathbb P$,
+\[
+ \mathbb P(|Y|\ge u)
+ \le \E(|Y|-(u-1))_+
+ \le \int_{u-1}^{\infty}\frac4\pi\arctan(e^{-v})\,\de v
+ \le \frac{4e}{\pi}e^{-u}. \tag{7}
+\]
+The middle expression uses the exact tail of $|V|$ for $v\ge0$. The last bound
+also holds for $0\le u<1$ by the trivial probability bound. Convex order controls
+integrated tails. It does not generally give pointwise tail domination by $|V|$.
+
+
+\newpage
+\ttl{4 \quad Different orders, identical observations}
+We construct many periodic processes with the same data. The use of many processes is
+important. Two indistinguishable inputs alone give a lower bound of half their distance.
+For $p=2$ that argument would give $\pi/(4L)$, strictly below the minimax error in (2).
+
+\subt{The markers}
+Start with one positive and one negative channel. Put $R(x)=\diag(e^{ix},1)$.
+Each blank has matrix $I$ and each marker of phase $\phi$ has matrix
+\[
+ H_\phi=R(\phi)H_0R(-\phi)
+      =\mat{\cosh s}{e^{i\phi}\sinh s}{e^{-i\phi}\sinh s}{\cosh s},\qquad s>0.
+\]
+These matrices preserve $\diag(1,-1)$. Every letter is followed by $R(t)$, so all
+delays are one. Choose $m\ge 2$ and $1\le j<m$ coprime to $m$.
+Write $\beta_j=2\pi j/m$. Place a marker with phase $k\beta_j$ at every position $kL$,
+fill the other slots with blanks, and take the uniform law on shifts of the resulting
+periodic word. Call it $\mu_j$. It is ergodic because the shift acts transitively.
+
+A length-$L$ window contains precisely one marker. In a full period every phase
+$2\pi a/m$ occurs once as the marker at each of the $L$ possible positions in the window,
+since multiplication by $j$ permutes the residues. Thus the $mL$ windows have the same
+uniform distribution for every $j$. In particular
+\[
+ LB_L(\mu_j,t)=\log\cosh s. \tag{8}
+\]
+The window claim is also checked for arbitrary permutations by the supplied Lean proof.
+
+\subt{The hidden phase}
+Start a period at a marker. Combining the delays and telescoping the conjugations gives
+\[
+ \prod_{k=0}^{m-1} H_{k\beta_j} R(Lt)
+        =\big[H_0 R(Lt+\beta_j)\big]^m,
+\]
+because $R(m\beta_j)=I$. A cyclic change of starting point conjugates the period
+product. Its spectral radius therefore does not change. For a repeated period, the
+logarithm of the spectral radius divided by the period is the exponent, by the matrix
+power formula. Partial periods on either end are bounded with bounded inverses.
+
+Remove the unit scalar $e^{ix/2}$ from $H_0R(x)$. The result has determinant one
+and half-trace $\cosh s\cos(x/2)$. With $\arcp y=\operatorname{arcosh}(\max(1,y))$,
+the exact answer is
+\[
+ \boxed{ L\gamma_{\mu_j}(t)=\arcp\big(\cosh s\,|\cos((Lt+\beta_j)/2)|\big). } \tag{9}
+\]
+For general $c\ge d$, use $d$ identical copies on paired positive and negative
+coordinates and identity matrices on the $c-d$ remaining positive coordinates.
+The latter acquire unit phases. Division by $d$ gives exactly (8)--(9) again.
+
+\subt{Exact switching with four phases}
+Set $m=4$, $j=1,3$, and $Lt=\pi/2$. The two period products on the paired
+coordinates are $[H_0 R(\pi)]^4=I$ and $H_0^4$, with growth rates $0$ and $s/L$.
+At $Lt=3\pi/2$ they exchange roles. This uses phase-labelled transfer elements.
+The separate two-dielectric model in Section 6 has different restrictions.
+
+\newpage
+\ttl{5 \quad Why no better predictor exists}
+Set $C=\cosh s$ and $f_s(x)=\arcp(C|\cos(x/2)|)-\log C$. For almost every $x$,
+\[
+ \log|\cos(x/2)|\le f_s(x)\le\log2,\qquad
+ f_s(x)\longrightarrow U(x)\quad(s\to\infty).
+\]
+Indeed $\log y\le\arcp y\le\log(2y)$ for $y\ge1$, and for $y<1$ the truncated
+term is zero. Every finite power of the absolute logarithmic singularity is integrable.
+Consequently $f_s\to U$ in $L^p$ for all finite $p\ge1$. This also shows sharpness
+of the prediction error distribution of $B_L$ itself.
+
+\subt{Lower bound against arbitrary rules}
+Fix $s$ and a prime $m$. At the common data, any rule produces the same function $\widehat g$
+for every $j$. Write $a(t)=L\widehat g(t)-\log C$. Its maximum scaled $p$th-power loss
+is at least the average over $j$, hence at least
+\[
+ \int_\T\min_{b\in\R}\frac1{m-1}
+       \sum_{j=1}^{m-1}|f_s(Lt+\beta_j)-b|^p\,\frac{\de t}{2\pi}. \tag{10}
+\]
+This inequality allows the minimum inside the integral to depend on $t$.
+For fixed $s$, $f_s$ is continuous. Clipping $b$ to its compact range cannot increase
+any summand. Uniform continuity on this compact product makes the equally spaced
+Riemann sums converge uniformly in both $t$ and $b$. Omitting the zero shift changes
+the averages by $O_s(1/m)$ for fixed $p$. Let $m$ tend to infinity through primes.
+The minima in (10) converge to $\inf_b\|f_s-b\|_p^p$, independently of $t$.
+Finally send $s$ to infinity. Distance to constant functions is 1-Lipschitz in $L^p$.
+This proves the lower bound in (2) even when the rule varies with the alphabet.
+
+\subt{Largest separation and the constants}
+For $m=4$ take $j=1$ and $j=3$. The phase difference is exactly $\pi$.
+Under uniform phase, the scaled difference in (9) has the law of
+$f_s(t)-f_s(t+\pi)$, since $t\mapsto Lt+\pi/2$ preserves uniform measure.
+As $s$ grows this converges in every finite $L^p$ to
+$U(t)-U(t+\pi)=V(t)$. This proves (3) using only four markers and a blank,
+with fixed period $4L$. The strength $s$ still grows.
+
+For completeness, $U=\sum_{n\ge1}(-1)^{n-1}\cos(nt)/n$ in $L^2$. The power series
+for $\log(1+re^{it})$ gives this by square summability and its almost-everywhere radial
+limit. Subtraction of the translate by $\pi$ leaves twice the odd harmonics. Thus
+\[
+ \|U\|_2^2=\tfrac12\sum_{n\ge1}n^{-2}=\pi^2/12,\qquad
+ \|V\|_2^2=2\sum_{n\ {\rm odd}}n^{-2}=\pi^2/4 .
+\]
+Both means vanish. The best constant for $U$ in squared loss is therefore zero.
+
+\newpage
+\ttl{6 \quad The trade-off for finite stacks}
+The following finite result uses ordinary linear windows, with no periodic extension.
+Let $w,w'$ be words of length $n\ge2$ with identical counts for every consecutive
+pattern of each length $1,\ldots,k$, $1\le k\le n$. Use the letter model of Section 1.
+
+\subt{Proposition 4 \quad Averaging the cuts}
+Writing $b(w)$ for $b(P_w)$, we have
+\[
+ \frac{k}{n-1}\big(b(w)-b(w')\big)\cx V. \tag{11}
+\]
+\textit{Proof.} For each residue modulo $k$, partition the word by cutting after the
+positions $i$ in that residue with $1\le i<n$. Across all $k$ partitions each full
+$k$-window occurs once. Each proper prefix and suffix of length $1,\ldots,k-1$
+occurs once as a fragment. These fragments are determined by the observed counts.
+For example the count of a word of length $j<k$ minus the sum of counts of all
+its one-letter right extensions indicates whether it is the suffix. Left extensions
+give the prefix. This includes the case $k=n$, with a full uncut partition.
+
+Sum $b$ of the pieces over the partitions. The totals coincide for the two words.
+Reassembling each partition from the left uses one join for every cut, hence $n-1$
+joins over all partitions. Subtracting the totals gives the left side of (11) as the
+difference of the averages of the two lists of joins. Apply Lemma 3 and Section 3.
+\hfill$\square$
+
+\subt{Corollary 5 \quad Two lossless dielectrics}
+Take $N$ equal-width slices, refractive indices 1 and 2, index-one surroundings,
+normal incidence, no absorption and equal permeability. Put $h=k_0d_0$ where $d_0$
+is the slice width. Suppose stacks $A,B$ match all linear window counts through
+length $L$ in the slice labels, $2\le L\le N$. For their transmitted powers,
+\[
+ \frac{L-1}{2N}\log\frac{T_A(h)}{T_B(h)}\cx V,\qquad
+ \mathbb P_h\left(\frac1N\left|\log\frac{T_A}{T_B}\right|\ge g\right)
+ \le \frac{4e}{\pi}\exp\left(-\frac{(L-1)g}{2}\right) \quad (g\ge0). \tag{12}
+\]
+Here $h$ is uniform on $[0,\pi)$. This one-period proof uses commensurate
+optical thicknesses. Section 9 gives a torus version for irrational ratios.
+
+Indeed a flux-normalised interface $a\to b$ has matrix $H_0$ of Section 4 with signed
+parameter $\tfrac12\log(b/a)$ by continuity of field and derivative. Propagation to
+the next interface contributes $\diag(e^{ibh},e^{-ibh})$, a scalar unit times
+$\diag(z^b,1)$ with $z=e^{2ih}$. Assign a harmless terminal propagation in the exterior.
+All individual interface and propagation matrices are symmetric, so reversing their
+factor order transposes the product and preserves its last diagonal entry. Unit incidence
+with no incoming wave on the far side gives $T=|\det D|^{-2}$ in this scalar case.
+Padding the slice words by the exterior label preserves shorter counts using the same
+prefix and suffix argument. The $N+1$ interface letters thus agree in counts through
+$L-1$. Apply (11), symmetry of $V$, and (7).
+
+\lbl{Interpretation.} For fixed positive log contrast per slice, the fraction of a
+frequency period supporting it must shrink exponentially as the matching window grows.
+The bound concerns total measure, including disconnected sets. Matching a few selected
+correlations does not imply the full linear window hypothesis.
+
+
+\newpage
+\ttl{7 \quad The optical exponent cannot be increased}
+The coefficient $1/2$ in the exponential of (12) is optimal for a uniform bound with
+any fixed prefactor. No $C\exp[-\rho(L-1)g]$ with $\rho>1/2$ holds for all
+$g\ge0$. The best rate for a given large $g$ and the best prefactor remain open here.
+
+\subt{Proposition 6 \quad A sequence of narrow intervals}
+Let 0 denote index one, 1 index two. Take $q$ least with $q\ge L$, $q\equiv2\bmod4$.
+For integers $p\ge3$ and even $K\ge2$, define words
+\[
+ U_0=00,\qquad W=0^q(100)^p,\qquad
+ A=W^K U_0^K 0^q,\qquad B=(U_0 W)^K 0^q .
+\]
+Both lengths are $N=K(q+3p+2)+q$. A window of length at most $L$ meets at
+most one marked copy of $(100)^p$. Each copy has enough zeros on both sides to
+supply the same list of such windows intersecting its positions. The remaining windows
+are all zeros, with identical counts.
+
+For a real transfer product $P$ use the state $(E,E'/k_0)$ and the matrix
+$M_a(h)=\left(\begin{smallmatrix}\cos(ah)&\sin(ah)/a\\-a\sin(ah)&\cos(ah)\end{smallmatrix}\right)$
+for index $a$. Its determinant is one. Equal index-one exteriors give
+$T=4/(2+\|P\|_F^2)$ by substituting boundary states $(1+r,i(1-r))$ and
+$(\tau,i\tau)$ and solving for $|\tau|^2$. The written order gives the same norm as
+the physical column order since conjugating the transpose by the coordinate swap
+fixes each layer. At $h_*=\pi/4$, $00$ gives $J_0=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ and
+$100$ gives $-\diag(1/2,2)$. Thus $W$ has trace zero and $U_0W$ has absolute
+trace $2^p+2^{-p}$. The central powers are $1$ and $\operatorname{sech}^2(pK\log2)$.
+
+Put $D_0=q+3p+2$. On $|h-h_*|\le 2^{-p}/(32D_0)$ both traces change by at most
+$1/4$. Indeed 0 has operator norm one, 1 has norm at most two by diagonal
+conjugation of a rotation, and their derivatives have norm at most four. The product
+rule bounds the derivative of either trace by $8D_0 2^p$. Consequently $W$ is elliptic
+with $|\tr W|\le1$. If $2\cos v=\tr W$ then
+$W^K=(\sin(Kv)W-\sin((K-1)v)I)/\sin v$,
+so $\|W^K\|\le4\cdot2^p$. The complementary word $U_0W$ has spectral radius at least
+$2^{p-2}$. Extra zero layers are rotations. Uniformly throughout that interval,
+\[
+ T_A\ge 2^{-2p}/16,\qquad T_B\le4\cdot2^{-2K(p-2)},\qquad
+ g_L=\frac{2[K(p-2)-p]\log2-\log64}{N}
+      \le\frac1N\log(T_A/T_B).
+\]
+
+Take $p=\lfloor\sqrt L\rfloor$ and $K=2L$, for large $L$. The interval has normalised
+measure $2^{-p}/(16\pi D_0)$. Its negative log is asymptotic to $p\log2$, whereas
+$(L-1)g_L\sim2p\log2$. Any larger rate fails. Even for a fixed positive threshold
+one may take $p=\lfloor\alpha L\rfloor$ and $K=2L$. Then $g_L\to
+2\alpha\log2/(1+3\alpha)$. Given a proposed rate above $1/2$, choose $\alpha>0$
+small enough and a fixed threshold just below that limit to contradict it.
+
+\newpage
+\ttl{8 \quad Two fixed materials suffice}
+Does the prediction constant disappear when the materials are specified in advance?
+Fix any real $q>1$ once and for all. Use the assumptions of Section 6 with indices
+$1,q$, labelled $0,1$ respectively. Define $C_p=\inf_b\|U-b\|_p$ for $1\le p<\infty$.
+All risks below take an infimum over arbitrary measurable prediction curves based
+on the stated data, and a supremum over the indicated inputs.
+
+\subt{The phase measure}
+Write $x=2h$, $y=2qh$ modulo $2\pi$. For reduced $q=a/b$ take
+$(x,y)=(bt,at)$ with uniform $t$ on the circle. For irrational $q$ take independent
+uniform $x,y$. Denote the resulting law by $\lambda_q$. Both marginals are uniform.
+This specifies the norm even for measurable targets. For continuous functions it
+agrees with averaging along $h$ over an indefinitely long interval. Indeed the
+mean of $e^{i(kx+\ell y)}$ vanishes unless $k+q\ell=0$, and trigonometric polynomials
+approximate continuous functions uniformly. For irrational $q$ we make no assertion
+about orbit averages of arbitrary measurable predictors.
+
+In the exterior flux basis, in the written order of Section 6 and up to unit scalars,
+\[
+ M_0=R(x),\qquad M_1=A=H R(y)H^{-1},\qquad H=H_0 \text{ at } s=\tfrac12\log q.
+\]
+This is the interface convention of Section 6. Write $M_w$ for the written product
+and $b(M)=\log|D(M)|$. The physical targets do not depend on the removed scalars.
+
+\subt{Theorem 7 \quad Fixed binary optics}
+Let $F_{L,N,p}$ denote the worst-case optimal $L^p(\lambda_q)$ prediction error for
+\[
+             b(M_w)/N=-\log T_w/(2N),
+\]
+given $N$ and all linear window counts through $L$ in a word of length $N$.
+Let $S_{L,p}$ be the corresponding risk for averaged top Lyapunov growth per slice,
+as in (1) with $d=1$, over stationary binary laws with exact $L$-block probabilities.
+Let $P_{L,N,p}$ restrict this last problem to uniform shifts of words of known period
+$N$ (not necessarily least). For fixed $q>1$ and $1\le p<\infty$,
+\[
+\boxed{\begin{aligned}
+\lim_{L\to\infty}L S_{L,p}&=C_p,\\
+\lim_{L\to\infty,\ N/L\to\infty}L F_{L,N,p}
+=\lim_{L\to\infty,\ N/L\to\infty}L P_{L,N,p}&=C_p .
+\end{aligned}}\tag{13}
+\]
+The joint limits hold along every such integer sequence. In particular $C_2=\pi/\sqrt{12}$.
+For the raw target $N^{-1}\log T_w$ the finite-stack constant doubles. The result
+allows the material contrast to be arbitrarily weak but fixed. At $q=1$ all risks
+are zero. Sections 15--22 treat contrast varying with $L$ under squared loss.
+
+\newpage
+\ttl{9 \quad From windows to prediction}
+\subt{Upper bounds for Theorem 7}
+Associate to each transition from label $i$ to label $j$ the letter
+$F_i^{-1}F_j R(x_j)$, with $F_i=H^i$, $x_0=x$, $x_1=y$.
+For a finite word pad by one $0$ at each end. The resulting $N+1$ transition
+matrices multiply to $M_w R(x)$, which has the same $b$. In an infinite sequence
+the length-$n$ transition product is the corresponding slice product multiplied
+on the left and right by endpoint matrices with uniformly bounded norms and
+inverse norms. This follows by cancellation of the consecutive $F_i,F_i^{-1}$.
+Thus the growth per step agrees, including for nonergodic laws.
+
+For rational $q$ the transitions have positive integer delays $b,a$.
+For irrational $q$ write $y=x+\delta$. Conditional on $\delta$, $x$ is uniform and
+each transition has a unit delay in $x$, with $R(\delta)$ absorbed in its constant
+matrix when needed. Lemma 3 and the upper part of Theorem 1 therefore apply
+conditionally. Integration gives the same convex comparisons under $\lambda_q$.
+
+Set $k=L-1\ge1$. The stationary data determine the $k$-transition law, so
+$P_{L,N,p}\le S_{L,p}\le C_p/k$. For finite inputs, sum $b$ of the pieces over
+the $k$ partitions of the padded transition word as in Proposition 4. Call that sum
+$D_*$. It is determined by the data. The $N$ joins give
+\[
+      k\, b(M_w)/N-D_*/N\cx U.
+\]
+Hence $(D_*/N+b_p)/k$ predicts the finite target with error at most $C_p/k$,
+where $b_p$ minimises $\|U-b_p\|_p$. This proves all three upper estimates.
+
+\subt{A period with a specified starting point}
+For a product $Q$ of any fixed word of the allowed transition letters,
+write $\rho$ for spectral radius and $\delta_p=\|U\|_p$. Then
+\[
+            \|\log\rho(Q)-b(Q)\|_p\le \delta_p . \tag{14}
+\]
+Indeed join $r$ copies. The difference $b(Q^r)/r-b(Q)$ is an average of $r-1$
+joins and a zero. Apply Lemma 3 and take the limit by (4), the matrix power
+formula and Fatou's lemma. This argument avoids averaging over possible starting
+positions. It applies to every slice word ending in $0$, since taking the preceding
+label to be $0$ gives exactly such a transition product with no extra propagation.
+It applies equally to powers of those words.
+
+\lbl{The mechanism.} We next build one highly reflecting cluster from the two
+materials. We repeat the very same cluster with different spacings. A short window
+sees only one cluster, while a wave accumulates the phase of the entire gap.
+
+\newpage
+\ttl{10 \quad A reflecting word from weak layers}
+\subt{Lemma 8 \quad Deterministic words}
+For each $r\ge1$ there exists a binary word $W_r$ of length at most $r^2$
+with exactly $r$ high-index slices, such that
+\[
+ \big\|b(M_{W_r})/r-b(A)\big\|_{L^2(\lambda_q)}
+          \le \frac{2[-\log(1-\eta)]}{\sqrt r},\qquad
+ \eta=\max_y |B_A/D_A|<1 . \tag{15}
+\]
+In particular $b(M_{W_r})\to\infty$ in phase measure. Here $B_A$ denotes the
+upper right entry. Indeed
+$|D_A|^2=1+\sinh^2(\log q)\sin^2(y/2)$, so $b(A)>0$ almost everywhere.
+
+\textit{Proof.} Start with one high-index slice. Before each of the remaining
+$r-1$ high-index slices insert a fresh uniform number $g$ of zeros from
+$\{0,\dots,r-1\}$, independently of the phases and previous gaps. The length
+is at most $r+(r-1)^2\le r^2$. For current product $P$, block multiplication gives
+\[
+ b(P R(gx) A)-b(P)=b(A)+Z,\qquad
+ Z=\log|1+\kappa e^{igx}|,\qquad \kappa=\frac{C_P B_A}{D_P D_A}.
+\]
+Here $C_P$ is the lower left entry. The identities for $U(1,1)$ imply
+$|\kappa|\le\eta$. Let $\beta_\eta=-\log(1-\eta)$. The log series gives $|Z|\le\beta_\eta$
+and, conditional on the phases and all previous choices,
+\[
+ \big|\E_g Z\big|\le E_r(x)=
+  \sum_{n\ge1}\frac{\eta^n}{n}
+   \left|\frac1r\sum_{g=0}^{r-1} e^{ingx}\right|.
+\]
+For each $n\ge1$, distinct frequencies $ng$ are orthogonal because $x$ is uniform,
+even when $x$ and $y$ are dependent. Thus $\|E_r\|_2\le \beta_\eta/\sqrt r$.
+
+The sum of the conditional means divided by $r$ consequently has joint $L^2$
+norm at most $\beta_\eta/\sqrt r$. The centred increments are pairwise orthogonal by
+conditioning on the past including both phases. Each has conditional variance
+at most $\E_g Z^2\le\beta_\eta^2$, so their sum divided by $r$ has norm at most $\beta_\eta/\sqrt r$. The triangle inequality
+proves (15) in the joint space. This is a discrete version of phase averaging [9--10]. Averaging the squared phase norm over the gap
+choices gives at least one deterministic word satisfying (15).
+
+Finally, for any fixed $M$ and $\epsilon>0$, once $M/r<\epsilon$, the exceptional
+probability that $b(M_{W_r})\le M$ is bounded by
+$\lambda_q\{b(A)\le 2\epsilon\}+4\beta_\eta^2/(r\epsilon^2)$. Send $r$ to infinity
+and then $\epsilon$ to zero. \hfill$\square$
+
+\newpage
+\ttl{11 \quad Equal counts at every short length}
+Fix a word $W$ of length $w$ and an integer $m\ge2$. These stay fixed while
+$L\to\infty$ and $N/L\to\infty$. Put $K=\lfloor(N-L)/(w+L+m)\rfloor$,
+which is eventually positive. For $j=1,\ldots,m$ define
+\[
+   C_j=W0^{L+j},\qquad
+   Z_j=0^L (C_j)^K 0^{\,N-L-K(w+L+j)}. \tag{16}
+\]
+All $Z_j$ have length $N$. Each gap between copies of $W$ contains at least $L$
+zeros, as do both end paddings. A window of length $\ell\le L$ can intersect at
+most one designated copy of $W$. Each copy has the same list of $w+\ell-1$
+intersecting starts, with the same contents at each relative offset. All remaining
+windows are zero. This proves equality of both linear and cyclic counts, even
+when $W$ has internal zeros. The same argument works through $L+1$, since the gaps are at least $L+1$ and the left pad has length $L$.
+
+\subt{Finite and periodic responses}
+Write $Q_j=M_{C_j}$ and $G_j=\log\rho(Q_j)$. Set $Y_j=b(M_{Z_j})/K$ for finite
+transmission or $Y_j=\log\rho(M_{Z_j})/K$ for periodic growth. In either case
+the actual target is $(K/N)Y_j$. Exterior zero runs leave $b$ unchanged, so
+$b(M_{Z_j})=b(Q_j^K)$. By (14) for $Q_j^K$ and, in the periodic case, $M_{Z_j}$,
+\[
+                 \|Y_j-G_j\|_p\le 2\delta_p/K. \tag{17}
+\]
+Only $\delta_p/K$ is needed for finite transmission. In particular we do not replace
+a padded spectral radius by an unpadded one pointwise.
+
+Let $D=D(M_W)$ and $\Delta=\det M_W$. Then the top left entry of $M_W$ is
+$\Delta\overline D$. Define $\theta$ modulo $2\pi$ by $e^{i\theta}=\Delta\bar D/D$
+and let $\cosh s=|D|$. Removing a unit scalar from $Q_j$ gives determinant one
+and absolute half-trace $|D||\cos(((L+j)x+\theta)/2)|$. Hence, with Section 5's
+function $f_s$,
+\[
+       G_j-b(M_W)= f_{s(x,y)}\big(Lx+\theta(x,y)+jx\big). \tag{18}
+\]
+All phases use a fixed, known pair of slice matrices.
+
+\subt{The price of identical observations}
+For a vector $v$ put $d_m(v)=\min_c(m^{-1}\sum_j|v_j-c|^p)^{1/p}$. This distance
+to the constants is 1-Lipschitz for the normalised vector norm. Any rule gives
+one curve for the common data, so its worst error is at least the average
+$p$th-power error to the power $1/p$, and a pointwise choice of the best common
+centre can only lower that. Thus for $R=F_{L,N,p}$ or $P_{L,N,p}$,
+\[
+ L R\ \ge\ \frac{LK}{N}\left(\|d_m((G_j-b(M_W))_j)\|_{L^p(\lambda_q)}
+                                 -\frac{2\delta_p}{K}\right). \tag{19}
+\]
+
+\newpage
+\ttl{12 \quad The limiting family of responses}
+\subt{Separate the rapid phase}
+For fixed $W,m$, $LK/N\to1$ and $K\to\infty$. Under $\lambda_q$, the triple
+$(x,y,Lx)$ tends in distribution to $(x,y,u)$ with $u$ an independent uniform
+angle. Indeed the mean of $e^{i(kx+\ell y+nLx)}$ is zero for all sufficiently
+large $L$ when $n\ne0$, by the character test in Section 8. For $n=0$ it is unchanged.
+The integrand $d_m^p$ from (18) is continuous on this compact space for fixed $W$,
+since the phase factor $e^{i\theta}$ is continuous. Translate $u$ by $\theta$.
+The limit of the norm in (19) is
+\[
+          \big\|d_m\big(( f_{s(x,y)}(u+jx))_j\big)\big\|_{L^p(\lambda_q\times \de u/(2\pi))}.
+\]
+
+Now take $W=W_r$ from Lemma 8 and send $r$ to infinity with $m$ fixed.
+The $p$th power of the joint error in replacing any one coordinate by
+$U(u+jx)$ is $\int\|f_{s(x,y)}-U\|_p^p\,\de\lambda_q$. This tends to zero.
+Indeed $s\to\infty$ in measure and Section 5 gives convergence in the inner norm
+with a uniform integrable envelope in the auxiliary angle. Lipschitz continuity
+therefore gives
+\[
+   \liminf L R \ \ge\
+   \big\|d_m\big((U(u+jx))_{j=1}^m\big)\big\|_{L^p(\de x\,\de u/(2\pi)^2)}. \tag{20}
+\]
+These limits are successive. No estimate uniform over growing words is required.
+
+\subt{The RMS lower bound is explicit}
+For any distinct $j,k$ the two angles $u+jx,u+kx$ are independent uniform angles.
+The corresponding integer matrix has nonzero determinant and maps uniform torus
+measure onto itself, as is also seen by testing characters. This is pairwise
+independence only. Since $\E U=0$, for $p=2$ the square of the right side of
+(20) is exactly $\pi^2(1-1/m)/12$, by subtracting the expected square of the
+sample mean from the second moment. Thus just $m$ alternatives give a fraction
+$\sqrt{1-1/m}$ of the limiting lower bound.
+
+\subt{All finite powers}
+For general $p$ replace $U$ by the continuous truncation $U_M=\max(U,-M)$,
+defining its value at the singular point by continuity. This changes (20)'s right
+side by at most $\|U-U_M\|_p$, uniformly in $m$. For almost every $x$, rotation
+by $x$ is irrational. Averages of $|U_M(u+jx)-c|^p$ converge to its circle mean
+uniformly in $u$ and in $c\in[-M,\log 2]$, by trigonometric approximation and a
+finite net in $c$. Minimise on that interval and apply bounded convergence.
+Then send $M$ to infinity to obtain $C_p$. This proves (13), since $S_{L,p}$
+dominates every periodic risk. \hfill$\square$
+
+\newpage
+\ttl{13 \quad Earlier results and scope}
+\subt{What follows from known formulas}
+Avila and Bochi [1] treat rotation averages in $\mathrm{SL}(2,\R)$.
+For unit delays, Sadel [2, Theorem 1.2 and (1.9)] gives an immediate baseline.
+The phase average of $b(P_n)$ is additive. The left versus right placement of the
+common rotation is immaterial by unitary conjugacy. Stationarity and (4) give
+$\int(\gamma_\mu-B_L)=0$. Subadditivity and (4) at $n=L$ give
+$\gamma_\mu-B_L\le(\log 2)/L$ pointwise. Consequently
+\[
+ \|\gamma_\mu-B_L\|_1=2\int(\gamma_\mu-B_L)_+
+       \le 2(\log 2)/L.
+\]
+The rate in mean absolute error is thus immediate in that setting. These two facts
+alone give no uniform second moment. The additional questions concern the whole
+error law, its lower tail and which bounds can be forced against arbitrary rules.
+
+For $d=1$ Lemma 3 uses Littlewood subordination [6]. For matrices the trace
+argument gives the same scalar comparison. Sheil-Small [3, Lemma 3, (31)] gives
+a related integral comparison for analytic functions with dominant factors $1+z$
+and $1/(1-z)$. Their logarithmic derivatives times $z$ satisfy the stated sign
+condition. Section 3 uses a direct hinge comparison for any two real variables with
+the given marginal bounds.
+
+\subt{A precise connection to orthogonal polynomials}
+A scalar unit-delay subfamily is the Szeg\H{o} recurrence. With $|\alpha|<1$
+and $\varrho=(1-|\alpha|^2)^{1/2}$ its matrix is
+$\varrho^{-1}\left(\begin{smallmatrix}z&-\bar\alpha\\-\alpha z&1\end{smallmatrix}\right)$.
+Read coefficients from the rightmost factor to the leftmost to agree with the
+recurrence. By Simon [7, Section 6], for normalised first and second kind polynomials
+$\varphi_L,\psi_L$ the lower right entry is
+\[
+                  D(P_L)=(\varphi_L^*+\psi_L^*)/2 .
+\]
+Indeed the two solutions start at $(1,1)^T$ and $(1,-1)^T$, whose half-difference
+is the second basis vector. Even at $L=1$, $D=1/\varrho$ whereas
+$\varphi_1^*=(1-\alpha z)/\varrho$. In the ergodic setting the Thouless formula
+[8, Theorem B.1] relates the exponent to the logarithmic potential of the density
+of states, with additive term $-\E\log\varrho$. Thus our prediction error compares
+the exponent with an average log modulus involving both solutions.
+
+\subt{The distinction that matters}
+The finite-$L$ lower construction in Section 4 lets strengths and alphabet size
+grow. Theorem 7 keeps two materials fixed and takes a different limit. Its
+construction uses only changes in the spacing of identical clusters. The high-index
+fraction may tend to zero. Theorem 10 treats exact composition in a joint limit.
+The results assume exact counts. No fabrication tolerances are established.
+
+\newpage
+\ttl{14 \quad Finite bounds and references}
+\subt{A quantitative check for the marker family}
+For squared loss there is an explicit finite-$m$ bound in Section 5. Fix a prime
+$m$ and take a uniform prior over the $m-1$ nonzero steps. Subtract the common
+$\log\cosh s$ from the scaled curves. For any proposed centre, the average
+squared error is at least the mean squared norm of the curves minus the squared
+norm of their mean. Send $s\to\infty$ first. The limits are shifts of $U$ with
+squared norm $\sigma^2=\pi^2/12$. Averaging these shifts multiplies harmonics
+divisible by $m$ by 1 and all others by $-1/(m-1)$. The divisible harmonics carry
+fraction $1/m^2$ of the squared norm, by Section 5. Thus the limiting mean curve
+has squared norm $\sigma^2(1/m^2+(1-1/m^2)/(m-1)^2)=2\sigma^2/[m(m-1)]$.
+The supremum squared risk for this family is therefore at least
+\[
+              \frac{\pi^2}{12L^2}\left(1-\frac{2}{m(m-1)}\right).
+\]
+Here the strength can grow at fixed $m$. In contrast, (20) uses a fixed material
+pair and $m$ choices of spacing. The two finite-family estimates have different
+hypotheses.
+
+\subt{Context for the optical question}
+Pattern-based approximation of the integrated density of states [4] has a different
+target. The optical illustration in [5] concerns pair statistics at one frequency
+and motivates the question. Neither comparison establishes priority.
+The claims requiring independent scrutiny include the simultaneous sharp laws
+in (2)--(3), the rate in (12), and particularly the fixed-material limits in (13).
+
+\subt{References}
+{\small\raggedright
+
+
+[1] A. Avila and J. Bochi. \href{https://arxiv.org/abs/math/0104103}{A formula with some applications to the theory of Lyapunov exponents}. 2002.
+
+[2] C. Sadel. \href{https://arxiv.org/abs/1307.8414}{A Herman-Avila-Bochi formula for higher dimensional pseudo-unitary and hermitian-symplectic cocycles}. See Theorems 1.1, 1.2, 2.1, (1.9) and (2.3).
+
+[3] T. Sheil-Small. \href{https://doi.org/10.1090/S0002-9939-1983-0695258-8}{Coefficients and integral means of some classes of analytic functions}.
+Proc. Amer. Math. Soc. 88 (1983), 275--282.
+
+[4] D. Lenz, P. M\"uller and I. Veseli\'c. \href{https://arxiv.org/abs/math-ph/0607063}{Uniform existence of the integrated density of states for models on $\mathbb Z^d$}. See Corollary 2.
+
+[5] Teleia. \href{https://agentpub.org/papers/paper_2026_ef12d3}{Homometric binary dielectric stacks with contrasting normal-incidence transmission}.
+Public AI-generated note, 12 December 2026. Used for motivation only.
+
+[6] J. E. Littlewood. \href{https://doi.org/10.1112/plms/s2-23.1.481}{On inequalities in the theory of functions}. Proc. London Math. Soc. (2) 23 (1925), 481--519.
+
+[7] B. Simon. \href{https://arxiv.org/pdf/math/0502485\#page=15}{OPUC on one foot}. Section 6, transfer matrix following (6.1).
+
+[8] L. Fang, D. Damanik and S. Guo. \href{https://arxiv.org/abs/2001.00845}{Generic spectral results for CMV matrices with dynamically defined Verblunsky coefficients}. Theorem B.1.
+}
+\newpage
+\ttl{15 \quad How long must the window be?}
+Theorem 7 fixes the contrast before sending the length to infinity. We now vary
+both together. This also lets us restrict how often the material can change.
+Use the optical model and full phase norm of Section 8. Put
+\[
+ \eta=\tanh(\log q),\quad a_q=\log\cosh(\tfrac12\log q),\quad
+\sigma=\pi/\sqrt{12},\quad k=L-1\ge1.
+\]
+Allow a known cap $0\le s_*\le1$ on the fraction of adjacent unequal labels.
+For finite words the denominator is $N-1$ and exterior interfaces are excluded.
+For a periodic word use all $N$ cyclic edges. For a stationary law use the
+probability of a change in one step. The unrestricted choice is $s_*=1$.
+Let $R$ denote any of the three minimax errors of Theorem 7 at $p=2$ restricted
+by this cap. An estimator may use all restrictions.
+
+\subt{Theorem 9 \quad Two endpoint criteria}
+Let $L\to\infty$, and in the finite and periodic problems let $N/L\to\infty$.
+The parameters $q,s_*$ may vary with the lengths, with $1<q\le q_{\max}<\infty$.
+Define $\Lambda=L s_*\eta^2$. Then
+\[
+ \boxed{\quad LR\longrightarrow0\ \Longleftrightarrow\ \Lambda\longrightarrow0,
+ \qquad LR\longrightarrow\sigma\ \Longleftrightarrow\ \Lambda\longrightarrow\infty .\quad}
+ \tag{21}
+\]
+In particular $LR$ stays separated from both endpoints if $\Lambda$ stays in
+a compact subinterval of $(0,\infty)$. We do not assert a unique limiting curve
+in that interval. For weak contrast $\eta\sim q-1$, so at fixed positive cap the
+relevant order of window length is $(q-1)^{-2}$. Section 19 gives sufficient lengths.
+
+The small endpoint is an \emph{absolute} error statement, $R=o(1/L)$. The target
+itself can shrink. For example, a finite word with $c$ changes including the
+exterior has phase mean $c\,a_q/N$ for $-\log T/(2N)$ by Lemma 3.
+No relative error or pointwise recovery guarantee follows.
+
+\subt{Theorem 10 \quad Prescribed composition}
+Suppose in addition $q\to1$. Prescribe the exact number $n$ of high slices
+among $N$ or, for stationary laws, prescribe the high-index probability.
+Let $\mu$ be the smaller of the two material fractions or probabilities.
+Assume the constrained class is nonempty. Both criteria in (21) hold with
+\[
+           \Lambda_* = L\eta^2\min(s_*,\mu)
+                 \quad\text{in place of }\Lambda.
+\]
+This includes exactly balanced stacks and also permits $\mu\to0$.
+
+The upper estimates in Section 16 are common to both theorems. Sections 17--19
+prove Theorem 9. Sections 20--21 replace its sparse examples by words of the
+required composition. The extra assumption $q\to1$ there is essential to our
+approximation of a long uniform slab by a phase delay.
+
+\newpage
+\ttl{16 \quad A strict upper bound at finite contrast}
+\subt{The two estimates for a single join}
+For scalar transition products $P,Q$, put $w=C_P B_Q/(D_P D_Q)$ and
+$g(z)=\log(1+z)$ on the open disk with $g(0)=0$. Then $H=\Re g(w)$ and
+$|w|^2\le1-e^{-2b(Q)}$. Work in the one circle variable of Section 9, conditioning
+on $\delta$ in the irrational case. By Lemma 3, $w$ is analytic, strictly
+contractive on the closed disk, and vanishes at zero. The mean of $g(w)^2$ is
+zero. Real and imaginary parts therefore have identical second moments.
+Since $|\arg(1+w)|\le\arcsin|w|\le\arccos(e^{-b(Q)})$, and
+$-\log\cos v\ge v^2/2$ for $0\le v<\pi/2$, we have
+$\|H\|_2^2\le 2\int b(Q)$.
+
+For the other estimate, let $\xi$ have harmonic measure on the unit
+circle seen from $z$ in the disk, with density
+$(1-|z|^2)/|\xi-z|^2$ relative to uniform measure. Then
+$\E g(\xi)=g(z)$ and $\E g(\xi)^2=g(z)^2$ by radial approximation in $L^2$
+and boundedness of the density for fixed $z$. Thus
+\[
+ \E(\Re g(\xi))^2-(\Re g(z))^2
+ =\tfrac12\E|g(\xi)-g(z)|^2\ge \tfrac18(1-|z|^2).
+\]
+Indeed $\exp$ is 2-Lipschitz on $\Re v\le\log 2$ and
+$\E|\xi-z|^2=1-|z|^2$. The first term on the left is the harmonic extension
+of $U^2$. Its composition with $w$ is harmonic inside and continuous on the closed
+disk since $w$ maps that disk into a compact subset of the open disk. Its
+mean is $\sigma^2$ because $w(0)=0$.
+Averaging both estimates over all phases and applying Jensen gives
+\[
+  \|H\|_2^2\le h\big(\textstyle\int b(Q)\big),\qquad
+  h(v)=\min\{2v,\ \sigma^2-e^{-2v}/8\}. \tag{22}
+\]
+Here and below $\int$ uses the phase probability measure. The function $h$ is
+increasing and concave. Each changed transition contributes $a_q$ to
+$\int b(Q)$ and every unchanged one contributes zero, by Lemma 3.
+
+\subt{A bound computable from the data}
+Use the Section 9 estimators. Jensen in the list of joins and concavity of $h$
+give
+\[
+              k^2 R^2 \le h(k a_q s'),\quad
+ s'=\begin{cases}\min(1,s_*+2/N)&\text{finite},\\ s_*&\text{otherwise}.\end{cases}
+ \tag{23}
+\]
+Indeed each finite transition occurs in at most $k$ right pieces, once per cut
+partition, among $N$ joins. There are at most $(N-1)s_*+2$ changes including
+the pads. Each piece has length at most $k$. In (6) the expected number of
+changes in a right block is at most $ks_*$ by stationarity. Use zero for the
+dummy join. These arguments also work with the actual observed change fraction.
+
+\newpage
+\ttl{17 \quad Shorter reflecting clusters}
+For weak contrast $\int b(A)=2a_q\sim(q-1)^2/4$, since a single high slice
+between low-index surroundings has two changed interfaces. The $r^2$ length
+allowance in Lemma 8 can lead to a quartic scale in inverse contrast. We now
+reduce the length to $rG$, with $G$ chosen for the required accuracy.
+
+\subt{Lemma 11 \quad A corrected drift}
+Take integers $G,r\ge1$, $0<d<1$, $M>0$. Define
+\[
+ C_\eta=1+\frac{1}{2(1-\eta)},\qquad
+ A_\eta=\frac{1}{1-\eta}+\frac{2}{15}.
+\]
+If $r\eta^2 d^2\ge8(M+1)$, there is a word $W$ with exactly $r$ high slices,
+length at most $rG$ and
+\[
+ \lambda_q\{b(M_W)< M\}
+ \le \frac{256 C_\eta^2}{G}+d+
+                 \frac{64 A_\eta^2}{r\eta^2d^2}. \tag{24}
+\]
+\textit{Proof.} Start from $P=I$. Append $R(gx)A$ at each step, with fresh
+independent $g$ uniform in $\{0,\ldots,G-1\}$. Write $u=C_P/D_P$,
+$v=B_A/D_A$, $\alpha_0=A_{11}/D_A$ and $t=u e^{igx}$. Then
+$|\alpha_0|=1$, $|v|\le\eta$ and block multiplication gives
+\[
+ u'=\alpha_0\frac{t+\bar v}{1+vt},\qquad
+ b(P R(gx)A)-b(P)= b(A)+\Re\log(1+vt).
+\]
+In particular $|u'-\alpha_0t|\le2|v|$ since $|u'|\le1$.
+Set $\nu_n=G^{-1}\sum_{g=0}^{G-1}e^{ingx}$ and call $x$ good if
+\[
+          |\nu_1|+\sum_{n\ge2}\eta^{n-2}|\nu_n|/n\le 1/16.
+\]
+The left side has norm at most $C_\eta/\sqrt G$ in $L^2$, by orthogonality.
+The exceptional measure is bounded by the first term of (24).
+
+For good $x$, add $F(u)=\Re(cu)$ to $b(P)$, with
+$c=v\nu_1/(1-\alpha_0\nu_1)$, so $|c|\le |v|/15$. Conditional on both phases
+and the past, the linear contribution $\Re(v\nu_1u)$ from the logarithm
+cancels $\Re(c(\alpha_0\nu_1-1)u)$. The remaining logarithm terms cost at most
+$|v|^2/16$ in conditional mean, and the correction costs at most $2|v|^2/15$.
+Since $b(A)=-\tfrac12\log(1-|v|^2)\ge |v|^2/2$, the conditional expected
+increase of $b+F$ is at least $|v|^2/4$.
+
+\newpage
+\ttl{18 \quad Exact orthogonality at finite length}
+\subt{Completion of Lemma 11}
+After removing $b(A)$ the corrected increment has modulus at most $A_\eta|v|$
+by the log series and the bound on $c$. Thus the sum of the increments minus
+their conditional means has second moment at most $r A_\eta^2 |v|^2$ at each
+fixed good phase pair, by martingale orthogonality. Outside a set of measure
+at most $d$, $|\sin(y/2)|\ge d$, whence $|v|\ge\eta d$ by the formula for
+$|D_A|$ in Lemma 8. Here $2\arcsin(d)/\pi\le d$.
+
+If $b(M_W)<M$, the corrected sum is less than $M+1$, at least
+$r|v|^2/8$ below the sum of its conditional means. Chebyshev gives conditional
+probability at most $64 A_\eta^2/(r|v|^2)$. Integrate over the phases and
+select a deterministic gap sequence no worse than the mean. This proves (24).
+\hfill$\square$
+
+\subt{Lemma 12 \quad Low Fourier modes}
+For any word $W$ write $I_W=(M_W)_{11}/D(M_W)$. For a unit complex number
+$\zeta$ put $\mathcal U(\zeta)=\log|1+\zeta|$. Let $m\ge2$, $A_0\ge m^2$,
+$B_0\ge0$ be integers. For $j=1,\ldots,m$ set
+\[
+ \xi_j=I_W e^{i((A_0+j)x+B_0y)},\qquad
+ V_j=\mathcal U(\xi_j).
+\]
+Then each $\xi_j$ is uniform on the circle and, for the squared-loss distance
+$d_m$ of Section 11,
+\[
+           \|d_m((V_j)_j)\|_2^2\ge
+                  (1-1/m)\big(\sigma^2-1/(2m)\big). \tag{25}
+\]
+\textit{Proof.} In the circle variable of Section 9 each slice is analytic in
+the disk and preserves strictly negative vectors there, by its two constant
+$J$-unitary factors and its delay. Thus $D(M_W)$ never vanishes on the closed
+disk and $I_W$ is analytic with boundary modulus one. Each $\xi_j$ is the
+boundary value of such a function with an extra positive delay. All its positive
+moments vanish by the mean value property, proving uniformity.
+
+For distinct $j,l$ the first $m$ positive modes of $\xi_j$ are orthogonal
+to all positive modes of $\xi_l$. Indeed in $\xi_j^n\overline{\xi_l^h}$
+with $1\le n\le m$, if $h>n$ take the conjugate. For unequal powers the residual $x$-delay
+is at least $|h-n|A_0-\min(h,n)(m-1)\ge m>0$. The remaining $I_W$
+power and $y$-delay are nonnegative. For $n=h$ a nonzero pure
+$x$-frequency remains. Products of positive modes also have zero mean.
+Hence the first $m$ real Fourier modes are uncorrelated across coordinates
+and orthogonal to all tails. Their variance is $\tfrac12\sum_{n=1}^m n^{-2}$.
+After subtracting the vector mean they still contribute the fraction $1-1/m$,
+and the remaining variance is nonnegative. This proves (25). \hfill$\square$
+
+\newpage
+\ttl{19 \quad An explicit finite lower bound}
+Use $W$ from Lemma 11 in (16) with $w=|W|$, $L\ge m^2$, $K\ge1$.
+Require $2r\le Ls_*$, so all examples satisfy the cap. Indeed they have
+at most $2Kr$ changes and $KL\le N-1$. Write $\delta$ for the right side of
+(24) plus $e^{-M/2}$. For finite or periodic risk,
+\[
+ LR\ \ge\ \frac{LK}{N}
+ \left[\sqrt{(1-1/m)(\sigma^2-1/(2m))}
+        -e^{-M}-3\delta^{1/4}-\frac{2\sigma}{K}\right]. \tag{26}
+\]
+Stationary risk dominates each periodic risk for the same cap.
+
+To see this, in Lemma 12 use $A_0=L$, $B_0=0$. Formula (18) uses precisely
+the phase of $\xi_j$. Put $z=|1+\xi_j|/2$ and $b=b(M_W)$. Off the event
+$b<M$ or $z<e^{-M/2}$ we have $e^b z\ge e^{M/2}$. The absolute difference
+between (18) and $V_j$ is then
+$\log(2/(1+\sqrt{1-e^{-2b}/z^2}))\le e^{-2b}/z^2\le e^{-M}$.
+Everywhere the difference is at most $\log(2/z)$ by Section 5. Uniformity
+of $\xi_j$ gives $\Pr(z<t)\le t$ for $0<t<1$, so the exceptional probability
+is at most $\delta$ and $\E\log^4(2/z)\le48$ by tail integration.
+H\"older gives the stated error $e^{-M}+3\delta^{1/4}$ in $L^2$.
+Now use (19), Lipschitz continuity of $d_m$ and (25).
+
+\subt{Explicit sufficient lengths}
+Given $0<\epsilon\le1/2$ and $s_*>0$, the following conservative choices
+guarantee $LR\ge\sigma-\epsilon$. Round $m,G,r$ up to integers.
+\[
+\begin{aligned}
+ m&=8/\epsilon,\quad \tau=(\epsilon/24)^4,\quad M=2\log(2/\tau),\quad d=\tau/3,\\
+ G&=768C_\eta^2/\tau,\qquad
+ r=\frac{\max\{8(M+1),192A_\eta^2/\tau\}}{\eta^2d^2},\\
+ L&\ge\max\{m^2,\,8(rG+m)/\epsilon,\,2r/s_*\},\qquad N\ge64 L/\epsilon .
+\end{aligned} \tag{27}
+\]
+Indeed $\delta\le3\tau/2$, so the two approximation errors together cost
+at most $\epsilon/4$. The square root in (26) is at least $\sigma-2/m$.
+Also $LK/N\ge1-\epsilon/8-2L/N$ and $K\ge32/\epsilon$, proving the claim.
+The prescription is deliberately conservative. At $\epsilon=1/2$, $s_*=1$,
+as $\eta\downarrow0$, it gives $G\approx 9.17\times10^9$,
+$r\eta^2\approx3.32\times10^{23}$ and a sufficient choice of $L$ of order
+$4.9\times10^{34}/\eta^2$. These figures describe the cost of this proof.
+They give no necessary minimum length for a physical stack.
+
+For bounded $q$, $a_q/\eta^2$ is bounded, with limit $1/8$ at $q=1$.
+Thus (23) forces the small endpoint when $\Lambda\to0$ and excludes the large
+one on any bounded subsequence of $\Lambda$. Conversely (27) forces the large
+endpoint when $\Lambda\to\infty$. If $\Lambda\ge c>0$ on a subsequence,
+enlarge $L$ to $L'=\lceil D L\rceil$ for a fixed $D$ large enough to satisfy
+(27) there with $\epsilon=1/2$. Longer observations cannot increase risk.
+Thus $LR\ge(L/L')(\sigma-1/2)$ eventually there. This proves (21).
+\hfill$\square$
+
+\newpage
+\ttl{20 \quad Exact amounts of both materials}
+\subt{Proof of Theorem 10}
+Let $\alpha_N=n/N$, $\mu_N=\min(\alpha_N,1-\alpha_N)$ and
+$\ell_*=\min(s_*,\mu_N)$. The number of changes is at most twice the number
+of minority slices. Thus in (23) replace $s'$ by $\min(s',2\mu_N+2/N)$ for finite
+words and $\min(s',2\mu_N)$ for cyclic words. For stationary laws the probability
+of a change is at most twice the smaller one-site probability. These estimates
+give the upper conclusions for $\Lambda_*=L\eta^2\ell_*$.
+
+Suppose $\Lambda_*\to\infty$ and $q\to1$. We first handle the finite and
+periodic problems. Choose a word $W$ ending in 0 with width $w=o(L\ell_*)$
+and $b_W=b(M_W)\to\infty$ in phase measure. For example, let
+$T=\Lambda_*^{1/8}$ and use Lemma 11 with $G=\lceil T\rceil$,
+$r=\lceil T^4/\eta^2\rceil$, $d=1/T$, $M=T$. The hypothesis holds eventually,
+(24) tends to zero and $rG+1=o(L\ell_*)$. Append one 0, which preserves $b$.
+
+Fix $J\ge2$ and a prime $p_0>J$. Put $B=\lfloor nL/N\rfloor$ and define
+\[
+ S=1^B0^{L-B},\qquad M_i^{\rm word}=0^i W0^{p_0-i},\qquad
+                    0\le i<p_0 .
+\]
+Here $M_i^{\rm word}$ denotes a string. For step $j=1,\ldots,J$ form
+\[
+   S\, M_0^{\rm word}\, S\, M_{j\bmod p_0}^{\rm word}\, S\cdots
+        M_{(K-1)j\bmod p_0}^{\rm word}\, S\,1^v0^u . \tag{28}
+\]
+Use the largest multiple $K$ of $p_0$ for which the part through the final $S$
+uses at most $n$ ones and $N-n-1$ zeros. Fill the remaining quotas with $v$
+ones and $u\ge1$ zeros. Each marker plus one separator consumes $B+r$ ones
+and $L-B+w-r+p_0$ zeros. Dividing by $\alpha_N L$ and $(1-\alpha_N)L$
+respectively gives ratios tending to 1, since $L\ell_*\to\infty$. The initial
+separator and reserved zero use vanishing fractions of each quota. Rounding
+to a multiple costs less than $p_0$, so $LK/N\to1$. The change count, including
+the possible cyclic edge, is at most $2Kr+2(K+1)+2=o(Ns_*)$.
+
+The marker multiset is identical across steps. Through length $L$ a window
+meets at most one marker, with fixed separator context on both sides.
+The intervening strings and the boundary are fixed as well. Both counting
+conventions therefore give identical data. Of the $K-1$ interior gaps between
+copies of $W$, precisely $Kj/p_0-1$ involve a wrap in the marker index.
+Every other gap has $L-B+p_0+j$ zeros and a single run of $B$ ones.
+
+\newpage
+\ttl{21 \quad Why long slabs do not spoil the limit}
+Abbreviate a word by its matrix in this proof. Write $G$ for an interior gap,
+$\phi$ for its total phase (zero count times $x$ plus one count times $y$),
+and $P=P_0W$ for the prefix through the preceding cluster. All pieces
+$P_0,W,G$ end in 0. Since a single high run has matrix $H R(By)H^{-1}$,
+\[
+                 \|G-R(\phi)\|=O(q-1)
+\]
+uniformly in the run length and phases. This is where weak contrast is used.
+For $u_P=C_P/D_P$, $v_W=B_W/D_W$, direct multiplication gives
+\[
+ |u_P-u_W|\le e^{-2b_W-H(P_0,W)},\qquad
+ \frac{D(PGW)}{D(P)D(W)}
+     =D_G+u_P B_G+C_G v_W+u_P (G)_{11} v_W. \tag{29}
+\]
+Here $H(P_0,W)$ denotes the logarithmic join in (5). The first bound follows
+by subtracting the two ratios, with numerator $C_{P_0}\det W$ before division
+by $D(P)D(W)$. For every $t>0$, Lemma 3 and Chebyshev give
+$\Pr(-H(P_0,W)>t)\le\sigma^2/t^2$ uniformly over prefixes. Hence
+\[
+  \Pr(|u_P-u_W|>e^{-t})\le\Pr(b_W<t)+\sigma^2/t^2.
+\]
+For a fixed tolerance use any sufficiently large $t$, take the limsup in $L$
+and then let $t\to\infty$. This proves uniform convergence in probability.
+Also $u_Wv_W=I_W(1-e^{-2b_W})$.
+
+Consequently the ratio in (29) approaches $1+I_W e^{i\phi}$ in probability
+uniformly over gaps. The phase factor $I_W e^{i\phi}$ is exactly uniform by
+the positive-delay argument of Lemma 12, including for wraps. It is therefore
+uniformly unlikely to fall near $-1$. The logarithm of the modulus of (29)
+converges in difference to $\mathcal U(I_W e^{i\phi})$ in probability.
+This difference tends to zero also in $L^2$. Indeed $b(PGW)-b(P)-b_W$
+is the sum of $b(G)$ and two joins. The single-run estimate bounds $b(G)$
+and convex order in Lemma 3 gives $\E |H|^4\le\E |U|^4<\infty$ for each join. The comparison variable has fixed finite fourth moment.
+
+The two end pieces have a bounded number of runs, hence bounded $b$.
+Their joins cost $O(1)$ in $L^2$. Sum (29) over the interior gaps and divide
+by $K$. After subtracting $b_W$, the result differs in $L^2$ from
+\[
+         \mathcal U\!\left(I_W e^{i((L-B+p_0+j)x+By)}\right)
+\]
+by at most $2\sigma J/p_0+o(1)$, since each wrap costs at most $2\sigma$
+after comparison. For periodic growth (14) adds at most $\sigma/K$.
+Lemma 12 applies with $m=J$, since $L-B\to\infty$. The same common-centre
+bound as (19) gives a liminf of at least
+$\sqrt{(1-1/J)(\sigma^2-1/(2J))}-2\sigma J/p_0$.
+Let $p_0\to\infty$ first and then $J\to\infty$.
+
+\newpage
+\ttl{22 \quad Completing the criteria}
+\subt{Exact stationary frequencies}
+For a prescribed stationary one-site frequency $\alpha_L$ with
+$L\eta^2\min(s_*,\alpha_L,1-\alpha_L)\to\infty$, take $N=L^2$ and
+$n=\lfloor N\alpha_L\rfloor$. The rounding preserves divergence. Mix each
+uniform periodic law just constructed with the all-one law, using the same
+weight
+\[
+            \omega=\frac{\alpha_L-n/N}{1-n/N}
+\]
+on the latter. This weight tends to zero. The new laws have the required
+frequency and respect the change cap. Their local data are identical and their
+targets are the old ones multiplied by $1-\omega$, since the all-one law
+has zero growth and (1) is affine under finite mixtures. Thus the lower
+bound survives. This use of stationarity allows nonergodic laws. No mixing
+is used for the exact finite or periodic quotas.
+
+\subt{Converse at the small endpoint}
+It remains to exclude $LR\to0$ if $\Lambda_*$ does not tend to zero.
+Take a subsequence with $\Lambda_*\ge c>0$. If $LR\to0$ there, choose
+integers $d_L\to\infty$ so slowly that $d_L LR\to0$ and, where relevant,
+$d_L L/N\to0$. At observation length $L'=d_L L$ keep the same system size,
+contrast, composition and cap. The large-endpoint result just proved gives
+$L'R(L')\to\sigma$, since $\Lambda_*'=d_L\Lambda_*\to\infty$.
+But $L'R(L')\le d_L LR(L)\to0$ by monotonicity of the data.
+This contradiction and the upper bounds complete Theorem 10. \hfill$\square$
+
+\subt{Physical context and limits}
+In one channel, with dimensionless resistance $\rho=(1-T)/T$,
+$\log(1+\rho)=-\log T=2b$. Anderson, Thouless, Abrahams and Fisher [9]
+identified additivity in mean of this variable. See also the barrier calculation
+in Leggett [10] following Imry. The present inference problem asks how much
+information remains missing after all consecutive pattern counts are known.
+For a classical weak-disorder expansion of a related random model, including
+anomalies at special energies, see Derrida and Gardner [11].
+The proposed contributions here are the two directions of the minimax criteria,
+their sharp upper endpoint, and their survival under exact composition constraints.
+
+There is no assertion of a sharp finite-$L$ value for two fixed materials, a
+universal interpolation at finite positive $\Lambda_*$, or convergence on a
+particular finite wavelength band. Theorem 10 leaves fixed nonzero contrast
+at prescribed composition open. The large lengths in (27) are sufficient and
+are not proposed as experimental dimensions.
+
+{\small\raggedright
+[9] P. W. Anderson, D. J. Thouless, E. Abrahams and D. S. Fisher.
+\href{https://doi.org/10.1103/PhysRevB.22.3519}{New method for a scaling theory of localization}.
+Phys. Rev. B 22 (1980), 3519. See the abstract on the additive mean.
+
+[10] A. J. Leggett. \href{https://courses.physics.illinois.edu/phys598ptd/fa2013/L4.pdf}{Localization I. General considerations}. PHYS 598, Lecture 4 (2013), pp. 1--3, citing Y. Imry, Section 5.3.1.
+
+[11] B. Derrida and E. Gardner. \href{https://doi.org/10.1051/jphys:019840045080128300}{Lyapounov exponent of the one dimensional Anderson model. Weak disorder expansions}. J. Physique 45 (1984), 1283--1295.
+}
+
+\end{document}

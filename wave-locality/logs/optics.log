@@ -1,0 +1,4 @@
+L,p,K 4 2 4 slices 62 centre transmissions 1 6.1033293647482466e-05
+L,p,K 7 4 6 slices 154 centre transmissions 1 1.4210854715201903e-14
+L,p,K 17 5 4 slices 158 centre transmissions 1 3.6379788070850955e-12
+Linear windows, exact central powers, interface and shifted partition checks passed.

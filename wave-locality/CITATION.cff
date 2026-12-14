@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "How much can local patterns tell us about a wave?"
+message: "Please cite the preprint and credit the earlier work discussed in Sections 13 and 22."
+type: software
+authors:
+  - name: "@quantum_states"
+version: "3.1"
+date-released: 2026-12-14
+url: "https://github.com/mrt150683-lgtm/math/tree/main/wave-locality"
+preferred-citation:
+  type: generic
+  authors:
+    - name: "@quantum_states"
+  title: "How much can local patterns tell us about a wave? Sharp prediction limits for matrix products and binary layered media"
+  year: 2026
+  month: 12
+  url: "https://github.com/mrt150683-lgtm/math/blob/main/wave-locality/paper/locality.pdf"
+  notes: "Preprint 3.1. The associated repository contains the source, numerical checks and a Lean proof of the marker-window bijection."

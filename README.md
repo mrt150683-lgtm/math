@@ -1,6 +1,6 @@
-# Seven questions in mathematics
+# Eight questions in mathematics
 
-## Six answered · [One still open](binary-word-reconstruction/Phase%202%20-%208-decks/)
+## Seven answered · [One still open](binary-word-reconstruction/Phase%202%20-%208-decks/)
 
 | Question | How long? | Status and result |
 | --- | --- | --- |
@@ -11,6 +11,7 @@
 | [**Point clouds**](geometric-wl/) · Can two rounds of distance comparisons identify a point cloud? | About 3 years 9 months since [March 2023](https://arxiv.org/pdf/2303.12853v1#page=2) | **Solved.** Geometric (d−1)-WL needs at most two rounds for d ≥ 2. The exact minimum is proved here only in the plane. |
 | [**Node-Kayles**](node-kayles-songsuwan-c1/) · On a level-regular tree, must adding two branches eventually preserve the game value? | 27 days from [17 November 2026](https://arxiv.org/pdf/2512.24221v2#page=14) | **Songsuwan’s Conjecture 1 disproved.** Two families repeat every four branches. One cycles through **4, 7, 4, 3**. |
 | [**A.G.I.**](ambiguity-guided-identification/) · Can we identify a pattern with fewer parity tests by using the first answers to choose the rest? | Posed here in Dec 2026 | **Solved in this model.** A second round saves exactly one test in the worst case. At 32 sites, six tests become five. |
+| [**Wave prediction**](wave-locality/) · How accurately can counts of short layer patterns predict light transmission? | Posed here in Dec 2026 | **Sharp limit in the model.** For two fixed materials in a long stack, doubling the pattern length asymptotically halves the best worst-case RMS error in log transmission per layer. |
 
 Times run from the linked source to the answer, or to **14 December 2026** for open work. The [general word reconstruction problem](https://oeis.org/A335892) dates to 1973, 53 years ago. The 2003 paper lists bounds for both deck sizes.
 
@@ -70,6 +71,14 @@ Even after testing every set of up to five sites, 28 different patterns on 32 si
 The preprint introduces **Ambiguity-Guided Identification (A.G.I.)** and proves when a second round saves a measurement in this reconstruction problem.
 
 [Read the preprint](ambiguity-guided-identification/source/output/pdf/reconstruction.pdf) · [Explore A.G.I.](ambiguity-guided-identification/) · [Download version 1](ambiguity-guided-identification/downloads/Reconstruction-preprint-v1.zip) · [ZIP checksum](ambiguity-guided-identification/downloads/Reconstruction-preprint-v1.zip.sha256)
+
+## [How much can local patterns tell us about a wave?](wave-locality/)
+
+Two stacks of 32 layers have identical counts of every consecutive pattern up to four layers long. At the same wavelength, **one transmits 100% of the incident power and the other about 1.55%** in the lossless model.
+
+What changes if you can count longer patterns? For two fixed materials, the paper gives a prediction rule and proves the best possible worst-case error over phase. It also shows what happens as the materials become harder to distinguish, even when each must occupy exactly half the stack.
+
+[Read the preprint](wave-locality/paper/locality.pdf) · [See the two stacks](wave-locality/#two-stacks-with-the-same-counts) · [Check the results](wave-locality/VERIFICATION.md) · [Download version 3.1](wave-locality/downloads/wave-locality-v3.1.zip) · [ZIP checksum](wave-locality/downloads/wave-locality-v3.1.zip.sha256)
 
 ---
 

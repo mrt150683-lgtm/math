@@ -1,0 +1,8 @@
+Full-period eigenvalue comparisons 4512 maximum discrepancy 3.48e-13
+m   s      scaled predictor RMS    scaled Bayes RMS    scaled pair RMS
+ 5   2          0.718902                0.695707           1.335727
+ 7   4          0.881194                0.862810           1.540822
+17   6          0.903414                0.900278           1.566780
+31   8          0.906414                0.905469           1.570236
+67   9          0.906802                0.906524           1.570629
+Limits 0.9068996821171089 1.5707963267948966
