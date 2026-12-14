@@ -1,0 +1,67 @@
+Two rounds of geometric (d-1)-WL suffice in dimension d
+Local verification of the accompanying proofs and examples, 14 December 2026
+
+Python 3.14.3 on Windows x86-64
+Mathlib v4.19.0 at c44e0c8ee63ca166450922a373c7409c5d26b00b
+
+Lean 4.19.0 was run in two separate temporary build directories.
+Both commands exited successfully with identical output, shown once.
+
+python -X utf8 -B formal/verify.py <mathlib4> --lean <lean>
+python -X utf8 -B formal/verify.py <mathlib4> --lean <lean> --modules
+
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+'Planar.match_bag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.global_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.axis_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.parity_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.two_rounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.two_rounds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.parity_rooted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.parity_rounds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.one_round_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.spherical_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Planar proof passed.
+
+The planar equivalence and explicit obstruction are formal results.
+The spherical theorem checks a conditional scalar step. The geometric
+reduction in dimensions at least three remains a written proof.
+
+Exact finite checks with assertions enabled
+Each filename below was run as python -B examples/<filename>.
+
+lower.py
+10 sites: identical first rows, incompatible triangles, disjoint second colours
+11 sites: adjoining the centroid gives exactly one shared second colour
+154-gon, 54 sites: no congruence among 308 maps, 54 matching first rows (54 distinct), no shared second colour
+  With centre, 55 sites: only the centroid's second colour matches
+84-gon, 39 sites: no congruence among 168 maps, 39 matching first rows (36 distinct), no shared second colour
+  With centre, 40 sites: only the centroid's second colour matches
+recover.py
+All rooted subsets of a 3x3 grid: 2268 recovered, 36 central roots rejected
+Total including special cases and random samples: 2435 recovered, 39 central roots rejected
+Rejected a corrupted row with matching sum and parities
+sparse.py
+Rooted clouds: 2417 recovered, 37 central, 6792 parity queries
+Arbitrary-slot sign cases: 10920 recovered, 8 indirect merges
+higher.py
+3D: 3 polar separators, 9 decoded tuple colours, 3 exact reconstructions over 66 sign assignments
+4D: 3 polar separators, 9 decoded tuple colours, 3 exact reconstructions over 34 sign assignments
+Spherical lemma: 16129 pairs of subsets, 3442 tied maxima, 520 non-leaf edges strictly interior, 2 negative controls
+Tagged parity: 255 schedules, 3280 sign patterns recovered, 12 indirect merges
+balanced.py
+Height balance: 131 feasible lists, 3887 assignments up to reflection
+Every even difference attained on equal heights at sizes 2, 4, 6, 8 and 10
+Worked 3D example: centroid, tags, extremal pivot and first parity checked
+ties_and_repetitions.py
+Ordered ties: different tags in 3D and opposite index roles in 2D checked
+2D: 923 multisets, 860 with repeats, 193 congruence classes, exact two-round agreement
+3D: 1286 multisets, 1068 with repeats, 63 congruence classes, exact two-round agreement
+
+Only the displayed finite tests are counted here. None proves a universal
+claim by sampling. The article uses two PDF figures and an inline bibliography.

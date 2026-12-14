@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "Two rounds of geometric (d-1)-WL suffice in dimension d"
+message: "Please cite the preprint and credit the prior work discussed in the paper."
+type: software
+authors:
+  - name: "@quantum_states"
+version: "1.0.0"
+preferred-citation:
+  type: generic
+  authors:
+    - name: "@quantum_states"
+  title: "Two rounds of geometric (d-1)-WL suffice in dimension d"
+  year: 2026
+  month: 12
+  url: "https://github.com/mrt150683-lgtm/math/tree/main/geometric-wl"
+  notes: "Preprint with Lean proofs of the planar bounds and Python checks."

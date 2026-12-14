@@ -29,6 +29,14 @@ The [preprint](periodic-geometry-and-conductance/paper/crystal-transport.pdf) de
 
 [Download the paper, proofs and checks](periodic-geometry-and-conductance/downloads/crystal-transport-r2.zip) · [ZIP checksum](periodic-geometry-and-conductance/downloads/crystal-transport-r2.zip.sha256)
 
+## [How many rounds of distance comparisons determine a point cloud?](geometric-wl/)
+
+Two different ten-point patterns in the plane can give exactly the same collection of distance lists. Attach each destination’s list to its distance and the ambiguity disappears. **Two rounds suffice for every finite planar point set**, up to translation, rotation and reflection.
+
+The [preprint](geometric-wl/paper/two-rounds.pdf) proves a two-round bound in every dimension $d \ge 2$ using geometric $(d-1)$-WL. [Lean verifies both planar bounds](geometric-wl/#what-the-evidence-establishes). The higher-dimensional result has a [written proof](geometric-wl/HIGHER_CHECK.md).
+
+[Download the paper, proofs and checks](geometric-wl/downloads/two-rounds.zip) · [ZIP checksum](geometric-wl/downloads/two-rounds.zip.sha256)
+
 ---
 
 **@quantum_states** · Poke about. You might find something interesting.

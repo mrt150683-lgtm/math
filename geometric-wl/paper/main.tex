@@ -1,0 +1,433 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,graphicx,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142F46}
+\definecolor{accent}{HTML}{006960}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdftitle={Two rounds of geometric (d-1)-WL suffice in dimension d},pdfauthor={@quantum\string_states}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\bag}[1]{\{\!\{#1\}\!\}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\tagg}{\tau}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\WL}{\textup{WL}}
+\newcommand{\term}[1]{\texttt{\small #1}}
+\newcommand{\repo}{https://github.com/elazarg/fresh/blob/73fbb22f2eadf926e08cdfb51cc2103c5c1b1256/sources/tool-proposals/pilots-08}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Two rounds of geometric Weisfeiler--Leman refinement}
+\fancyhead[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.1em}
+\linespread{1.059}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Two rounds of geometric $(d-1)$-WL\\[4pt] suffice in dimension $d$\par}
+\vspace{10pt}
+{\large \texttt{@quantum\_states}}\\[4pt]
+{\small 14 December 2026}
+\end{center}
+\begin{abstract}
+Two iterations of geometric $(d-1)$-dimensional Weisfeiler--Leman refinement on complete distance graphs distinguish all finite point sets in $\R^d$, for every $d\ge2$. We use the joint replacement update for tuples. The key is to choose anchors so that a possible partial reflection reduces to a question about two separated sets of directions on a hemisphere. A four-point inequality rules out this ambiguity. In the plane even a single second-round vertex colour away from the centroid determines the rooted set, and a ten-point pair shows that one round can fail. Given the anchor distances and row sums, we efficiently select $m-1$ count parities for $m\ge2$ singly occupied reflection pairs. With unrestricted preprocessing, $m-2$ suffice. For even $m$ this is sharp for nonadaptive parity queries on singleton rows at fixed anchors. We provide Lean proofs of both planar bounds and a scalar step of the spherical argument.
+\end{abstract}
+
+\section{Introduction}
+A distance row records how far a point is from every other point, with the names of all targets erased. One more round of message passing pairs each distance with the row of its target. In the plane this is enough to recover the entire configuration, even if many rows coincide. In higher dimensions an analogous statement holds for ordered tuples.
+
+Delle Rose, Kozachinskiy, Rojas, Petrache and Barcel\'o \cite[Theorem 2.1]{dr} proved that three rounds at order $d-1$ suffice and asked whether one or two could work \cite[Section 6]{dr}. We adopt their precise update, including the coupling between replacements of different coordinates. We allow translations, rotations and reflections. Both clouds are sets in the same ambient space. Throughout, $\Delta(p,x)=\norm{p-x}^2$ encodes a distance without loss.
+\begin{theorem}\label{main}
+For $d\ge2$, two finite subsets of $\R^d$ are congruent if and only if their multisets of second-round geometric $(d-1)$-WL colours agree. For $d=2$ the worst-case number of rounds is exactly two.
+\end{theorem}
+The upper bound in dimension three concerns joint pair refinement. For $d\ge3$ the proof leaves the one-round question undecided. A separate consequence for vertex refinement in three dimensions uses one marked point and three rounds.
+
+\paragraph{Proof idea.}
+One colour at an appropriate tuple determines every point up to reflection in a common hyperplane. The remaining choices interact through distance counts. We prove that whenever two candidate sign assignments differ by more than a global reversal, some row contains a distance count whose parity distinguishes them. The proof also yields an explicit procedure for choosing the counts.
+
+\newpage
+\section{The information in a second colour}\label{data}
+Let $S$ have $n$ distinct points. All multiset entries retain multiplicity and include the centre itself. Write $k=d-1$. For $k=1$ take the initial colour to be constant. Dropping constant information, the first and second colours are
+\[
+ L(p)=\bag{\Delta(p,x):x\in S},\qquad
+ C(a)=\big(L(a),\bag{(\Delta(a,p),L(p)):p\in S}\big).
+\]
+For $k\ge2$, the initial colour $\chi_0(a)$ of $a\in S^k$ is the ordered squared distance matrix of $a$. Repetitions are allowed. Write $a[p/i]$ for replacement of position $i$ by $p$. Following \cite[Section 2, (1)]{dr}, set
+\[
+ \chi_{r+1}(a)=\left(\chi_r(a),
+ \bag{\big(\chi_r(a[p/1]),\ldots,\chi_r(a[p/k])\big):p\in S}\right).
+\]
+The $k$ entries inside each ordered list use the \emph{same} point $p$. Separate replacement multisets would lose this information.
+
+\paragraph{Profiles.}
+Write $A=(a_1,\ldots,a_{k-1})$, with $A$ empty in the plane, and let
+\[
+ D_a(p)=(\Delta(a_i,p))_{i=1}^{k},\qquad
+ \tagg(p)=D_A(p),\qquad
+ M(p)=\bag{(\tagg(x),\Delta(p,x)):x\in S}.
+\]
+The empty tag is constant. The profile we will use is the anchor distance matrix together with
+\begin{equation}\label{profile}
+ \bag{(D_a(p),M(p)):p\in S}.
+\end{equation}
+\begin{lemma}\label{extract}
+The second colour at $a$ determines this profile. For two matching colours there is a single bijection matching the anchor distances and tagged rows at every point.
+\end{lemma}
+\begin{proof}
+For $k=1$, $C(a)$ gives the profile directly and its unique zero root distance identifies $a$. For $k\ge2$, the first colour of any tuple $c$ gives the multiset of vectors $D_c(x)$. Within the list for $x$, read $\Delta(c_j,x)$ from the matrix for any replacement $i\ne j$. Now match the outer occurrences of the two second colours. For each matched $p$, the retained matrices give $D_a(p)$ by the same reading. The last replacement has first colour at $(A,p)$, which gives $M(p)$. For each $i$, the unique point $p$ with $D_a(p)_i=0$ is $a_i$, even if the tuple repeats a position. This forces the correspondence of anchors and identifies their rows for the centroid calculation. Other outer ties may be matched arbitrarily. The internal matching of targets may vary from row to row.
+\end{proof}
+
+\paragraph{Centroid alignment.}
+For $n>0$, put $s(p)=\sum_x\Delta(p,x)$ and let $g$ be the centroid. Expansion about $g$, followed by summation over $p$, gives the barycentre formula of \cite[Lemma 3.1]{dr},
+\begin{equation}\label{centroid}
+ \norm{p-g}^2=\frac{s(p)}n-\frac{\sum_x s(x)}{2n^2}.
+\end{equation}
+Thus the profile supplies the norm of every centred vector. After centring, the anchor Gram matrix and all products $\ip{p}{a_i}$ follow by polarization. The row with zero in coordinate $i$ of $D_a$ gives $s(a_i)$. Thus the anchor distance matrix and the pairs $(D_a(p),s(p))$ alone supply the centred Gram data before any parity query.
+
+\newpage
+\section{Choosing a hyperplane}\label{anchors}
+Assume both sets are centred at zero. Matching Gram matrices allow the corresponding anchors to be identified by an orthogonal transformation. Indeed the norm of each linear combination is fixed by its Gram matrix, so the correspondence extends linearly to an isometry of the spans and then by orthonormal bases to the ambient space. The projection of each point onto the common anchor span $H$ is determined by its inner products with the anchors.
+
+If $\dim\spn S\le k$ and $S$ is nonempty, choose $k$ anchors spanning it, with repetitions if necessary. Every projection already has the full norm of the point, so the matched set is identical after alignment. In full dimension we take independent anchors. In the plane, \emph{any} $a\ne0$ will do. Above the plane we use the following choice.
+\begin{lemma}\label{support}
+If a finite centred set $S$ spans $\R^d$, there are $d-1$ linearly independent anchors $a_i\in S$ and a vector $z$ in their span $H$ such that
+\[
+ \ip{z}{a_i}=1,\qquad \ip{z}{p}\le1\quad(p\in S),\qquad
+ \ip{z}{p}<1\quad(p\in S\setminus H).
+\]
+\end{lemma}
+\begin{proof}
+Consider the polar polytope $K=\{u:\ip{u}{p}\le1\ \forall p\in S\}$. For each unit vector the maximum inner product with $S$ is positive by spanning and centring. Its minimum on the unit sphere is positive by compactness, so $K$ is bounded. Call $p$ active at $u\in K$ if $\ip{u}{p}=1$. A vertex has active vectors spanning $\R^d$. There are finitely many such vertices, each fixed by $d$ independent equalities. To find one, start at zero. While the active vectors fail to span, move along a nonzero direction perpendicular to all of them until a new equality holds. Boundedness guarantees an endpoint and each step increases the rank.
+
+Choose a vertex $u$ of minimum norm. Seek a direction $w$ with
+\[
+ \ip{u}{w}=-1,\qquad \ip{p}{w}\le0\quad(p\text{ active at }u)
+\]
+and $d-1$ independent equalities in the latter constraints. Start with $w=-u/\norm{u}^2$. While the zero constraints have rank below $d-1$, vary $w$ along a nonzero direction perpendicular to their vectors and to $u$. Since all active vectors span, one sign of this direction has positive inner product with some other active vector. Stop at the first new equality. This raises the rank, preserving every preceding equality. Choose the anchors from the final zero constraints, so $H=w^\perp$.
+
+Follow the ray $u+\lambda w$ to its last point $v$ in $K$. The active constraints show that $\lambda>0$ is feasible for sufficiently small $\lambda$. At the endpoint a new active vector has positive product with $w$, so it and the anchors certify that $v$ is a vertex. Minimality gives
+\[
+ 0\le\norm{v}^2-\norm{u}^2=-2\lambda+\lambda^2\norm{w}^2.
+\]
+Consequently $z=u+w/\norm{w}^2$ lies strictly between $u$ and $v$ and belongs to $H$. Each anchor is active along the segment. Every equality at $z$ must hold at both endpoints, hence its vector is perpendicular to $w$.
+\end{proof}
+\newpage
+\section{Reducing the remaining choices to signs}\label{signs}
+Let $H$ have dimension $d-1$ and let $R$ be reflection in $H$. Fix a unit normal $\nu$ and call the side with positive $\nu$-coordinate upper. Projection onto $H$ and the norm leave two possible positions $x,Rx$, with $x$ upper, or one position on $H$. Group the entries of \eqref{profile} by these possible positions. Points on $H$ are fixed. If an off-plane pair occurs twice, both positions must be occupied because points are distinct. The $m$ remaining pairs occur once each. Denote their upper representatives by $x_i$ and the unknown side by $b_i\in\F_2$, so the actual point is $R^{b_i}x_i$. Each such row is individually identifiable from $(D_a(p),s(p))$.
+
+\paragraph{Two scores.}
+We use the tag in \eqref{profile} to express distances on a common scale. For $d=2$, take $N_{ij}=\Delta(x_i,x_j)$ and $F_{ij}=\Delta(x_i,Rx_j)$. Their difference $F_{ij}-N_{ij}$ is four times the product of the positive heights. For $d\ge3$, put
+\[
+ o=a_1,\qquad L=\spn\{a_i-o:1\le i\le k-1\},\qquad W=L^\perp .
+\]
+Independence gives $\dim L=d-3$ and $\dim W=3$. Every upper representative has a unique decomposition
+\[
+ x_i=o+l_i+\rho_i u_i,\qquad l_i\in L,\quad \rho_i>0,\quad u_i\in W,\quad \norm{u_i}=1 .
+\]
+The tag $\tagg_i=\tagg(x_i)$ determines $(l_i,\rho_i)$. Subtract the squared distance to $o$ from each other tagged distance to obtain the inner products with the spanning differences of $L$. Then $\rho_i^2=\norm{x_i-o}^2-\norm{l_i}^2$. Conversely $(l_i,\rho_i)$ determines the tag. Reflection preserves the tag, acts on $W$, and replaces $u_i$ by $Ru_i$. Set
+\[
+ N_{ij}=-\ip{u_i}{u_j},\qquad F_{ij}=-\ip{u_i}{Ru_j}.
+\]
+Both scores are symmetric and $F_{ij}-N_{ij}=2\ip{\nu}{u_i}\ip{\nu}{u_j}>0$. At fixed root $i$ and target tag $\tagg_j$, the conversion from a score $r$ to the squared distance is
+\begin{equation}\label{scale}
+ t_{i,\tagg_j}(r)=\norm{l_i-l_j}^2+\rho_i^2+\rho_j^2+2\rho_i\rho_j r .
+\end{equation}
+It is strictly increasing. In the plane use $t_{i,\tagg_j}(r)=r$.
+
+\paragraph{Reading one bit.}
+For a singleton row $i$ and a tag $c$ belonging to a singleton, query the parity of the count of $(c,t_{i,c}(r))$ in $M(p_i)$, where $p_i=R^{b_i}x_i$. Subtract the parity computed with all $b_i=0$. The result over $\F_2$ is
+\begin{equation}\label{xor}
+ \delta_i(c,r)=\sum_{\substack{j\ne i\\ \tagg_j=c}}
+   \big(\ind_{N_{ij}=r}+\ind_{F_{ij}=r}\big)(b_i+b_j).
+\end{equation}
+Indeed each fixed point and each fully occupied pair contributes independently of the root sign. Every other contribution changes precisely when the two signs differ. The self-entry is constant.
+
+\newpage
+\section{Two four-point inequalities}\label{corners}
+The next lemmas handle ties in the largest remaining $F_{ij}$. Both give a strict inequality at a fourth pair. We use the second one on the three-dimensional space $W$.
+
+\begin{lemma}[Planar inequality]\label{flat}
+In coordinates with $H$ horizontal, take upper points $x,y,x',y'$ with $x'\ne x$, $y'\ne y$. Suppose the vectors
+\[
+ r=x-Ry,\quad p=x-Ry',\quad q=x'-Ry
+\]
+have the same length and $r$ has greatest horizontal component among them. Then $\norm{x'-Ry'}^2>\norm{r}^2$.
+\end{lemma}
+\begin{proof}
+For $v=p$ or $q$, we have $v_1<r_1$, since equality would give equal vectors by positive second components. Also
+\[
+ \ip{r}{v-r}=-\tfrac12\norm{v-r}^2<0,\qquad
+ (v_2+r_2)\det(r,v)=(r_1-v_1)\tfrac12\norm{r+v}^2>0.
+\]
+The determinant identity follows by expansion. In the orthogonal basis $r,(-r_2,r_1)$ the differences $p-r,q-r$ therefore have the same strict sign in each coordinate. Their dot product is positive. Expand $\norm{p+q-r}^2=\norm r^2+2\ip{p-r}{q-r}$.
+\end{proof}
+
+\begin{center}
+\includegraphics[width=.91\linewidth]{corners.pdf}\\[3pt]
+\parbox{.96\linewidth}{\small\textbf{Figure 1.} Left, the dashed fourth edge is longer than the three solid edges. Right, in the plane $h=1$ the extreme crossing places both new endpoints on one side of the line through $x,y$. The projected picture is schematic.}
+\end{center}
+
+\begin{lemma}[Spherical inequality]\label{spherical}
+Let $h,\ell$ be linear forms in a Euclidean three-space. Suppose $x,x',y,y'$ are unit vectors with $h>0$ and $\ell(x),\ell(x')>0>\ell(y),\ell(y')$. Assume $x'\ne x$, $y'\ne y$ and
+\[
+ \ip{x}{y}=\ip{x}{y'}=\ip{x'}{y}=q .
+\]
+Project $v$ to $v/h(v)$ in the plane $h=1$. Each of the three projected segments crosses the line $\ell=0$. If the crossing of $xy$ is greatest in a chosen orientation of that line, then $\ip{x'}{y'}>q$.
+\end{lemma}
+\begin{proof}
+The signs give $-1<q<1$. Neither additional crossing can coincide with the chosen one. For example a tie for $xy'$ would imply $y'\in\spn(x,y)$. In this plane the two distinct unit vectors with inner product $q$ against $x$ satisfy $y+y'=2qx$. Applying $h$ gives $q>0$, whereas applying $\ell$ gives $q<0$. The other tie is excluded the same way.
+
+\newpage
+The two additional crossings thus lie strictly on the same side of the projected line through $x,y$. As each segment shares an endpoint with $xy$, the projections of $x',y'$ lie on that same side. Positive rescaling preserves sides of $\spn(x,y)$, so a unit normal $n_0$ to this span can be chosen with $t=\ip{n_0}{y'}>0$ and $w=\ip{n_0}{x'}>0$.
+
+Put $s=1-q^2$. Since $y'-y$ is perpendicular to $x$, and $x'-x$ to $y$, write
+\[
+ y'=y+a(qx-y)+t n_0,\qquad x'=x+b(qy-x)+w n_0.
+\]
+Taking products with $y$ and $x$ respectively gives $a,b>0$. Unit length and expansion of the remaining product give
+\begin{equation}\label{corner-eq}
+ t^2=a(2-a)s,\qquad w^2=b(2-b)s,\qquad
+ \ip{x'}{y'}-q=tw-abqs.
+\end{equation}
+Suppose $tw\le abqs$. Multiplying by $w$ and $t$ in turn, substituting the squares and cancelling positive factors yields
+\[
+ t(2-b)\le aqw,\qquad w(2-a)\le bqt .
+\]
+It follows that both bracketed coefficients in
+\[
+ w y'-t x'=\big[aqw-(1-b)t\big]x-\big[bqt-(1-a)w\big]y
+\]
+are strictly positive. Applying $\ell$ gives a negative left side and a positive right side, a contradiction.
+\end{proof}
+
+\paragraph{Using the separator.}
+For $d\ge3$, the vector $z$ of Lemma~\ref{support} belongs to $W$ because all anchors have the same product with $z$. On $W$ define
+\[
+ h(v)=\ip{\nu}{v},\qquad \ell(v)=-\ip{z}{v}.
+\]
+For each $i$, $\rho_i\ell(u_i)=1-\ip{z}{x_i}>0$. This uses $Rz=z$, so the strict inequality holds for the upper representative whichever side is occupied. Both $u_i$ and $-Ru_j$ have positive $h$ and their $\ell$ values have opposite signs. Thus $F_{ij}=\ip{u_i}{-Ru_j}$ fits Lemma~\ref{spherical}. The equations $\ip{z}{a_i}=1$ uniquely specify $z$ in $H$ via the invertible anchor Gram matrix. Thus no unknown signs enter the separator. 
+\paragraph{Ordering tied pairs.}
+For $d\ge3$ put $\eta=P_W(a_k-o)$, with $P_W$ the orthogonal projection onto $W$. Independence gives $\eta\ne0$ and $L\subset H$ gives $\eta\in H$. Also $\ip{z}{\eta}=\ip{z}{a_k-o}=0$. Thus $\eta$ is parallel to the line $h=1,\ell=0$ in $W$. Among ordered pairs tied for greatest far score, choose the crossing with greatest inner product with $\eta$. In the plane orient $H$ by $a$ and maximise the horizontal component of $x_i-Rx_j$. Resolve remaining ties lexicographically by the ordered pair of singleton keys $(D_a,s)$. These rules use only centred Gram data and the keys. Reversing the choice of upper side reflects the construction and preserves the order.
+
+\paragraph{Why tags matter.}
+The pairs are ordered. Swapping $i,j$ negates the horizontal displacement in the plane. In higher dimensions $-R$ takes the projected segment for $(i,j)$ to that for $(j,i)$ with endpoints exchanged, preserves $h$ and sends $\eta$ to $-\eta$. Hence the crossing coordinate also changes sign.
+
+At equal far score, two pairs $(i,j),(i,j')$ with $j\ne j'$ and $\tagg_j=\tagg_{j'}$ cannot tie in the geometric ordering. In the plane, length and horizontal component fix the upward vector. In higher dimensions the tag fixes $l_j,\rho_j$, so distinct representatives in that tag have distinct directions. The tie exclusion in Lemma~\ref{spherical} applies. The same reasoning holds with the second index fixed and equal tags on the first indices. Directions can coincide across tags, so the lexicographic rule is still useful even for pairs sharing an index.
+
+\newpage
+\section{A reconstruction using selected counts}\label{decode}
+\begin{theorem}\label{sparse}
+Set $m=0$ if the anchors span the cloud. For the anchors chosen in Section~\ref{anchors}, the anchor matrix and the multiset of pairs $(D_a(p),s(p))$ determine a list of at most $\max(0,m-1)$ queries of the form \eqref{xor}. Their answers recover the point set up to isometry matching the anchors. The list can be chosen before reading the answers.
+\end{theorem}
+\begin{proof}
+If the chosen anchors span the cloud, use the projections alone. Otherwise maintain a partition of the $m$ singletons. Within each component all relative bits are known. Initially each index is separate. A pair is unresolved when its components differ. If none is unresolved we are done, since one common sign change is reflection in $H$.
+
+Choose an unresolved \emph{ordered} pair $i,j$ maximizing $F_{ij}=D$, with the tie rule from Section~\ref{corners}. Consider row $i$ at tag $\tagg_j$ and score $D$, and row $j$ at tag $\tagg_i$ and the same score. Remove known terms of \eqref{xor}. No unresolved pair can contribute via its near score, since its far score would exceed $D$. Thus the unknown terms at $i$ are $b_i+b_j$ and one $b_i+b_{j'}$ for each additional unresolved neighbour $j'$ with the same tag as $j$ and far score $D$. The corresponding statement holds at $j$.
+
+If either endpoint has no additional neighbour, its query yields $b_i+b_j$. Otherwise choose any additional $j'$ at $i$ and $i'$ at $j$. The three pairs $(i,j),(i,j'),(i',j)$ tie at $D$. By Lemma~\ref{flat} or Lemma~\ref{spherical}, applied in the latter case to $u_i,u_{i'},-Ru_j,-Ru_{j'}$, we have $F_{i'j'}>D$. Thus $i'$ and $j'$ lie in the same component, also trivially true if they coincide. Since the choices were arbitrary, \emph{all} additional neighbours at both ends belong to a single component $C$. This component differs from both $A_i$ and $A_j$, the components of $i$ and $j$.
+
+Write each bit as its component bit plus a known offset. If there are $e$ additional neighbours at $i$, its query, after offset correction, reads
+\[
+ B_{A_i}+B_{A_j}+(e\bmod 2)(B_{A_i}+B_C).
+\]
+For even $e$ this merges $A_i,A_j$. For odd $e$ it merges $A_j,C$. In the latter case $A_i$ remains separate. Merging only removes unresolved pairs, so $(i,j)$ stays maximal in the fixed order. All additional neighbours of $j$ at this score and tag have joined its component. The next query at $j$ therefore merges the remaining pair.
+
+Each query merges two components. Their identities depend only on the geometry and partition. The offsets affect the recovered bits but never the next merge. The schedule is therefore nonadaptive and requires $m-1$ bits if $m\ge1$.
+\end{proof}
+
+\paragraph{Cost.}
+At fixed $d$, after extracting the profile at suitable anchors, sort all ordered pairs once by score and tie rule. Skip resolved pairs and revisit a pivot after an indirect merge. Each merge scans at most two rows, updates offsets and relabels components in $O(n)$ time. Computing the initial data and sorting gives $O(n^2\log n)$ total operations and $O(n^2)$ space, counting exact arithmetic, square roots and comparisons at unit cost. This excludes finding the anchors and computing the complete tuple signature.
+
+\newpage
+\section{Sharpness in the plane}\label{ten}
+\begin{proposition}\label{tenprop}
+Two noncongruent ten-point subsets of $\R^2$ have equal multisets of first colours, under a matching which also preserves their distances to zero.
+\end{proposition}
+\begin{proof}
+Index the directions $j\pi/6$ by $j\in\mathbb Z/12\mathbb Z$. Take four concentric layers. In the following table a congruence in a column selects all its solutions modulo 12.
+\[
+\begin{array}{cccc}
+\toprule
+\text{radius} & S & T & \text{size}\\
+\midrule
+2 & j=0\bmod 6 & j=0\bmod 6 & 2\\
+2\sqrt3 & j=1\bmod 6 & j=-1\bmod 6 & 2\\
+6 & j=0\bmod 4 & j=0\bmod 4 & 3\\
+4\sqrt3 & j=1\bmod 4 & j=1\bmod 4 & 3\\
+\bottomrule
+\end{array}
+\]
+Match each point at $j$ to $5j$ on the same layer. This bijection negates residues modulo 6 and preserves residues modulo 4. For each target layer the two membership tests at offsets $\pm s$ from $j$ are therefore exchanged or preserved at the matched root. Count offsets $0$ and $6$ just once. By the cosine law the source radius, target radius and folded offset determine the distance. Thus the rows agree, even separately by target layer.
+
+Each layer has centroid zero, so a congruence fixes zero and preserves each distinct radius. Matching even one point forces the angular action to be $j\mapsto c\pm j$ for an integer $c$. A rotation needs both $c=0$ and $c=-2$ modulo 6 on the two diameters. A reflection needs both $c=0$ and $c=2$ modulo 4 on the triangles. Neither is possible.
+\end{proof}
+\begin{center}
+\includegraphics[width=.82\linewidth]{ten.pdf}\\[3pt]
+\parbox{.94\linewidth}{\small\textbf{Figure 2.} The highlighted diameter changes direction. The other diameter and both triangles are unchanged. The small central reference dots are excluded from the ten-point clouds.}
+\end{center}
+
+\paragraph{The exceptional root.}
+Adjoin zero to each cloud. Each old row gains its radius squared, preserved by the matching. The new roots at zero now have identical second colours. They remain the centroids, so any isometry would restrict to a congruence of the old clouds. The noncentral condition cannot be dropped.
+
+\newpage
+\section{Consequences for geometric refinement}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Congruence preserves every update by reindexing. For the other direction the cardinality $n^k$ of the signature gives $n$, and the empty and singleton cases are immediate. Choose anchors in the first set as in Section~\ref{anchors}. Take a matching second colour in the other set. Lemma~\ref{extract} provides the same profile, including all sums and the answers to all selected queries. The two sets have the same aligned candidates. In particular the separating inequalities transfer to the second set, since the products with $z\in H$ and the unsigned heights agree. Theorem~\ref{sparse} determines the sets up to a reflection fixing the anchors. Proposition~\ref{tenprop} gives the planar lower bound.
+\end{proof}
+
+\begin{corollary}[Planar rooted invariant]\label{binary}
+Let $a$ be a noncentral point of a finite planar set. Write $\pi_p(t)$ for the parity of the multiplicity of $t$ in $L(p)$. Then
+\[
+ \bag{\big(\Delta(a,p),s(p),\pi_p\big):p\in S}
+\]
+determines the rooted set up to a Euclidean isometry carrying the root to the root. In particular a single full second colour there suffices.
+\end{corollary}
+\begin{proof}
+The unique zero root distance identifies $a$. In the plane no target tags are needed, so the invariant answers every query of Theorem~\ref{sparse}. If the set lies in the anchor span, projections already suffice. Both remaining orientations fix $a$.
+\end{proof}
+
+\begin{corollary}[Marked vertex refinement]\label{marked}
+For $d\ge3$, individually mark $d-2$ ordered distinct points, giving each its own initial colour and giving all other points a common colour. Write $c_0$ for these labels. Run three rounds on the complete graph using
+\[
+ c_{r+1}(v)=\left(c_r(v),\bag{(\Delta(v,x),c_r(x)):x\in S}\right).
+\] Take the multiset of final vertex colours within each marking and then the multiset over all markings. Together with cardinality, this distinguishes all finite subsets of $\R^d$ with at least $d-2$ points.
+\end{corollary}
+\begin{proof}
+First suppose $n\ge k=d-1$. Choose the first $k-1$ anchors as marks and use the last anchor as root. In the lower-rank case a spanning family can be padded with distinct points to size $k$. One round gives each vertex its tag of distances to the marks. Two rounds give its row $M(p)$, and three rounds at the root pair each such row and tag with distance to the root. This gives \eqref{profile}. The distances among the anchors follow by inspecting the rows of the individually marked points and the root. The two levels of multiset matching thus supply the required profile in the other cloud. If $n=d-2$, all points are marked and even the first round determines the labelled distance matrix.
+\end{proof}
+
+In three dimensions this requires one mark in each run, with pooling over every choice of the marked point. Li et al.\ \cite[Theorem 5.1]{li} give a five-inner-round sufficient condition for fully connected GeoNGNN. Corollary~\ref{marked} uses three with exact injective updates and the two indicated multiset poolings. The result concerns distinct sites with all distances available. It gives no stability estimate, cutoff guarantee or assurance about learned weights.
+
+\newpage
+\section{Repeated sites and a direct uniqueness proof}\label{multi}
+The geometric argument also works when points may coincide. We state the counting convention explicitly because equality of two occurrences and equality of their coordinates then differ.
+
+\begin{corollary}\label{weighted}
+Let a finite cloud be a list of points in $\R^d$ considered up to permutation, allowing repetitions. Form tuples of indices, initialise using only distances, and count each occurrence separately in every update. Then two rounds at order $d-1$ determine the cloud up to isometry, including all multiplicities.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{extract} to occurrences. A zero distance now identifies a location, which is sufficient for obtaining the centred anchor norms. Formula~\eqref{centroid} counts occurrences. The anchor construction applies to the support since each distinct location has positive weight and the weighted sum is zero. In particular the maximum inner product in any unit direction is still positive in the full-rank case. Lower rank is immediate by projection.
+
+Align two clouds with the same selected profile. Each candidate reflection orbit has the same total number of occurrences in both. A row's count of distance zero gives its own site's multiplicity. Therefore, in a two-position orbit, subtracting that count from the total gives the opposite multiplicity, possibly zero. In both clouds we know the same unordered pair of weights. An axis site or an equally weighted orbit is already fixed. For every unequal pair let $x_i$ be the upper candidate and let $\lambda_i>0$ be the heavier weight minus the lighter. Use a bit for the side occupied by the heavier site. Its row is identifiable by its zero count.
+
+Suppose the two bit assignments differ on a nonempty proper subset of the indices. Call a pair crossing if exactly one index belongs to this subset. Choose a crossing ordered pair $i,j$ maximizing $F_{ij}=D$ with the same tie rule as before. Compare the two heavy-site rows at $i$ for target tag $\tagg_j$ and score $D$. Only crossing pairs change their contributions, since the other relative signs are identical. No crossing pair has near score $D$. The contribution from orbit $j$ thus changes by $\lambda_j$ or $-\lambda_j$. Equality of counts forces an additional crossing neighbour $j'$ of the same tag and far score. The comparison at $j$ likewise supplies $i'$.
+
+Now $i',j'$ are themselves a crossing pair. Lemma~\ref{flat} or Lemma~\ref{spherical} gives $F_{i'j'}>D$, a contradiction. The assignments therefore coincide or differ everywhere, which is one global reflection. The converse follows by reindexing occurrences.
+\end{proof}
+
+For sets, all nonzero imbalances equal one. The same direct argument therefore works modulo two. It gives an alternative proof of uniqueness without constructing the schedule of Theorem~\ref{sparse}. With repeated sites, an even imbalance can vanish modulo two and the proof above uses exact counts.
+
+\newpage
+\section{How many parity queries are necessary?}\label{bits}
+The fast schedule does not use the fact that all candidate heights sum to zero after their signs are chosen. The next result separates the number of queries from the cost of selecting them.
+
+\begin{proposition}\label{optimal}
+Given the initial data of Theorem~\ref{sparse} for a realisable centred cloud, $m-2$ nonadaptive singleton-row parity queries suffice if $m\ge2$ and preprocessing is unrestricted. For every even $m\ge2$ some planar instances require this many in the same query model.
+\end{proposition}
+\begin{proof}
+Let $h_i>0$ denote the unsigned heights. Paired positions cancel, so
+$\sum_i(-1)^{b_i}h_i=0$. Enumerate the height-balanced binary vectors and fix one of them, $b_0$. Form the integer matrix whose rows are $b-b_0$ for all these vectors. It annihilates the nonzero real height vector. Hence its $m$-rowed square minors all vanish over the integers and therefore modulo two. Over $\F_2$ the matrix has rank less than $m$. Any nonzero vector $v$ in its right kernel gives a known measurement $v\cdot b=v\cdot b_0$ for every balanced assignment. Its coefficients sum to zero modulo two since the complement of $b_0$ is also balanced.
+
+The $m-1$ scheduled measurements in \eqref{xor} form a basis of all binary linear forms annihilating the all-ones vector. Indeed the merge proof works for every formal assignment of signs to the candidate positions without using balance. The kernel consists exactly of constant vectors. Replace one basis element by the known measurement and query the other $m-2$. The choice requires no observed bits. Enumerating balanced assignments may require exponential time.
+
+For the lower bound take even $m$, a planar root $a=(-m(m+1)/2,0)$ and positions $(i,(-1)^{b_i})$ for $1\le i\le m$, with exactly $m/2$ negative signs. The centroid is zero. The root distances and row sums are independent of the choices by \eqref{centroid}, and an isometry fixing the root and centroid can only reverse all signs or none. Every even-weight binary vector is the difference of two balanced assignments. Split its support equally between them, then choose identical further ones off the support to make both weights $m/2$.
+
+For $m\ge4$, fewer than $m-2$ queries leave a kernel of dimension at least two on the $(m-1)$-dimensional even-weight subspace. This kernel contains a nonconstant vector, so two inequivalent balanced assignments give the same answers. For $m=2$ the bound is zero.
+\end{proof}
+
+The lower bound concerns individual count parities in \eqref{xor} for a fixed anchor tuple. The free data are the anchor distance matrix and the multiset of $(D_a(p),s(p))$ pairs. All queries must be chosen before seeing the answers. The lower bound does not apply to adaptive strategies or to queries returning exact multiplicities, which are available in the full second colour. Neither this proposition nor the fast schedule assumes that the supplied data can be rounded without changing a comparison.
+
+\paragraph{A tie that merges a different pair.}
+For a three-dimensional example, take anchors $(5,0,0),(5,1,0)$ and the further point $(-8,-1,0)$ in $H$. Add
+\[
+  p_i=(2,4,5),\quad p_j=(2,-4,5),\quad
+  p_k=(4,0,-7),\quad p_t=(-10,0,-3).
+\]
+The centroid is zero and $z=(1/5,0,0)$. The first three off-plane sites have the same tag $50$. Each of their three opposite-side squared distances is $164$ and the corresponding far scores are $32/50$. All far scores involving $t$ and another site are smaller. Orient the crossing line by increasing second coordinate. The pivot is $(i,j)$, with $k$ the sole extra at each endpoint. At row $i$ the measured difference is $(b_i+b_j)+(b_i+b_k)=b_j+b_k=1$. Thus the query merges $j,k$ first. The next query at $j$ resolves $i$ relative to that component.
+
+\newpage
+\section{Related work and verification}
+
+\paragraph{Distance profiles and tuple order.}
+The centroid calculation and the extraction of profiles build on Delle Rose et al.\ \cite[Lemma 3.1 and Appendix A]{dr}. Their order-$(d-1)$ reconstruction uses a third round. Our proof selects anchors on a supporting face in higher dimensions and uses one matching second colour there. Their one-round theorem \cite[Theorem 5.1]{dr} uses tuples of size $d$. The expanded version \cite{dr4} also studies recognition of planarity in three-space. Both clouds in our planar theorem are assumed planar.
+
+\paragraph{Three-dimensional models.}
+Li, Wang, Huang and Zhang \cite[Theorems 6.4--6.5]{dis} give sufficient depths including one round of 4-DisGNN and two rounds of 3-F-DisGNN. They also derive three rounds of 2-F-DisGNN and one of 3-F-DisGNN for scalar tasks from the geometric refinement results of \cite{dr}. At order two, Theorem~\ref{main} gives two rounds for the joint distance-based test. It makes no universality claim about a parametrised network.
+
+Hordan, Amir, Gortler and Dym \cite[Theorems 2--4]{hordan} establish two-round vertex completeness for distinct distance rows, one-round vanilla 3-EWL with Gram data, and one-round 2-SEWL for the $\mathrm{SO}(3)$ action using signed triple products. The last test can distinguish mirror images. Hordan, Amir and Dym \cite[Theorem 5.1]{velocity} use three rounds of pair refinement for positions and velocities. Even with zero velocities, their edge initialisation in equation (7) supplies distances to the centroid. Our initial pair colour uses only the interpoint distance.
+
+\paragraph{Distance distributions.}
+Boutin and Kemper \cite[Definition 0.2]{bk} study a single global distribution of pairwise distances. Here the first round retains the separate rows as a multiset. The angular construction in Proposition~\ref{tenprop} draws on a 54-site circle example \cite{fresh}. A companion note \cite{menu} uses a fixed/reflected partition for one-round reconstruction on restricted circle configurations. We claim neither priority for the obstruction nor minimality of ten sites. Removing each common self-zero and taking square roots gives the order-one simplexwise distance distribution. Consequently Proposition~\ref{tenprop} contradicts the planar case of Kurlin's Conjecture 3.4 in the cited version \cite{kurlin}. The earlier circle example already implies this consequence.
+
+\paragraph{Formal scope.}
+Lean 4.19.0 with Mathlib v4.19.0 represents a planar set by an injective map from a finite type. The declarations \term{Planar.two\_rounds\_iff}, \term{Planar.one\_round\_collision} and \term{Planar.parity\_rooted\_iff} prove the planar equivalence, lower bound and Corollary~\ref{binary} in terms of distance-preserving permutations. Extending these permutations to ambient isometries uses the Gram argument in Section~\ref{anchors} outside Lean. Appendix~\ref{direct} gives the direct planar proof.
+
+The lemma \term{Planar.spherical\_corner} assumes $a,b,t,w,s>0$, the two square identities in \eqref{corner-eq} and the separator signs at $x,y,x',y'$. It proves $tw-abqs>0$. Establishing those hypotheses, including the geometric same-side step, remains outside Lean, as do the higher-dimensional theorem, query bounds, runtime analysis and Corollaries~\ref{marked} and~\ref{weighted}.
+
+\newpage
+\section*{Reproducibility}
+The accompanying supplement includes the modular Lean sources, an equivalent single-file proof and the checker \term{verify.py}. The file \term{CHECKS.txt} records the toolchain, axiom reports and finite test results. The planar decoders use exact rational arithmetic. Higher-dimensional checks cover profile extraction, ties, sign recovery and repeated locations on finite examples. They supplement the mathematical proofs.
+
+\paragraph{Research assistance.}
+OpenAI Codex assisted substantially with conjecture development, discovery of proofs and examples, Lean formalisation, computational checks, literature searches and drafting. Claude provided an additional AI-assisted review of an earlier draft.
+
+\begingroup
+\begin{thebibliography}{10}
+\setlength{\itemsep}{7pt}
+\bibitem{dr} V. Delle Rose, A. Kozachinskiy, C. Rojas, M. Petrache and P. Barcel\'o.
+\href{https://papers.nips.cc/paper_files/paper/2023/file/1e6cf8f77bd8e907f53babcd7664c710-Paper-Conference.pdf}{Three iterations of $(d-1)$-WL test distinguish non isometric clouds of $d$-dimensional points}. NeurIPS, 2023.
+\bibitem{dr4} V. Delle Rose, A. Kozachinskiy, C. Rojas, M. Petrache and P. Barcel\'o. \href{https://arxiv.org/abs/2303.12853v4}{Expanded version, arXiv:2303.12853v4}, 2025.
+\bibitem{dis} Z. Li, X. Wang, Y. Huang and M. Zhang.
+\href{https://papers.nips.cc/paper_files/paper/2023/file/75f1a165c7561e028c41d42fa6286a76-Paper-Conference.pdf}{Is distance matrix enough for geometric deep learning?} NeurIPS, 2023.
+\bibitem{hordan} S. Hordan, T. Amir, S. J. Gortler and N. Dym.
+\href{https://arxiv.org/abs/2301.13821}{Complete neural networks for complete Euclidean graphs}. AAAI, 2024.
+\bibitem{velocity} S. Hordan, T. Amir and N. Dym.
+\href{https://proceedings.mlr.press/v235/hordan24a.html}{Weisfeiler Leman for Euclidean equivariant machine learning}. ICML, PMLR 235, 18749--18784, 2024.
+\bibitem{li} Z. Li, X. Wang, S. Kang and M. Zhang.
+\href{https://proceedings.iclr.cc/paper_files/paper/2025/file/77b6da696f6fe10ef3cbe748bd8526b3-Paper-Conference.pdf}{On the completeness of invariant geometric deep learning models}. ICLR, 2025.
+\bibitem{bk} M. Boutin and G. Kemper.
+\href{https://arxiv.org/abs/math/0311004}{Which point configurations are determined by the distribution of their pairwise distances?} arXiv:math/0311004, 2003.
+\bibitem{fresh} \term{elazarg/fresh}. \href{\repo/welded-circles-single-sheet-collision.md}{Two twist menus indistinguishable by every single-sheet experiment}. Repository note, revision \term{73fbb22f}, 2026.
+\bibitem{menu} \term{elazarg/fresh}. \href{\repo/welded-circles-rooted-menus.md}{When single-sheet experiments determine the twist menu}. Repository note, revision \term{73fbb22f}, 2026.
+\bibitem{kurlin} V. A. Kurlin.
+\href{https://kurlin.org/projects/cloud-isometry-spaces/SDD.pdf}{Simplexwise distance distributions of unordered point clouds in spaces with metrics and measures}. Author's manuscript, Conjecture 3.4, p.~13. Accessed 14 December 2026.
+\end{thebibliography}
+\endgroup
+
+\newpage
+\appendix
+\section{Direct planar proof and exact coordinates}\label{direct}
+The planar formalisation has a short proof independent of the reconstruction procedure. Align two sets using a noncentral root as in Section~\ref{anchors}, matching occurrences with the same root distance, row sum and parity histogram. Let $P$ be the fixed points and $Q$ the other points under this matching. Thus $S=P\sqcup Q$ and $T=P\sqcup RQ$. No reflection orbit can meet both $P$ and $Q$ since the matching is injective.
+
+For a root in $P$ cancel the contributions of $P$ in its two rows. For a root in $Q$ first reflect the target row and cancel the contributions of $Q$. In each case the histogram of distances to the opposite part is unchanged modulo two by reflecting that part. Axis points and complete reflection pairs cancel as well. Let $X,Y$ be the upper representatives of the remaining singleton orbits in $P,Q$ respectively. Reflecting a lower root just exchanges the two sides of its comparison. Thus for every $x\in X$ and squared distance $t$,
+\[
+ \sum_{y\in Y}\left(\ind_{\Delta(x,y)=t}+\ind_{\Delta(x,Ry)=t}\right)=0
+ \quad\text{in }\F_2,
+\]
+with the symmetric equation for each $y\in Y$.
+
+If both sets are nonempty, take a pair maximizing $\Delta(x,Ry)$ and then the horizontal component of $x-Ry$. At this maximal squared distance no same-side pair contributes, since $\Delta(x,y)<\Delta(x,Ry)$ for every pair. Both endpoints must therefore have another maximal neighbour to give even counts. Lemma~\ref{flat} then gives a strictly larger opposite-side distance. This contradiction forces $X$ or $Y$ to be empty. Hence $P$ or $Q$ is reflection-invariant and $T=RS$ or $T=S$. Both alternatives fix the chosen root.
+
+\paragraph{Scaled coordinates.}
+For the planar calculation one can avoid normalization. Translate the root to zero, write the translated points as $p_i$ and put $B=\sum_i p_i$. For $r_i=\norm{p_i}^2$, the identities
+\[
+ u_i=\ip{B}{p_i}=\frac{\sum_j r_j+n r_i-s(p_i)}2,\qquad
+ K=\sum_i u_i=\norm{B}^2,\qquad
+ v_i^2=K r_i-u_i^2
+\]
+follow by expansion. Here $v_i=\det(B,p_i)$ and $K>0$ exactly when the root differs from the centroid. The coordinates $(u_i,v_i)$ multiply squared distances by $K$. For a set admitting rational coordinates all these quantities, including $|v_i|$, are rational. This gives exact inputs to the accompanying binary elimination and selected-count decoders.
+
+\paragraph{Checking the ten-point example.}
+The integer pairs in \term{Ten.lean} denote coordinates $(x,y\sqrt3)$. Each first row is certified by a column permutation. To exclude a common isometry the code uses an oriented edge in $S$ of squared length $4$ admitting third vertices at squared distances $(16,12)$ and $(28,12)$ from its endpoints. In $T$ these two conditions force different first endpoints. This finite obstruction avoids any trigonometric reasoning in Lean.
+\end{document}
