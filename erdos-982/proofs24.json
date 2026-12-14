@@ -1,0 +1,114 @@
+[
+  {
+    "profile": [
+      10,
+      10,
+      4
+    ],
+    "claim": "full",
+    "variables": 24749,
+    "clauses": 590606,
+    "steps": 547,
+    "hints": 2704,
+    "proof": "proofs/10-10-4.lrat",
+    "cnf_sha256": "2936989419af2f504032142788ad6358ca4d2576d55a9d5aba4f84e2db2247ab",
+    "proof_sha256": "8a281d25b8b468fa2109bb1bc9e272a9f47e3d1384eba6f160e7dc717f4f19cb",
+    "conflicts": 62
+  },
+  {
+    "profile": [
+      10,
+      9,
+      5
+    ],
+    "claim": "full",
+    "variables": 24709,
+    "clauses": 581896,
+    "steps": 1904,
+    "hints": 16775,
+    "proof": "proofs/10-9-5.lrat",
+    "cnf_sha256": "c83ab4d946e410f913c9e3a5db612d0473ae71cfb380f5fd0d5707b9cc20654e",
+    "proof_sha256": "4cd3c8100c21e3f2584c5c8669f1870a50d1fbc399f4d88c1ba1005a3d189ba6",
+    "conflicts": 551
+  },
+  {
+    "profile": [
+      10,
+      8,
+      6
+    ],
+    "claim": "full",
+    "variables": 24685,
+    "clauses": 576714,
+    "steps": 2018,
+    "hints": 22209,
+    "proof": "proofs/10-8-6.lrat",
+    "cnf_sha256": "831e6caa26a5a94004b8af750324721c473ee433639134f1ae2b80724163047c",
+    "proof_sha256": "4d35413b78414b6c9eda50490681865eef40be508807e759f500d3e6a9bdba02",
+    "conflicts": 981
+  },
+  {
+    "profile": [
+      10,
+      7,
+      7
+    ],
+    "claim": "full",
+    "variables": 24677,
+    "clauses": 574994,
+    "steps": 3146,
+    "hints": 58175,
+    "proof": "proofs/10-7-7.lrat",
+    "cnf_sha256": "a0e3461065f558ee4639248210e115fbf8ea79b040a9b28bb4136224ef0ddfa4",
+    "proof_sha256": "467fb779dcd345a32c1537b8d35183c0043fbc68661bf79d0c1fcad2a3a0969a",
+    "conflicts": 1315
+  },
+  {
+    "profile": [
+      9,
+      9,
+      6
+    ],
+    "claim": "full",
+    "variables": 24675,
+    "clauses": 574152,
+    "steps": 13944,
+    "hints": 618027,
+    "proof": "proofs/9-9-6.lrat",
+    "cnf_sha256": "6bca6e8998f6e0038d0920cf65ba54e3db763d4ebe876f246b5260a1b95ff435",
+    "proof_sha256": "fa1efe44ea4d6d7ebeae7d680132523a353f1aa3fe0637943c2caef72bbaaf81",
+    "conflicts": 14023
+  },
+  {
+    "profile": [
+      9,
+      8,
+      7
+    ],
+    "claim": "full",
+    "variables": 24658,
+    "clauses": 570297,
+    "steps": 58194,
+    "hints": 3675388,
+    "proof": "proofs/9-8-7.lrat",
+    "cnf_sha256": "4643101c3fcfba54476ee8ab855e63f9d73d44c87b0c8b78c3705b12dd27786c",
+    "proof_sha256": "90d675c0f7f07beb6be59f5f4d136088c0faea36450d4c45f2f84bd41defad46",
+    "conflicts": 99853
+  },
+  {
+    "profile": [
+      8,
+      8,
+      8
+    ],
+    "claim": "order",
+    "variables": 24649,
+    "clauses": 568164,
+    "steps": 169468,
+    "hints": 15574813,
+    "proof": "proofs/8-8-8.lrat",
+    "cnf_sha256": "da84055cbf2fa073bcf9894cfdedaaf1ed218547719b0b2ad2c541c69dafcf1c",
+    "proof_sha256": "6d1dec23e0da22fc0181facdc16852eeb6a61e601712d05eeaf986e1ccb1688c",
+    "conflicts": 223134
+  }
+]

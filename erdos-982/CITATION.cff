@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Eleven distances from one vertex of a strictly convex 24-gon"
+message: "Please cite this work as a preliminary computer-assisted result and credit the geometric reduction by Doruk Yüksel."
+type: software
+authors:
+  - name: "@quantum_states"
+version: "1"
+date-released: 2026-12-14
+url: "https://github.com/mrt150683-lgtm/math/tree/main/erdos-982"
+preferred-citation:
+  type: generic
+  authors:
+    - name: "@quantum_states"
+  title: "Eleven distances from one vertex of a strictly convex 24-gon"
+  year: 2026
+  month: 12
+  url: "https://github.com/mrt150683-lgtm/math/blob/main/erdos-982/result24.md"
+  notes: "Work in progress. A proposed lower bound for Erdős problem 982, with seven replayable certificates."

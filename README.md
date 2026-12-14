@@ -1,6 +1,6 @@
-# Eight questions in mathematics
+# Nine questions in mathematics
 
-## Seven answered · [One still open](binary-word-reconstruction/Phase%202%20-%208-decks/)
+## Seven answered · Two open · [8-deck](binary-word-reconstruction/Phase%202%20-%208-decks/) and [Erdős #982](erdos-982/)
 
 | Question | How long? | Status and result |
 | --- | --- | --- |
@@ -12,6 +12,7 @@
 | [**Node-Kayles**](node-kayles-songsuwan-c1/) · On a level-regular tree, must adding two branches eventually preserve the game value? | 27 days from [17 November 2026](https://arxiv.org/pdf/2512.24221v2#page=14) | **Songsuwan’s Conjecture 1 disproved.** Two families repeat every four branches. One cycles through **4, 7, 4, 3**. |
 | [**A.G.I.**](ambiguity-guided-identification/) · Can we identify a pattern with fewer parity tests by using the first answers to choose the rest? | Posed here in Dec 2026 | **Solved in this model.** A second round saves exactly one test in the worst case. At 32 sites, six tests become five. |
 | [**Wave prediction**](wave-locality/) · How accurately can counts of short layer patterns predict light transmission? | Posed here in Dec 2026 | **Sharp limit in the model.** For two fixed materials in a long stack, doubling the pattern length asymptotically halves the best worst-case RMS error in log transmission per layer. |
+| [**Erdős #982**](erdos-982/) · Must some vertex of a strictly convex $n$-gon see at least $\lfloor n/2\rfloor$ distinct distances? | 80 years since [1946](https://jocg.org/index.php/jocg/article/view/2937) | **Work in progress.** The proposed bound is eleven distances for every strictly convex polygon with at least 24 vertices. The target at 24 is twelve. |
 
 Times run from the linked source to the answer, or to **14 December 2026** for open work. The [general word reconstruction problem](https://oeis.org/A335892) dates to 1973, 53 years ago. The 2003 paper lists bounds for both deck sizes.
 
@@ -79,6 +80,14 @@ Two stacks of 32 layers have identical counts of every consecutive pattern up to
 What changes if you can count longer patterns? For two fixed materials, the paper gives a prediction rule and proves the best possible worst-case error over phase. It also shows what happens as the materials become harder to distinguish, even when each must occupy exactly half the stack.
 
 [Read the preprint](wave-locality/paper/locality.pdf) · [See the two stacks](wave-locality/#two-stacks-with-the-same-counts) · [Check the results](wave-locality/VERIFICATION.md) · [Download version 3.1](wave-locality/downloads/wave-locality-v3.1.zip) · [ZIP checksum](wave-locality/downloads/wave-locality-v3.1.zip.sha256)
+
+## [How many different distances can one vertex see?](erdos-982/)
+
+**Erdős #982 is a work in progress.** Pick one vertex and count how many different distances it sees to all the others. A regular 24-gon gives twelve at every vertex. Could a strictly convex 24-gon give ten or fewer at every vertex?
+
+The proposed lower bound of eleven rests on seven computer-checked cases. The geometry connecting those cases to actual polygons is open for independent review. Work continues on the 22- and 23-vertex cases and the general conjecture.
+
+[Read the argument](erdos-982/result24.md) · [Review the geometry](erdos-982/geometry24.md) · [Download the seven certificates and checker](erdos-982/downloads/erdos-982-24-v1.zip) · [ZIP checksum](erdos-982/downloads/erdos-982-24-v1.zip.sha256)
 
 ---
 
