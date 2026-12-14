@@ -1,0 +1,291 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=28mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172C42}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{slate}{HTML}{526578}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+ pdftitle={The exact maximum for runs-resistance extensions},pdfauthor={@quantum\_states}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Runs-resistance extensions}
+\fancyhead[R]{\small\sffamily\color{teal}OEIS A392406}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}RESEARCH NOTE\quad / \quad REVISION 4\quad / \quad 14 DECEMBER 2026}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\parttitle}[2]{\par{\color{teal}\sffamily\bfseries\large #1\quad #2\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\RR}{R}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\last}{\operatorname{last}}
+\newcommand{\C}{\mathcal C}
+\raggedbottom
+\begin{document}
+
+\thispagestyle{empty}
+{\small\sffamily\bfseries\color{teal}RESEARCH NOTE\quad / \quad OEIS A392406\hfill 14 DECEMBER 2026}
+\par\vspace{2mm}{\color{teal}\hrule height 1pt}\vspace{6mm}
+{\LARGE\bfseries\color{ink}The exact maximum for runs-resistance extensions\par}
+{\large\color{slate}A Lean 4 formalization of OEIS A392406\par}
+\vspace{1mm}
+{\sffamily\small @quantum\_states\hfill Revision 4\par}
+\vspace{4mm}
+\lead{Abstract.}Starting with a finite nonempty integer list, repeatedly append the number of run-length transforms needed to reach a singleton. We formalize the exact maximum number of extensions through the start of the final constant run. For every seed length $n\ge19$ the maximum is $3n-18$. Lean checks the stopping theorem, the universal upper bound and matching witnesses for every positive length. The proof uses 20 forbidden words and a table of 465 short profiles.
+
+\vspace{2mm}
+\parttitle{1}{The question and the results}
+For a list $x$, write $L(x)$ for the list of lengths of its maximal constant runs, in order. Put $L(\varnothing)=\varnothing$. For nonempty $x$, its \emph{resistance} $R(x)$ is the least $r\ge0$ such that $L^r(x)$ has length one. For example,
+\[
+ (1,0,0)\longmapsto(1,2)\longmapsto(1,1)\longmapsto(2).
+\]
+Thus $R(1,0,0)=3$. Every list of length at least two either shortens immediately or becomes a list of ones and shortens on the next step. In particular $R$ exists, and $R(x)=1+R(L(x))$ for $|x|\ge2$.
+
+Let $x_0$ be a seed in $\zz^n$, $n\ge1$. Form $x_{i+1}$ by adjoining $R(x_i)$ on the right of $x_i$. Write $z_i=\last(x_i)$, so $z_0$ is the final seed entry.
+
+\lead{Theorem 1 (stopping).}There exists $k\ge0$ such that $|x_k|>1$, $z_k=R(x_k)$, and $L(x_k)$ either has one entry or ends in two entries $p,q$ with $p<q$. From that point on $z_i=z_k$ for every $i\ge k$.
+
+Define $T(x_0)=\min\{t\ge0:\ z_i=z_t\text{ for all }i\ge t\}$. This counts through the first term of the final run. It is zero when the run includes $z_0$. The test may succeed later. Write $a(n)=\max_{x_0\in\zz^n} T(x_0)$ when this maximum exists.
+
+\lead{Example.}From the seed $(1)$ the extensions begin $0,2,2,4,5,4,4,\ldots$. The two 2's do not persist. The final 4's start at extension 6 and the test first succeeds at extension 7. Thus $T((1))=6$. For the constant seed $(1,1)$, $T=0$.
+
+\lead{Theorem 2 (maximum).}The maximum exists at every positive length, with
+\[
+ \boxed{\ (a(1),\ldots,a(5))=(6,5,5,7,9),\qquad
+ a(n)=\max\{2n+1,3n-18\}\quad(n\ge6).\ }
+\]
+The two lines meet at $n=19$, where both give 39.
+
+\lead{Earlier work.}Faye proposed the stopping conjecture and the two linear seed families \cite{oeis}. A Lean proof of Theorem~1 was posted by \texttt{jarik1999} \cite{jarik}. On 13 December 2026, \texttt{sunmy0619} gave a computer-assisted argument for the same maximum and classified the maximizing seeds \cite{sun}. Here we give a complete Lean proof of the maximum, including the finite reduction and the treatment of arbitrarily large run lengths. We prove attainment without classifying all maximizers. No priority is claimed.
+\newpage
+
+\parttitle{2}{Read the trajectory one run at a time}
+We concatenate lists by juxtaposition, regarding a displayed symbol as one entry. Write $p^b$ for $b$ copies of $p$. For a list $U$ of completed run lengths, $|U|$ counts runs and $\wt(U)=\sum_i U_i$ counts entries in the original sequence. For example, $U=(2,1,2)$ describes three runs occupying five entries.
+
+\lead{Lemma 1 (one exceptional symbol).}If $U$ is nonempty and ends in $p$, then $R(Uj)$ has a common value for all $j\ne p$.
+
+\emph{Proof.} Each such $Uj$ has run lengths $L(U)1$ and has at least two entries. \hfill$\square$
+
+This proves the persistence part of Theorem 1. If the last length $q$ in $L(x)$ exceeds its predecessor $p$, increasing $q$ never meets $p$. Lemma 1 keeps $R(L(x))$, hence $R(x)$, fixed. If $x$ has just one run and $|x|>1$, its resistance stays 1 on lengthening that run. In both cases the hypothesis $\last(x)=R(x)$ ensures that the extension does lengthen it.
+
+\lead{Completed lengths.}Suppose a run ends at or after the last seed position. Write $U$ for the lengths of all runs up through this one. When the underlying list has length at least two, the next run starts with $1+R(U)$. After $j\ge1$ copies, the next entry is $1+R(Uj)$. The length $v$ of this new run, if finite, is therefore
+\[
+ v=\min\{j\ge1:R(Uj)\ne R(U)\}. \tag{1}
+\]
+An empty set means the new run lasts forever. We call a finite step $U\mapsto Uv$ satisfying (1) a \emph{move}. For a singleton seed we can first append one term and start the argument with a list of length two.
+
+If $U$ ends in $p>1$, Lemma 1 leaves only $1$ and $p$ as possible moves. If $p=1$, it leaves $1$ and $2$. Consequently every move larger than 2 repeats the previous length. Once lengths enter $\{1,2\}$, all later moves remain in that set.
+
+\lead{Lemma 2 (at most two further copies).}A list $U$ ending in $p$ cannot make three successive moves equal to $p$.
+
+\emph{Proof.} Write $U=Dp^b$ with $b\ge1$ maximal. If $D$ is empty, the second and third proposed moves are between constant lists of length at least two, of resistance 1. Otherwise put $H=L(D)$. For $j\ge b$ we have
+\[
+ R(Dp^j)=1+R(Hj).
+\]
+A move from $j$ to $j+1$ requires $\last(H)\in\{j,j+1\}$ by Lemma 1. Already the first and third requirements, $\{b,b+1\}$ and $\{b+2,b+3\}$, are disjoint. \hfill$\square$
+
+\lead{Reduction to two symbols.}An infinite sequence of moves would have an infinite binary tail starting at a change of length. Indeed after at most two initial copies there must be a change, and a change is binary. We next bound every such block, even when the entire history before it is unknown.
+\newpage
+
+\parttitle{3}{A finite test for an arbitrary history}
+Call a nonempty word $w$ on $\{1,2\}$ \emph{admissible} if there is a nonempty list $P$ of completed lengths such that $\last(P)$ differs from the first letter of $w$ and all successive letters of $w$ are moves from $P$. These definitions concern lengths of runs in the original sequence.
+
+\lead{Lemma 3 (binary bound).}An admissible word has at most 16 runs and covers at most 25 original entries, so $|w|\le16$ and $\wt(w)\le25$.
+
+\emph{Proof.} For a nonempty prefix $u$ of $w$ followed by a letter $v$, collect the pair
+\[
+ (L(u),L(uv))\quad\text{and, if }v=2,\quad (L(u1),L(uv)).
+\]
+A move of 2 gives $R(Pu1)=R(Pu)$, justifying the second pair. If the letter \emph{after} $v$ is 2, also include each of these pairs with $L(uv1)$ replacing $L(uv)$. This follows from $R(Puv1)=R(Puv)$. Across each join with $P$ the symbols differ, so $L(Pu)=L(P)L(u)$, and likewise for the other suffixes. By (1) every collected pair $(x,y)$ must satisfy
+\[
+                     R(Qx)\ne R(Qy),\qquad Q=L(P). \tag{2}
+\]
+It suffices to refute (2) for a subset of the pairs, allowing \emph{any} common nonempty prefix $Q$. Here is the refutation procedure.
+
+\lead{Forced equality.}Equal suffixes contradict (2). If $x,y$ have the same first maximal run $p^r$, remove that run, leaving $s,t$. Then $L(Qx)=L(Qp^r)L(s)$ and similarly for $y$. Continue on $L(s),L(t)$ with the common prefix $L(Qp^r)$. If equality is reached, (2) is impossible. Stop without a conclusion on different initial runs or just one empty suffix. At each removal the original lists have length at least two, so taking $L$ preserves the comparison.
+
+\lead{Last symbol.}Branch on the last symbol $p$ of $Q$. Try all initial symbols of the suffixes and one case for every other symbol collectively. A pair of singletons $([a],[b])$ requires $p\in\{a,b\}$ by Lemma 1. Cut any branch violating this. At depth zero retain every unresolved branch. At positive depth proceed as follows.
+
+If no suffix starts with $p$, take $L$ on every suffix with new common prefix $L(Q)$ and recurse one level. Otherwise write $Q=Dp^b$ with $b\ge1$ maximal. For each suffix write $x=p^{r_x}s_x$ with maximal $r_x\ge0$. Its transform is
+\[
+                   L(Qx)=L(D)\,(b+r_x)\,L(s_x). \tag{3}
+\]
+Test the transformed suffixes $(b+r_x)L(s_x)$ directly by $R$ for $D$ empty. Also recurse one level allowing \emph{any} nonempty prefix in place of $L(D)$ for $D$ nonempty. Reject this choice of $p,b$ only when neither alternative can satisfy all comparisons.
+
+\lead{Finite range.}Let $M$ be the greatest entry among the $L(s_x)$, or zero if none. For $b>M$, simultaneously rename $b+r_x$ to $M+1+r_x$ in every transformed suffix. This is a bijection on the indicated finite sets above $M$ and extends to a permutation fixing $1,\ldots,M$. Rename the prefix too. All adjacent equalities survive, hence all resistances survive. It suffices to try $1\le b\le M+1$.
+
+\lead{Example of the cap.}With $p=1$ and suffixes $(1,1,2,2)$ and $(2,1)$, the transformed suffixes are $(b+2,2)$ and $(b,1,1)$. Here $M=2$. At $b=9$, rename $11$ to $5$ and $9$ to $3$ by swapping these two pairs of labels throughout both full lists. This gives the branch $b=3$, with the same two resistances.
+\newpage
+
+\parttitle{4}{A certificate and two refinements}
+\lead{Exhaustion for Lemma 3.}By induction on depth the rules in Section 3 preserve every feasible case. Depth two suffices to refute the 20 words in \code{Tight.lean}. For $1111$, (2) requires both $R(Q1)\ne R(Q2)$ and $R(Q3)\ne R(Q4)$, putting $\last(Q)$ in disjoint sets. The file gives each word and indices into its list of comparisons.
+
+Starting from the empty word, branch on 1 and 2. Stop a branch when a suffix starting at a change of symbol, or the whole current word, is one of the 20 forbidden words. Such a suffix of an admissible word would itself be admissible, by transferring the preceding letters to $P$. The resulting tree has 151 leaves. Its internal node counts at depths 0 through 16 are
+\[
+ 1,\ 2,\ 4,\ 8,\ 10,\ 14,\ 16,\ 14,\ 14,\ 13,\ 12,\ 11,\ 10,\ 9,\ 7,\ 4,\ 1.
+\]
+Lean checks each refutation, every leaf identification and the length and weight limits at all internal nodes. Every admissible word ends at an internal node. This proves Lemma 3. \hfill$\square$
+
+\lead{Proof of Theorem 1.}Infinitely many changes of value would yield infinitely many moves after a completed run. By Lemma 2 a binary tail would begin at a fresh boundary, contradicting Lemma 3. There is therefore a final constant run. Its length eventually exceeds its predecessor's if one exists, so the stopping test succeeds. Section~2 proves persistence. \hfill$\square$
+
+\lead{Lemma 4 (after a repeat).}For an admissible $w$ with witnessing history $P$, put $k=\last(L(P))$. Then $\wt(w)\le22$ if $k\ge2$, and $\wt(w)\le21$ if $k\ge3$.
+
+\emph{Proof.} Among the internal nodes, every word of weight above 21 starts with one of these prefixes. The third can reach only 22. The moves force $R(Px)\ne R(Py)$ in each row, using the last move or the previous move and the test at 1.
+\[
+\begin{array}{c|cc|c}
+ \text{prefix}& x&y&\text{excluded when}\\ \midrule
+ 12112212112 &12112212112&12112212111& k\ge2\\
+ 2112212 &2112211&21122& k\ge2\\
+ 11 &11&1& k\ge3
+\end{array}
+\]
+In each excluded range $k$ differs from the initial entries of $L(x)$ and $L(y)$, so two transforms split at the join. With $Q=L^2(P)$ the suffix pairs after these transforms are $(22211,2221)$, $(13,12)$ and $(1,1)$. In row one a further transform gives $J2,J1$ with $J=L(Q222)$ ending in a length at least 3. Lemma 1 gives equal resistance. In row two apply Lemma 1 to $Q1$ followed by 3 or 2. Row three is immediate. Each contradicts the required inequality. \hfill$\square$
+
+\lead{Remaining cost.}For $n\ge2$, once the last seed run closes at length $q$, let $E$ count the remaining extensions through the first term of the infinite run. There are zero, one or two initial copies of $q$ among subsequent finite lengths. Each copy raises $k$ by one. Lemmas 3 and 4 bound the remaining finite runs. The extra unit counts the first term of the infinite run.
+\[
+                 E\le 1+\max\{25,q+22,2q+21\}. \tag{4}
+\]
+\newpage
+
+\parttitle{5}{A short prefix suffices for the upper bound}
+Assume $n\ge2$. If the last seed run never closes, $T=0$. Otherwise let $t$ be its length in the seed and $q$ its eventual length. For a fixed preceding list $H$ of lengths, increasing the current length $j$ affects the next value only through $R(Hj)$. For nonempty $H$ the only possible exception is $j=\last(H)$ by Lemma~1. With $H$ empty the list is constant and $R=1$.
+
+Consequently the last seed run closes immediately, closes one step after starting at the exceptional value, or closes on reaching it. Writing $s=\wt(V)$, we obtain the following exhaustive cases. The column $U$ gives the completed lengths at closure.
+\begin{center}
+\begin{tabular}{cllll}
+\toprule
+Case & Seed lengths & Restriction & $U$ & $T$\\
+\midrule
+A & $Vt$   & $q=t$ & $Vq$ & $E$\\
+B & $Vt$   & $\last(V)=t,\ q=t+1$ & $Vq$ & $1+E$\\
+C & $Vqt$  & $1\le t<q$ & $Vqq$ & $q-t+E$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In B and C, equality with the preceding length must actually change resistance compared with inequality. Without a change the run would last forever. In A and C, $V$ can be empty.
+
+\lead{Large prefixes.}Write $F(n)$ for the claimed maximum in Theorem 2. Take $s\ge12$. Equation (4) gives $E\le26$ for $q=1$ and $E\le2q+22$ for $q\ge2$. In A, $n=s+q$, so $E\le2n+1$. In B, $q\ge2$ and $n=s+q-1$, giving $1+E\le2q+23\le2n+1$. In C,
+\[
+ T\le3q-t+22\le3(s+q+t)-18,
+\]
+since $3s+4t\ge40$. It remains to check $s\le11$, with $q$ and $n$ still unbounded.
+
+\lead{Compute the cost from a state.}For any nonempty completed list $U$ use the state $(q,h)$ with $q=\last(U)$ and $h=L(U)$. Write $h^+$ for $h$ with its last entry increased by one. Then
+\[
+ R(U)=
+ \begin{cases}0&h=(1),\\1+R(h)&\text{otherwise},\end{cases}
+ \qquad
+ R(Uj)=
+ \begin{cases}1+R(h^+)&j=q,\\1+R(h1)&j\ne q.\end{cases}
+\]
+Test $j=1$ first, then $j=2$ if $q=1$, or $j=q$ otherwise. If neither changes $R(U)$ then $E=1$. At the first change add $j$ to the cost and continue with $(j,L(Uj))$. Equation (1) proves this recurrence.
+
+For fixed $h$ and $q\ge3$ the same comparisons govern all $q$. A finite move either repeats $q$ or switches to 1. After that switch the state is independent of the original $q$. The cost thus has the form $E=cq+b$ with $0\le c\le2$, by Lemma 2. This permits a test at the representative $q=3$ with a separate limit on how many large lengths can occur.
+\newpage
+
+\parttitle{6}{The 465 profiles in the upper bound}
+\lead{A lower estimate for prefix weight.}Put $h=L(V)$ and
+\[
+                 m=\wt(h)+\lfloor |h|/2\rfloor.
+\]
+The entries of $V$ are positive, so their sum is at least $|V|=\wt(h)$. Pair off successive maximal runs of $V$. In each pair the symbols differ, so at least one entry contributes an extra unit above 1. Thus $m\le s$. For $m\le11$ the number of positive lists $h$, including the empty one, is
+\[
+ \sum_{\ell=0}^{7}\binom{11-\lfloor\ell/2\rfloor}{\ell}=465.
+\]
+For fixed length $\ell$, take the strictly increasing partial sums to obtain the binomial coefficient. The check enumerates every such list, including profiles whose actual minimum cost exceeds $m$.
+
+\lead{The comparison.}For a representative closing length $r\in\{1,2,3\}$ write the true length as $q=r+d$ with $d\ge0$ and $d=0$ unless $r=3$. Write $\operatorname{Fit}(u,r,B,C)$ for the Section 5 test from profile $u$ and final length $r$. Each finite move of representative length $v$ consumes $v$ units of $B$ and, if $v=3$, one unit of $C$. Reject an overdraft or exhausted recursion allowance. Accept when there is no move. A successful check proves
+\[
+                         E-1\le B+Cd. \tag{5}
+\]
+Indeed the actual move corresponding to $v=3$ costs $3+d$. Every other move costs exactly $v$. The state transitions agree because the comparisons only use equality. Lean proves (5) for every finite chain by induction. The check fails if its allowance of 22 tests runs out.
+
+Put $\Delta(u)=[R(u^+)\ne R(u1)]$. If $H$ ends in $p$ and $j\ne p$, then $R(Hp)\ne R(Hj)$ exactly when $\Delta(L(H))$ holds. Use $H=V$ in B and $H=Vq$ in C. For A and C try both $u=h1$ and, for nonempty $h$, $u=h^+$ to cover every junction.
+
+\lead{A.}When $m+r\ge2$, check $\operatorname{Fit}(u,r,F(m+r)-1,2)$. The skipped case is a singleton. We use $F$ itself since $2n+1$ is too large for $n=3,4,5$.
+
+\lead{B.}When $h$ is nonempty and $\Delta(h)$ holds, try $p_0=1,2$ as representatives of the preceding length $p=t$. Check $\operatorname{Fit}(h1,p_0+1,F(m+p_0)-2,2)$. Use $p_0=\min(p,2)$, so $d=p-p_0$.
+
+\lead{C.}Take $r=2,3$ with $\Delta(u)$ true. The worst choice is $t=1$. Put $N=m+r+1$. At least one of these tests must pass with a nonnegative budget.
+\[
+ \operatorname{Fit}(u^+,r,F(N)-r,1)\quad\text{or}\quad
+ \operatorname{Fit}(u^+,r,3N-18-r,2).
+\]
+Here $T\le q+(E-1)$. The first alternative absorbs growth $2d$ and the second absorbs $3d$. In all three cases we use that $F$ is nondecreasing from 2 and grows by at least two per step from 3. Whenever $d>0$ the representative seed length is at least 3. All checks pass. Finally a singleton reaches length two after one extension, so $T\le1+F(2)=6$.
+\newpage
+
+\parttitle{7}{Attaining the maximum}
+\lead{Small cases.}A seed of length $n$ is represented, for the purpose of computing $T$, by $n-1$ bits for adjacent breaks and one bit for whether $z_0=R(x_0)$. All choices occur. Assign the last run either $R(x_0)$ or a negative value, and use distinct other negative values on earlier runs. After one append the new last symbol is known, and adjacent breaks determine all subsequent resistances. For the first five lengths the upper bound and the following witnesses give
+\[
+\begin{array}{c|ccccc}
+n&1&2&3&4&5\\ \midrule
+a(n)&6&5&5&7&9\\
+\text{witness}&(1)&(1,3)&(1,1,3)&(1,1,2,4)&(1,2,1,1,5)
+\end{array}
+\]
+When the stopping test succeeds at $x_k$ with final run length $d$, the count is $\max(0,k-d+1)$. For $6\le n\le18$ the seed $(7,8,9,10^{n-4},5)$ gives $2n+1$, checked directly for each length. In all 18 cases Lean checks a change at the claimed start, agreement on the next step and successful stopping there.
+
+\lead{The unbounded family.}For $n\ge19$ put $m=n-6$. Take
+\[
+ x_0=(7,7,8,9,10,11^m,6),\qquad L(x_0)=(2,1,1,1,m,1).
+\]
+The extensions are
+\[
+           6^{m-1},\quad 4^m,\quad 5^m,\quad 4,4,4,\ldots .
+\]
+To verify this, count the consecutive $m$'s in the \emph{current} run-length list starting with the run of elevens. With $j$ such entries the second transform is $(1,3,j)$ if they end the list, or $(1,3,j,1)$ if followed by one different positive length. The current list and its first transform are nonsingletons. Adding two to the resistance of the second transform gives the next term.
+\[
+\begin{array}{c|ccccc}
+ j&1&2&3&4&5\\ \midrule
+ 2+R(1,3,j)&4&4&5&4&4\\
+ 2+R(1,3,j,1)&6&4&5&4&4
+\end{array}
+\]
+The seed begins in the bottom row at $j=1$. Each time the growing run reaches $m$, move to the top row one column to the right. During the final run the top row at $j=5$ gives 4 again, then the bottom row at $j=4$ applies forever. The preceding value is 5. Thus $T=(m-1)+m+m+1=3n-18$, completing Theorem 2. \hfill$\square$
+
+\lead{At the crossover.}For $n=19$ both displayed families give $T=39$. Direct iteration gives first successful stopping tests at extensions 40 and 52, respectively. In the second family $m=13$, and the final run must reach length 14 to exceed the preceding run. For every $n\ge19$ the maximum is $3n-18$, giving $2{,}999{,}982$ extensions at one million entries.
+\newpage
+
+\parttitle{8}{The formal statement and its verification}
+The Lean development starts with lists of arbitrary integers. It defines $x_j$ by appending the resistance of the entire current list $j$ times. Its final result, \code{Runs.A392406\_formula} in \code{Exact.lean}, states for every $n\ge1$ and every $k\ge0$ that
+\[
+ \bigl(\forall x_0\in\zz^n\ \forall j\ge k,\ 
+       \last(x_j)=\last(x_k)\bigr)\quad\Longleftrightarrow\quad F(n)\le k.
+\]
+Here $F$ is expanded into the five exceptional values and the maximum of the two linear expressions. This quantifier order makes sharpness explicit. An index below $F(n)$ fails for some seed, and the index $F(n)$ works for every seed.
+
+\lead{From finite chains to infinite time.}For $n\ge2$, suppose $z_j\ne z_{j-1}$ at some $j>F(n)$. Let $r$ extensions agree with the last seed entry before the first change. The finite runs from index $r+1$ through $j-1$ form a chain $w$ satisfying (1), possibly empty. Thus $j=r+\wt(w)+1$. Bounds (4) and (5) hold with $E-1$ replaced by $\wt(w)$ for \emph{any} such chain, even one that can continue. Sections 5 and 6 give $j\le F(n)$, a contradiction. For $n=1$ append once and use $1+F(2)=F(1)$. This argument in \code{Bridge.lean} requires no prior termination theorem.
+
+\lead{What the kernel checks.}Prepending $x>0$ to $h$ costs $x+(|h|\bmod 2)$ units of the allowance. Lean checks every permitted child and proves coverage for all positive profiles with $m\le11$. Section~6 counts these profiles. Each test covers the full excess $d$ when the representative length is 3.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Lean theorem in namespace \code{Runs} & Meaning\\ \midrule
+\code{A392406\_stopping} & Eventual success of the stopping test\\
+\code{tight\_limits} & At most 16 runs occupying at most 25 entries\\
+\code{universal\_upper} & Constancy from index $F(n)$\\
+\code{attainment} & A seed with exact cost $F(n)$\\
+\code{A392406\_formula} & The sharp index for every $n\ge1$\\
+\code{A392406\_linear\_tail} & Exact value $3n-18$ for every $n\ge19$\\
+\code{one\_less\_fails} & Failure one step earlier for some seed\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Reproduction.}With Lean 4.19.0, run \code{python -B verify.py}. The script rebuilds the proof and queries the compiled declarations. The formula uses only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. No Python output is assumed.
+
+\lead{Disclosure.}\texttt{@quantum\_states} directed the investigation. OpenAI Codex assisted with reasoning, formalization, verification and writing.
+{\small
+\begin{thebibliography}{3}
+\setlength{\itemsep}{2pt}
+\bibitem{oeis} Frederik G. Faye, \href{https://oeis.org/A392406}{\emph{Sequence A392406}}, OEIS, 10 January 2026. Terms 33--35 by Sean A. Irvine.
+\bibitem{jarik} \texttt{jarik1999}, \href{https://github.com/jarik1999/math-proofs/releases/tag/oeis-a392406-2026-12-01}{\emph{Every runs-resistance extension reaches Faye's stopping rule}}, 1 December 2026. Paper and Lean sources.
+\bibitem{sun} \texttt{sunmy0619}, \href{https://github.com/sunmy0619/open-math-agents/blob/eaafab6cba7053e83111baafb62544cb495dd5df/research/A392406/README.md}{\emph{Exact extremal values and all maximizing seeds for OEIS A392406}}, 13 December 2026. Note and Python certificates, commit \texttt{eaafab6c}.
+\end{thebibliography}}
+\end{document}

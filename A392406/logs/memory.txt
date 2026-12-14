@@ -1,0 +1,37 @@
+A392406 revision 3. Windows x64, Lean 4.19.0, verify.py --jobs 1.
+Observed per-module memory for lean.exe in a sequential build.
+Sampled at approximately 100 ms intervals with psutil. The first value
+is the largest observed Windows peak working set counter. The second
+is the largest sampled private byte count. Neither is total system RAM.
+Module                          Peak working set (bytes)    Private (bytes)
+Base.lean                                     303517696          329420800
+Moves.lean                                    249860096           72728576
+Edges.lean                                    258564096           65916928
+Prefix.lean                                   290992128          193929216
+Binary.lean                                   280965120          149942272
+Trajectory.lean                               295571456          200732672
+Cover.lean                                    271314944          145367040
+Weight.lean                                   264515584          102604800
+Pairs.lean                                    279207936          138567680
+Reject.lean                                   296087552          213381120
+Certificates.lean                             270106624           92372992
+ExtraPairs.lean                               283185152          159186944
+Tight.lean                                   1600131072         1512939520
+Refined.lean                                  307183616          198901760
+Witness.lean                                  305303552          248602624
+Small.lean                                    848986112          731578368
+Chain.lean                                    249765888           72937472
+Spec.lean                                     260526080           72310784
+Cases.lean                                    289697792          150044672
+Bridge.lean                                   287744000          188375040
+Engine.lean                                   258101248           74244096
+EngineProof.lean                              292089856          176484352
+MinWeight.lean                                278380544          138571776
+Finite.lean                                   256638976           74235904
+Coverage.lean                                 283029504          166260736
+ProfileProof.lean                             325980160          190971904
+Long12.lean                                   290652160          156471296
+Split.lean                                    266362880           72945664
+Table.lean                                   8007159808        13787181056
+Exact.lean                                    277413888          153694208
+Controls.lean                                 283635712          144199680

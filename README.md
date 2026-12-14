@@ -1,4 +1,18 @@
-# Can you reconstruct a sequence from counts alone?
+# Discrete mathematics
+
+## [How long can a run-length sequence keep changing?](A392406/)
+
+Start with any finite list of integers. Replace each group of equal neighbours by its length, and repeat until one number remains. Count how many steps that takes. Append this count to the **original** list and start again.
+
+The appended values eventually settle. **For a seed of one million integers, the final constant run can start as late as extension 2,999,982.** The [Lean proof](A392406/lean/Exact.lean) gives the exact worst case at every positive length. It proves both that the bound holds and that some seed reaches it.
+
+This formalization of [OEIS A392406](https://oeis.org/A392406) credits [earlier work](A392406/RELATED_WORK.md) on stopping and the exact formula.
+
+[Read the paper](A392406/paper/A392406.pdf) · [Explore the proof](A392406/proof.md) · [Download revision 4](A392406/downloads/A392406-r4.zip) · [ZIP checksum](A392406/downloads/A392406-r4.zip.sha256)
+
+---
+
+## Can you reconstruct a sequence from counts alone?
 
 This project started with a simple question. If you lose the positions of the bits in a binary word, how much of the original order can you recover?
 

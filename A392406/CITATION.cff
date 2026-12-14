@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+title: "The exact maximum for runs-resistance extensions"
+message: "Please cite the formalization and acknowledge the earlier work in the paper's references."
+type: software
+authors:
+  - name: "@quantum_states"
+preferred-citation:
+  type: generic
+  authors:
+    - name: "@quantum_states"
+  title: "The exact maximum for runs-resistance extensions"
+  year: 2026
+  month: 12
+  notes: "Research note, revision 4. Full Lean 4 proof of the exact worst case."

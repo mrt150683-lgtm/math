@@ -1,0 +1,98 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Source screen passed 19 rejection and 2 acceptance tests.
+Checking Base
+Checking Moves
+Checking Edges
+Checking Prefix
+Checking Binary
+Checking Trajectory
+Checking Cover
+Checking Weight
+Checking Pairs
+Checking Reject
+Checking Certificates
+Checking ExtraPairs
+Checking Tight
+'Runs.tight_obstructions' does not depend on any axioms
+'Runs.tight_covered' does not depend on any axioms
+'Runs.tight_checked' does not depend on any axioms
+'Runs.tight_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.tight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Refined
+'Runs.refined_checked' does not depend on any axioms
+'Runs.refined_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Witness
+Checking Small
+Checking Chain
+Checking Spec
+Checking Cases
+Checking Bridge
+Checking Engine
+Checking EngineProof
+Checking MinWeight
+Checking Finite
+Checking Coverage
+Checking ProfileProof
+Checking Long12
+Checking Split
+Checking Table
+'Runs.short_table' depends on axioms: [propext]
+Checking Exact
+Runs.A392406_stopping (x : List Int) (hx : 1 ≤ x.length) : ∃ k, StoppingCriterion (iterateSeed x k)
+Runs.A392406_linear_tail (n k : Nat) (hn : 19 ≤ n) :
+  (∀ (x : List Int), x.length = n → ConstantFrom x k) ↔ 3 * n - 18 ≤ k
+Runs.universal_upper (x : List Int) (hx : 1 ≤ x.length) : ConstantFrom x (target x.length)
+Runs.exact_maximum (n : Nat) (hn : 1 ≤ n) (k : Nat) : (∀ (x : List Int), x.length = n → ConstantFrom x k) ↔ target n ≤ k
+Runs.A392406_formula (n k : Nat) (hn : 1 ≤ n) :
+  (∀ (x : List Int), x.length = n → ∀ (j : Nat), k ≤ j → (iterateSeed x j).getLast? = (iterateSeed x k).getLast?) ↔
+    (if n = 1 then 6
+      else
+        if n = 2 then 5
+        else if n = 3 then 5 else if n = 4 then 7 else if n = 5 then 9 else max (2 * n + 1) (3 * n - 18)) ≤
+      k
+'Runs.A392406_stopping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.A392406_linear_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.universal_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.attainment' depends on axioms: [propext, Quot.sound]
+'Runs.exact_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.A392406_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Controls
+'Runs.one_less_fails' depends on axioms: [propext, Quot.sound]
+'Runs.million' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.fits_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.covered_short' depends on axioms: [propext, Quot.sound]
+'Runs.checkH_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.long_cases12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.from_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.R_step' depends on axioms: [propext, Quot.sound]
+Querying the compiled declarations from Controls
+'Runs.A392406_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.A392406_linear_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.A392406_stopping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.R_step' depends on axioms: [propext, Quot.sound]
+'Runs.attainment' depends on axioms: [propext, Quot.sound]
+'Runs.checkH_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.covered_short' depends on axioms: [propext, Quot.sound]
+'Runs.exact_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.fits_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.from_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.long_cases12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.million' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.one_less_fails' depends on axioms: [propext, Quot.sound]
+'Runs.refined_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.refined_checked' does not depend on any axioms
+'Runs.short_table' depends on axioms: [propext]
+'Runs.tight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.tight_checked' does not depend on any axioms
+'Runs.tight_covered' does not depend on any axioms
+'Runs.tight_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.tight_obstructions' does not depend on any axioms
+'Runs.universal_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel correctly rejected missing unit of budget
+Kernel correctly rejected missing unit of slope
+Kernel correctly rejected understated tree weight
+Kernel correctly rejected understated tree length
+Kernel correctly rejected invalid leaf
+Kernel correctly rejected one extension too early
+Clean build passed. 31 modules. 22 dependency reports checked.
+Elapsed seconds 418.2

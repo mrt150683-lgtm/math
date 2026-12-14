@@ -1,0 +1,39 @@
+R(1,0,0) = 3. Table rows: (4, 4, 5, 4, 4) (6, 4, 5, 4, 4)
+n  family     cost  first_test  test_run_length
+ 1 small         6          7                2
+ 2 small         5          6                2
+ 3 small         5          6                2
+ 4 small         7          8                2
+ 5 small         9         10                2
+ 6 linear2      13         14                2
+ 7 linear2      15         16                2
+ 8 linear2      17         18                2
+ 9 linear2      19         20                2
+10 linear2      21         22                2
+11 linear2      23         24                2
+12 linear2      25         26                2
+13 linear2      27         28                2
+14 linear2      29         30                2
+15 linear2      31         32                2
+16 linear2      33         34                2
+17 linear2      35         36                2
+18 linear2      37         38                2
+18 linear3      36         48               13
+19 linear2      39         40                2
+19 linear3      39         52               14
+20 linear2      41         42                2
+20 linear3      42         56               15
+n  patterns  literal_seeds  max_cost  max_first_test
+ 1         2              9         6               7
+ 2         4             81         5               6
+ 3         8            729         5               6
+ 4        16           6561         7               8
+ 5        32          59049         9              10
+ 6        64              0        13              14
+ 7       128              0        15              16
+ 8       256              0        17              18
+ 9       512              0        19              20
+10      1024              0        21              22
+11      2048              0        23              24
+12      4096              0        25              26
+All checks passed. Follow-up after first test: 50 steps per witness, 4 per exhaustive trial.
