@@ -12,7 +12,7 @@ In the hardest 32-site example, **28 patterns still fit every answer** after you
 
 Start with the patterns that agree with everything measured so far. For each pair, ask which permitted measurements would give different answers. A set of tests identifies the pattern if it separates every pair. After the first round, only pairs that still agree need attention.
 
-The paper uses the geometry of these differences to prove both how many tests suffice and why fewer cannot work. Section 2 develops the method. Section 9 explains its connection to the classical test cover problem.
+Section 2 uses the geometry of these differences to study how many tests are needed. The binary minimum-weight lemma in Section 1 and the test cover formulation in Section 9 are classical. The paper makes no priority claim.
 
 ## When does a second round help?
 
@@ -36,4 +36,4 @@ python -B verify.py
 
 The script verifies the file manifest and runs eleven computational checks against the included logs. The [guide to the evidence](source/README.md) describes their scope. Four [Lean proofs](source/formal/README.md) check individual steps separately. The complete theorem has a written proof in the [paper](source/output/pdf/reconstruction.pdf).
 
-This is a human-directed preprint. OpenAI Codex assisted with the mathematics, code, formal verification and writing. Claude Opus 5.5 reviewed two drafts. Human peer review and priority remain open.
+This is a human-directed preprint. OpenAI Codex assisted with the mathematics, code, formal verification and writing. Claude Opus 5.5 reviewed two drafts. Human peer review remains open.

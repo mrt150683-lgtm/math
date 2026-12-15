@@ -1,6 +1,8 @@
 # Phase 2 · Are these the only two 8-deck collisions at 67 bits?
 
-**Can you prove in Lean that every 8-deck collision at length 67 is one of the two known pairs, up to swapping the words?** The search found both pairs and no shorter collision. Lean already verifies that both pairs work. Proving the list complete would also settle the shortest length, **S(8) = 67**.
+**Can you prove in Lean that every 8-deck collision at length 67 is one of the two known pairs, up to swapping the words?** Lean verifies both pairs, giving the upper bound **S(8) ≤ 67**. The search found no shorter collision. Proving the list complete would also rule out all shorter collisions.
+
+The Left to Solve proposal asking whether these are the only two pairs at 67 bits was pending review on 14 December 2026.
 
 [Download the original results ZIP](downloads/deck-8-20261213T194915760436Z.zip) · [SHA-256](downloads/deck-8-20261213T194915760436Z.zip.sha256) · [See both pairs in Lean](../Phase%201%20-%207-decks/lean/Eight.lean)
 
@@ -38,6 +40,8 @@ Open an issue with a counterexample, a proof idea or a reproducible benchmark, o
 
 ## Inside the ZIP
 
-Start with `report.json` for the run summary and `witnesses.json` for the four words. The 13,155 rows in `primitive.txt` split into 7,989 below length 67 and 5,166 at length 67. Allowing both signs and every placement in 67 positions gives the 71,296 lines in `centre.txt`. Compare `binary-matches.json` with `pivot-matches.json` for the two solvers’ answers.
+Start with `report.json` for the run summary and `witnesses.json` for the four words. The report’s “computational minimum” is the shortest length the search found. Proving minimality still requires a coverage argument.
+
+The 13,155 rows in `primitive.txt` split into 7,989 below length 67 and 5,166 at length 67. Allowing both signs and every placement in 67 positions gives the 71,296 lines in `centre.txt`. Compare `binary-matches.json` with `pivot-matches.json` for the two solvers’ answers.
 
 The ZIP contains outputs and logs only. The Colab and Windows runs used the same search sources. Their rows and solver results agree after normalising line endings. A shared omission could survive both runs, which is why the coverage proof matters.
