@@ -2,7 +2,7 @@
 
 Start in the repository’s `binary-word-reconstruction/Phase 1 - 7-decks` folder. The paper calls this the project root. In the standalone ZIP it is named `seven-deck`.
 
-There are two different checks. The short Python program counts the subsequences in each example. The Lean build proves that no collision occurs earlier and that the list is complete at length 48.
+The [k-deck](lean/SevenDeck.lean) is the multiset of length-k subsequences, one for each increasing choice of k positions. [Lean proves](lean/Order7Final.lean) that no 7-deck collision occurs at lengths 7 through 47 and that the six pairs at 48 are the complete list. The kernel checks the finite computations with `decide +kernel` and verifies coverage without using `native_decide` or trusting an external search or certificate.
 
 ## 1. Check the examples
 
@@ -33,7 +33,7 @@ example : SevenDeck.Exhaustive 7 48 SevenDeck.pairs := SevenDeck.Order7P.exhaust
 example : SevenDeck.FirstCollision 7 48 := SevenDeck.Order7P.firstCollision7
 ```
 
-The wider development contains other targets. The three declarations above are unconditional and require no higher-order result.
+The three declarations above are unconditional and require no higher-order result. The [pending Left to Solve proposal](../Phase%202%20-%208-decks/) concerns the separate 8-deck question at length 67.
 
 ## 3. Check the supporting arguments
 
@@ -65,7 +65,7 @@ A successful negative test means Lean proved the corrupted input was rejected. A
 | Why is it safe to stop exploring a branch? | [Box](lean/Box.lean), [Order7Checks](lean/Order7Checks.lean) |
 | Where are the finite checks joined to the mathematical argument? | [Order7Run](lean/Order7Run.lean), [Order7Final](lean/Order7Final.lean) |
 
-The kernel evaluates the finite checks with `decide +kernel`. The proof verifies coverage even though software generated the tables and split the work into modules. Regenerating those inputs is unnecessary.
+[Order7Run](lean/Order7Run.lean) supplies both checks required by [Order7Assembly](lean/Order7Assembly.lean). The [coverage proof](lean/Order7Census.lean) uses `searchOK` to show that every possible difference is listed. `rowsOK` supplies the checks for the shared bits in every row. All generated inputs are included.
 
 ## 5. File identity and verification history
 

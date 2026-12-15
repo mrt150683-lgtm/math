@@ -2,7 +2,7 @@
 
 **Two different 109-bit strings can agree on every one of the 512 nine-bit subsequence counts. Can it happen sooner?**
 
-The search found no collision through 85 bits. Lean verifies two pairs at 109 bits. Together these give the **provisional computational interval 86 ≤ S(9) ≤ 109**. The exact minimum is open. The lower end still needs independent confirmation.
+Lean verifies two pairs at 109 bits, giving **S(9) ≤ 109**. The search through 85 bits found no collision among the difference rows it generated. Whether those rows cover every possible collision remains unproved. The exact minimum is open.
 
 [See the pairs](examples/pairs.json) · [Check both in Lean](BothPairs.lean) · [Download the original run](downloads/deck-9-extend-20261213T205227903419Z.zip) · [SHA-256](downloads/deck-9-extend-20261213T205227903419Z.zip.sha256) · [Review the search](VERIFICATION.md)
 
@@ -21,7 +21,7 @@ A single count separates the two decks. The verifier compares all 512 counts **w
 
 ## What the search found
 
-First record where the two words disagree. At each remaining position they must both be zero or both be one. The search enumerates possible patterns of disagreement, then uses two different methods to test the shared bits.
+The main search aimed to cover all possible collisions without assuming any symmetry. It used necessary equations to generate rows recording where and how two words differ. Two solvers then tested the possible values of the bits that the words share.
 
 | Length | Distinct trimmed difference rows | Candidates left by either solver |
 | --- | ---: | ---: |
@@ -30,7 +30,7 @@ First record where the two words disagree. At each remaining position they must 
 | 85 | 32,118 | 0 |
 | **Total** | **84,016** | **0** |
 
-Both solvers used the **same list**. Rebuilding them on a second platform reproduced every output record. A missing row could still escape both checks. The [verification guide](VERIFICATION.md) explains the separate checks of parts of the list and how to repeat the computation. No Lean proof of the exclusion through 85 is claimed.
+Both solvers used the **same list of 84,016 rows**. Rebuilding them on a second platform reproduced every output record. A missing row could still escape both checks. A [separate check](VERIFICATION.md#2-check-that-no-difference-row-was-missed) covered only antisymmetric differences at lengths 84 and 85.
 
 ## Check it yourself
 
@@ -46,9 +46,9 @@ To [rebuild both solvers or regenerate all 9,375 search partitions](VERIFICATION
 
 ## Where a new result would help
 
-- **Find a shorter example.** A pair at any length from 86 to 108 improves the upper bound. A pair at 85 or below would overturn the search result. Include both words with their leading zeroes.
+- **Find a shorter example.** Any collision below 109 bits improves the upper bound. A pair at 85 or below would also show that the search missed a collision. Include both words with their leading zeroes.
 - **Challenge the coverage.** Generate the difference list by a different method. If it differs, report the first missing or extra row, the length and the command used.
-- **Prove the lower bound.** The target in the [existing Lean definitions](../Phase%201%20-%207-decks/lean/DeckThresholds.lean) is `SevenDeck.LowerBound 9 86`. A proof must cover every length from 9 through 85.
+- **Prove the proposed lower bound.** The target in the [existing Lean definitions](../Phase%201%20-%207-decks/lean/DeckThresholds.lean) is `SevenDeck.LowerBound 9 86`. A proof must cover every length from 9 through 85.
 
 Please open an issue or pull request with the commit you tested and enough detail to reproduce the result.
 

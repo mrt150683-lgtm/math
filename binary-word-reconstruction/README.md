@@ -25,15 +25,21 @@ Choose seven positions in order, allowing gaps. Count how often each of the 128 
 
 ## [Phase 2 · Are the two known 8-deck pairs the only ones at 67 bits?](Phase%202%20-%208-decks/)
 
-Counting all 256 eight-bit patterns pushes the shortest known collision to **67 bits**. The search found two pairs at that length and none shorter. [Lean verifies both examples](Phase%201%20-%207-decks/lean/Eight.lean). Proving that these are the only pairs at 67 would also rule out every shorter collision.
+[Lean verifies two pairs at 67 bits](Phase%201%20-%207-decks/lean/Eight.lean), giving **S(8) ≤ 67**. The search found no shorter collision. Whether 67 is the minimum and whether the list at 67 is complete remain open.
 
 [Read the proof request](Phase%202%20-%208-decks/) · [Download the search results](Phase%202%20-%208-decks/downloads/deck-8-20261213T194915760436Z.zip)
 
 ## [Phase 3 · How short can a 9-deck collision be?](Phase%203%20-%209-decks/)
 
-With **512 counts** per deck, two pairs of 109-bit words still collide. In each pair, one word is the reverse of the other. Lean verifies both examples. A search through 85 bits found no collision, giving the **provisional computational interval 86 ≤ S(9) ≤ 109**. The exact minimum remains open.
+Lean verifies two pairs of 109-bit words with matching 9-decks, giving **S(9) ≤ 109**. Each word is paired with its reverse. The search aimed to cover all binary words of lengths 9–85. Both solvers found no collision on the same list of 84,016 difference rows. Whether that list covers every possible collision remains unproved.
 
 [Read the findings](Phase%203%20-%209-decks/) · [Inspect the Lean proofs](Phase%203%20-%209-decks/BothPairs.lean) · [Reproduce the search](Phase%203%20-%209-decks/VERIFICATION.md)
+
+## Related work
+
+Kalashnik posed the general reconstruction problem in 1973. Dudík and Schulman’s [2003 table](https://users.cms.caltech.edu/~schulman/Papers/reconstruction_subsequences.pdf#page=9) lists S(7) ≤ 50, S(8) ≤ 81 and S(9) ≤ 131. They [credit the bound](https://users.cms.caltech.edu/~schulman/Papers/reconstruction_subsequences.pdf#page=2) for these orders to [Choffrut and Karhumäki (1997)](https://users.cms.caltech.edu/~schulman/Papers/reconstruction_subsequences.pdf#page=12).
+
+Hohyeon Song’s [Zenodo preprint](https://doi.org/10.5281/zenodo.25191513), dated 14 December 2026, reports **S(7) = 48** and **S(8) ≤ 67**. The [13 December commit](https://github.com/mrt150683-lgtm/math/commit/bf6ffbd13f17807ba1052177104dbce03e533f85) already contains the 7-deck proof and both 8-deck pairs. Whether the two projects developed these results independently is unknown.
 
 ## Check the 7-deck result yourself
 

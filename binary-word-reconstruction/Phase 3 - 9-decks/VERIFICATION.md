@@ -1,6 +1,6 @@
 # Checking the order-9 result
 
-There are two separate questions. A single pair at length 109 settles the upper bound. Excluding shorter pairs requires a coverage argument. The lower bound of 86 here rests on a finite computation.
+A single verified pair at length 109 establishes **S(9) ≤ 109**. The main search aimed to cover every binary word pair at lengths 9 through 85. Neither solver found a collision among the 84,016 difference rows they shared. The completeness of that list and the proposed lower bound of 86 remain unproved.
 
 ## Repeat the computation
 
@@ -9,7 +9,7 @@ Start in `binary-word-reconstruction/Phase 3 - 9-decks`. Python 3.9 or later suf
 | Command | What it checks |
 | --- | --- |
 | `python3 verify.py --examples` | Counts all 512 patterns in each of four 109-bit words using Python integers. |
-| `python3 verify.py` | Checks the ZIP and source hashes, every seed record, each row's nine moments, reversal closure, the previous row digest through 83 and both solver transcripts. |
+| `python3 verify.py` | Checks the ZIP and source hashes, every seed record, each row's nine moments, reversal closure, the previous row digest through 83 and both solver transcripts. The lower end of the printed interval assumes the search missed no collision. |
 | `python3 checks/reflected.py` | Generates the antisymmetric differences at 84 and 85 by a separate search. Compares the actual rows, including multiplicities. |
 | `python3 reproduce.py --threads 4` | Rebuilds the C++ programs and runs both completion methods on the archived rows. |
 | `python3 reproduce.py --from-scratch --threads 2` | Also regenerates every partition at radius 42. Compares each partition with the journal, then compares the sorted rows and both transcripts. |
@@ -30,7 +30,7 @@ lake env lean "../../Phase 3 - 9-decks/BothPairs.lean"
 
 This builds only the dependencies needed for the examples. [Nine.lean](../Phase%201%20-%207-decks/lean/Nine.lean) supplies `SevenDeck.upperBound9` and the second pair in the JSON. [BothPairs.lean](BothPairs.lean) adds the first pair. Lean reported no axiom dependencies for `upperBound9`, `bothPairs9`, `lengths9`, `fourDistinct9`, `reversals9`, `complements9` and `twoDifferentDecks9`. The proofs use the [definition of subsequence count](../Phase%201%20-%207-decks/lean/SevenDeck.lean) directly. They read no search results.
 
-## How to challenge the exclusion through 85
+## How to check the search through 85
 
 ### 1. Reduce a shortest collision to a signed difference
 
